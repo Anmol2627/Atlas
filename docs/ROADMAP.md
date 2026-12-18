@@ -1,5 +1,28 @@
 # Roadmap
 
+## Final project acceptance targets
+
+Keep these open until a reproducible final campaign supplies evidence. Earlier fixture results are scoped experiments. Every row below is unmeasured for the final campaign.
+
+| Metric | Target |
+|---|---:|
+| Repositories indexed | 30+ |
+| Lines of code indexed | 500,000+ |
+| Verified evaluation queries | 300–500 |
+| Baseline Recall@10 | Measure |
+| Optimized Recall@10 | ≥90% |
+| MRR | ≥0.75 |
+| Citation validity | ≥95% |
+| Retrieval p95 latency | <500 ms |
+| Incremental indexing speedup | ≥5× |
+| Context token reduction | 30–40% |
+| Load-test requests | ≥10,000 |
+| Concurrent simulated users | 50 |
+| Test coverage | ≥80% |
+| MCP tools implemented | 8 |
+
+Freeze repository SHAs and query labels, keep validation and held-out repositories separate, compare the same queries against the preserved baseline and report hardware, latency boundaries, cache state and failures. Compare incremental and full indexing on identical changes. Measure context against the same generator tokenizer and evidence coverage. Publish raw runs, coverage and callable tool checks before marking any target achieved.
+
 Phase 5 adds optional BGE reranking, overlap removal, AST expansion and bounded evidence. Before wider deployment, repeat on new repositories and languages, measure concurrent service latency and evaluate generated answers. No next phase has started.
 
 Phase 4 implements dense, lexical, symbol and fusion search. Future experiments could measure identifier-heavy queries, persistent postings, new repositories and reranking after approval.
