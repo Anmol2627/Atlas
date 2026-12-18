@@ -1,0 +1,175 @@
+"""Bounded, read-only Git snapshots. No checkout, hooks or archive extraction."""
+
+import http.client
+import io
+import ipaddress
+import json
+import os
+import re
+import socket
+import ssl
+import stat
+import subprocess
+import zipfile
+from pathlib import Path
+from urllib.parse import quote
+
+from . import LIMIT
+from .models import Repository
+
+MAX = 32 * 1024 * 1024
+type Entries = dict[str, bytes | None]
+
+
+def github(url: str) -> str:
+    match = re.fullmatch(
+        r"https://github\.com/([a-zA-Z0-9][a-zA-Z0-9-]{0,38})/([a-zA-Z0-9_.-]{1,104})/?",
+        url,
+    )
+    if not match or match[2].removesuffix(".git") in {"", ".", ".."}:
+        raise ValueError("invalid_github_url")
+    return match[1] + "/" + match[2].removesuffix(".git")
+
+
+def fetch(host: str, path: str) -> bytes:
+    if host not in {"api.github.com", "codeload.github.com"}:
+        raise ValueError("invalid_host")
+    # Connect to the validated IPv4 address, retaining TLS hostname verification.
+    ip = socket.gethostbyname(host)
+    address = ipaddress.IPv4Address(ip)
+    if not address.is_global or address.is_multicast:
+        raise ValueError("unsafe_address")
+    conn = http.client.HTTPSConnection(host, timeout=25)
+    try:
+        with socket.create_connection((ip, 443), timeout=25) as sock:
+            conn.sock = ssl.create_default_context().wrap_socket(
+                sock, server_hostname=host
+            )
+            conn.request(
+                "GET", path, headers={"User-Agent": "CodeAtlas", "Connection": "close"}
+            )
+            response = conn.getresponse()
+            if response.status != 200:
+                raise ValueError(f"github_http_{response.status}")
+            data = response.read(MAX + 1)
+            if len(data) > MAX:
+                raise ValueError("archive_limit")
+            return data
+    finally:
+        conn.close()
+
+
+def remote(url: str) -> tuple[Repository, Entries]:
+    slug = github(url)
+    base = "/repos/" + slug
+    branch = json.loads(fetch("api.github.com", base))["default_branch"]
+    sha = json.loads(
+        fetch("api.github.com", base + "/commits/" + quote(branch, safe=""))
+    )["sha"]
+    repo = Repository(
+        identity="https://github.com/" + slug.lower(), branch=branch, commit=sha
+    )
+    data = fetch("codeload.github.com", f"/{slug}/zip/{repo.commit}")
+    entries: Entries = {}
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        if (
+            len(archive.filelist) > 10000
+            or sum(f.file_size for f in archive.filelist) > MAX
+        ):
+            raise ValueError("archive_limit")
+        for info in archive.filelist:
+            if info.is_dir() or stat.S_ISLNK(info.external_attr >> 16):
+                continue
+            path = info.filename.partition("/")[2]
+            if (
+                "\\" in path
+                or any(p in {"", ".", ".."} for p in path.split("/"))
+                or path in entries
+            ):
+                raise ValueError("invalid_member")
+            entries[path] = archive.read(info) if info.file_size <= LIMIT else None
+    return repo, entries
+
+
+def local(root: Path) -> tuple[Repository, Entries]:
+    if (
+        not root.is_dir()
+        or not (root / ".git").is_dir()
+        or root.is_symlink()
+        or root.is_junction()
+    ):
+        raise ValueError("expected_local_git_root")
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+    env.update(
+        GIT_CONFIG_NOSYSTEM="1",
+        GIT_CONFIG_GLOBAL=os.devnull,
+        GIT_ALLOW_PROTOCOL="",
+        GIT_TERMINAL_PROMPT="0",
+    )
+    cmd = [
+        "git",
+        "--no-pager",
+        "--no-replace-objects",
+        "--no-lazy-fetch",
+        "-c",
+        "core.fsmonitor=false",
+        "-C",
+        str(root.resolve()),
+    ]
+
+    def run(*args: str, stdin: bytes = b"") -> bytes:
+        return subprocess.run(
+            [*cmd, *args],
+            input=stdin,
+            capture_output=True,
+            check=True,
+            env=env,
+            timeout=30,
+        ).stdout
+
+    ref = run("rev-parse", "--abbrev-ref", "HEAD").decode().strip()
+    sha = run("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    repo = Repository(
+        identity=root.resolve().as_uri(),
+        branch=None if ref == "HEAD" else ref,
+        commit=sha,
+    )
+    records = run("ls-tree", "-rlz", sha).split(b"\0")
+    if len(records) > 10001:
+        raise ValueError("file_limit")
+    entries: Entries = {}
+    wanted = []
+    total = 0
+    for record in records[:-1]:
+        meta, raw_path = record.split(b"\t", 1)
+        mode, kind, oid, size = meta.split()
+        if kind != b"blob" or mode == b"120000":
+            continue
+        path = raw_path.decode()
+        if int(size) > LIMIT:
+            entries[path] = None
+            continue
+        total += int(size)
+        if total > MAX:
+            raise ValueError("snapshot_limit")
+        wanted.append((path, oid, int(size)))
+    blobs = io.BytesIO(
+        run("cat-file", "--batch", stdin=b"".join(oid + b"\n" for _, oid, _ in wanted))
+    )
+    for path, oid, length in wanted:
+        if blobs.readline().split() != [oid, b"blob", str(length).encode()]:
+            raise ValueError("invalid_blob")
+        entries[path] = blobs.read(length)
+        if blobs.read(1) != b"\n":
+            raise ValueError("truncated_blob")
+    return repo, entries
+
+
+def snapshot(source: str) -> tuple[Repository, Entries]:
+    if "://" in source:
+        return remote(source)
+    if source.startswith(("\\", "//", "git@")) or (
+        ":" in source and not re.match(r"^[A-Za-z]:[\\/]", source)
+    ):
+        raise ValueError("invalid_source")
+    return local(Path(source))

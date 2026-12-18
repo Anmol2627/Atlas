@@ -1,0 +1,8 @@
+import type {X} from "x";
+/** A circle. */
+export class Circle {
+  /** Compute area. */
+  area(r: number): number { return r*r; }
+}
+export function café(): number { return 1; }
+const twice = (n:number):number => n*2;

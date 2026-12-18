@@ -1,0 +1,8 @@
+import x from "x";
+/** A circle. */
+export class Circle {
+  /** Compute area. */
+  area(r) { return r*r; }
+}
+export function café() { return 1; }
+const twice = n => n*2;

@@ -1,0 +1,9 @@
+from math import sqrt
+class Circle:
+    """A circle."""
+    @staticmethod
+    def area(r: float) -> float:
+        """Compute area."""
+        return r*r
+def café():
+    return 1
