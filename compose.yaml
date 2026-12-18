@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16.11
+    profiles: ["metadata"]
+    environment:
+      POSTGRES_USER: codeatlas
+      POSTGRES_DB: codeatlas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - metadata:/var/lib/postgresql/data
+  qdrant:
+    image: qdrant/qdrant:v1.15.1
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant:/qdrant/storage
+volumes:
+  metadata: {}
+  qdrant: {}
