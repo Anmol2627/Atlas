@@ -1,0 +1,136 @@
+[
+  [
+    "Where is whitespace and case normalized for email addresses?",
+    [
+      "email.py"
+    ]
+  ],
+  [
+    "How is the host extracted from an email?",
+    [
+      "domain.py"
+    ]
+  ],
+  [
+    "Where are words in a title joined with hyphens for a URL?",
+    [
+      "slug.py"
+    ]
+  ],
+  [
+    "Which code builds capital letters from a full name?",
+    [
+      "initials.py"
+    ]
+  ],
+  [
+    "How do we hide all but the last four card digits?",
+    [
+      "mask_card.py"
+    ]
+  ],
+  [
+    "Where is the total cost of cart items calculated from quantities?",
+    [
+      "subtotal.py"
+    ]
+  ],
+  [
+    "Which function reduces a price by a percentage?",
+    [
+      "discount.py"
+    ]
+  ],
+  [
+    "How is the delivery fee based on package weight?",
+    [
+      "shipping.py"
+    ]
+  ],
+  [
+    "Where do we round sales tax to two decimals?",
+    [
+      "tax.py"
+    ]
+  ],
+  [
+    "How is a dollar value displayed with thousands separators?",
+    [
+      "currency.py"
+    ]
+  ],
+  [
+    "How do I get one page of records?",
+    [
+      "page.py"
+    ]
+  ],
+  [
+    "How are duplicates removed while preserving order?",
+    [
+      "unique.py"
+    ]
+  ],
+  [
+    "Which event has the newest timestamp?",
+    [
+      "latest.py"
+    ]
+  ],
+  [
+    "How can we tell whether a deadline has passed?",
+    [
+      "expired.py"
+    ]
+  ],
+  [
+    "How is exponential backoff capped for retries?",
+    [
+      "retry_delay.py"
+    ]
+  ],
+  [
+    "How many requests are left under the quota?",
+    [
+      "remaining_quota.py"
+    ]
+  ],
+  [
+    "Where is Fahrenheit temperature converted to Celsius?",
+    [
+      "celsius.py"
+    ]
+  ],
+  [
+    "How are distances in miles converted to metric units?",
+    [
+      "kilometers.py"
+    ]
+  ],
+  [
+    "Which code reads the suffix of a file name?",
+    [
+      "extension.py"
+    ]
+  ],
+  [
+    "How is the last component of a slash separated path obtained?",
+    [
+      "basename.py"
+    ]
+  ],
+  [
+    "Where do we normalize email addresses and extract their domains?",
+    [
+      "email.py",
+      "domain.py"
+    ]
+  ],
+  [
+    "Which helpers calculate tax and format currency?",
+    [
+      "tax.py",
+      "currency.py"
+    ]
+  ]
+]
