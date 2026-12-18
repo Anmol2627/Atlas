@@ -1,0 +1,65 @@
+# CodeAtlas
+
+## Phase 3 • Code search experiments
+
+Use Python 3.12, uv and Git. From the project root, run this PowerShell example with the small local model. No API key or Docker is required. The first run needs model downloads if the weights are absent.
+
+```powershell
+uv sync --locked
+$env:ATLAS_MODEL = "mini"
+$env:ATLAS_STRATEGY = "ast"
+$env:ATLAS_BATCH = "4"
+$index = uv run --locked codeatlas build https://github.com/sindresorhus/is-stream
+uv run --locked codeatlas lookup $index "How can I identify a readable stream?" -k 3
+```
+
+Use a local Git root with committed sources in place of the HTTPS URL if preferred. The new build/lookup pair works independently of index/ask. Choose fixed, recursive or ast. Model aliases are mini, code and bge. Before using code or bge, run `uv run python benchmarks/fetch_weights.py code` or `uv run python benchmarks/fetch_weights.py bge`. All modes need the pinned MiniLM tokenizer for consistent splitting. Larger models use additional local storage. Keep the model setting the same for lookup. Build a fresh collection after changing models.
+
+lookup emits JSON lines with the child similarity score and cited source. AST mode expands to a parent when available up to 16 KiB. Protect the local data directory. It contains source excerpts, model files and reusable embeddings. For the selection rule, measured trade-offs and reproduction steps read [the benchmark notes](docs/BENCHMARKS.md).
+
+## Phase 2 • Git snapshot ingestion
+
+From the trusted CodeAtlas root, install Git and Python 3.12, then run the following in PowerShell. Never run these commands from the target repository. The CLI reads .env from its current directory.
+
+```powershell
+uv sync --locked
+uv run codeatlas ingest https://github.com/sindresorhus/is-stream --dry-run
+uv run codeatlas ingest C:\path\to\local-git-root --dry-run
+uv run python benchmarks/parse_speed.py
+uv run pytest -q
+```
+
+Local input requires at least one commit and a standard .git directory. Only committed HEAD contents are read. GitHub input accepts public HTTPS repository roots and uses the default branch. Dry runs print JSON without saving. Progress and errors go to stderr. Exit 0 means complete, 2 means file errors and 1 means a fatal error. Retry after correcting the cause. Check the commit before comparing retries.
+
+For persistence set CODEATLAS_DATABASE_URL in the ignored project .env to a PostgreSQL DSN for a database where your user can create tables. Remove --dry-run. For optional Compose set a unique POSTGRES_PASSWORD in .env and run `docker compose --profile metadata up -d postgres`. Use user and database codeatlas on 127.0.0.1 port 5432. URL-encode the password in a URI. The test suite uses a separate temporary PostgreSQL server. Run tests in a shell permitted to start local PostgreSQL.
+
+Inspect saved snapshots with `SELECT identity, branch, commit_sha, jsonb_array_length(report->'files') FROM codeatlas_snapshots;`. Protect reports as source data. Signatures and comments can contain sensitive text. See [limits](docs/ARCHITECTURE.md).
+
+Search a small local source tree with natural-language questions. Phase 1 returns ranked code and line references. An optional chat endpoint can summarize them.
+
+Phase 1 uses a custom LangChain SourceLoader, a MiniLM-aware TextSplitter, HuggingFaceEmbeddings and QdrantVectorStore. Optional generation uses ChatOpenAI. Old collection names still work. New names include `_lc_`. Keep LangSmith tracing disabled for private code.
+
+## Windows quick start
+
+Install Git, uv and Python 3.12. From the project root in PowerShell run the following commands. The first sync downloads packages including PyTorch. The first model use needs Hugging Face access unless the pinned model is already cached.
+
+```powershell
+uv sync --locked
+$collection = uv run --locked codeatlas index benchmarks/corpus
+uv run --locked codeatlas ask $collection "Convert Fahrenheit to Celsius" -k 3
+uv run --locked codeatlas benchmark
+uv run --locked pytest -q
+uv run --locked ruff check src tests
+uv run --locked ruff format --check src tests
+uv run --locked mypy src tests
+```
+
+For a fully cached model set `$env:HF_HUB_OFFLINE = "1"` before running. Keep the collection name for future queries. Each index creates another collection in data/qdrant. For a different reviewed directory use `uv run codeatlas index ./src --size 192 --overlap 32`. Use the same working directory to ask questions. Never run setup scripts from indexed repositories.
+
+## Optional settings
+
+Copy .env.example to .env in this project if needed. Environment variables override that file. Local mode needs no Docker. To use a server install Docker Desktop with the WSL2 backend, run `docker compose up -d`, set QDRANT_MODE=server and index again after the service starts. Stop it with `docker compose stop`. Keep the unprotected server on loopback.
+
+To enable chat, configure LLM_MODEL and LLM_URL for a trusted OpenAI-compatible chat completions endpoint. Set LLM_API_KEY only if required. Add `--generate` to ask. This sends the question and retrieved code to the endpoint and could incur charges. Review the source for secrets first. Treat generated text as untrusted and check citations.
+
+See [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md), [benchmark](docs/BENCHMARKS.md), [learning notes](docs/LEARNING_LOG.md), [roadmap](docs/ROADMAP.md) and [changes](CHANGELOG.md).

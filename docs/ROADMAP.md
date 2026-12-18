@@ -1,0 +1,9 @@
+# Roadmap
+
+Phase 3 adds a separate controlled chunking and embedding comparison. Future work needs multiple repositories per language, repeated performance trials and evaluation of parent usefulness before broader deployment.
+
+1. Establish a reproducible naive retrieval baseline with Python 3.12, uv, MiniLM, Qdrant, a CLI, optional generation and file relevance metrics.
+2. Phase 2 adds Git snapshots, static Tree-sitter extraction and PostgreSQL metadata. Pending approval are recursive and AST parent-child chunking, BGE-M3 and CodeRankEmbed comparisons, BM25, hybrid retrieval, reciprocal rank fusion, cross-encoder reranking and Neo4j.
+3. Later work includes query rewriting, decomposition, routing, deduplication, token budgets, grounded citations and Git-diff indexing. Plan FastAPI/Pydantic REST and MCP access, React/TypeScript/Tailwind UI, PostgreSQL, Redis, RQ, GitHub Actions, Prometheus and Grafana.
+
+Keep the Phase 1 fixtures and configuration fixed for comparisons. Add a separate real-world benchmark before drawing general conclusions.

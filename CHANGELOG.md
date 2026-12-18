@@ -1,0 +1,17 @@
+# Changelog
+
+## Phase 3 • Unreleased
+
+Added configurable build and lookup commands, three splitting strategies, three embedding providers, local embedding caching, isolated vector collections, repository-separated declaration retrieval labels and per-query benchmark records.
+
+## Phase 2 • Unreleased
+
+Added ingest, local Git and public GitHub snapshot readers, filtered LangChain documents, typed syntax metadata, PostgreSQL snapshot upserts, progress events, parser fixtures and a throughput benchmark. Phase 1 index and ask remain separate.
+
+## Unreleased
+
+Migrated Phase 1 to LangChain integrations. Existing collection names remain readable. Added repeated-source and legacy retrieval checks.
+
+## 0.1.0 — Phase 1
+
+Added a locked Python environment, bounded local source loading, overlapping token windows, MiniLM encoding, exact Qdrant retrieval with line citations, optional chat generation, CLI, local and Compose configurations, tests and a 22-question evaluation fixture.

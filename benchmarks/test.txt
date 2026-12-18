@@ -1,0 +1,40 @@
+arrayAt|Read a typed element using a negative index
+arrayConcat|Combine arrays preserving precise types
+arrayFirst|Retrieve the first tuple element
+arrayIncludes|Narrow a value by checking array membership
+arrayIndexOf|Locate the first position of an array element
+arrayJoin|Combine array values into a delimited string
+arrayLastIndexOf|Find the final occurrence of an element in an array
+arrayLast|Get the final element of a tuple
+asWritable|Remove a readonly restriction from a value
+assertDefined|Throw when a value is undefined
+assertError|Assert that an unknown exception is an Error
+assertNever|Check exhaustiveness in a switch default case
+assertPresent|Reject a null or undefined value using an assertion
+assert|Assert a boolean condition for type narrowing
+describeValue|Render an arbitrary value for a diagnostic message
+hasAtLeast|Check a minimum array length
+assignWithoutOwnProto|Assign fields while skipping an own proto key
+isDefined|Predicate to filter out undefined
+isEmpty|Determine whether a collection contains no items
+isEqualType|Compare two types for equality
+isInfinite|Check whether a number represents infinity
+isNonEmpty|Narrow an array to one with at least one element
+isPresent|Filter nullish values using a type predicate
+isPropertyDefined|Check that a particular property is not undefined
+isPropertyPresent|Check that an object field is neither null nor undefined
+isTruthy|Use truthiness to narrow a value
+keyIn|Narrow a candidate key using an object
+mapHas|Test membership of a map key
+not|Negate a predicate
+objectAssign|Merge object properties into a target
+objectHasIn|Check object membership including inherited properties
+objectHasOwn|Check for a directly owned property
+objectMapValues|Transform the values in a record
+objectUpdate|Apply a typed partial update in place
+safeCastTo|Perform a type checked cast
+setHas|Check whether a set contains a value
+stringEndsWith|Check a string suffix
+stringSplit|Split a literal string on a separator
+stringStartsWith|Check a string prefix
+shorten|Which internal formatting helper shortens long text?

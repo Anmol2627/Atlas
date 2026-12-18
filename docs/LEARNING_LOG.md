@@ -1,0 +1,85 @@
+# CodeAtlas learning log
+
+## Phase 3 • What changes a retrieval result?
+
+A chunk is the unit the model must compress into one vector. If the function name and explanation land in different chunks, a useful body can rank first while the declaration is absent. A broad chunk can also mix unrelated topics. Fixed windows are predictable and repeat boundary tokens. Recursive splitting tries language separators before falling back to smaller units. AST splitting uses the syntax tree to isolate declarations. It still needs a fallback for unsupported languages and oversized bodies.
+
+Parent-child retrieval embeds small children and fetches the enclosing function or method after search. This can restore the signature, conditions and return paths needed to interpret one match. A nested method expands to its own declaration, not the whole file. Parent expansion cannot improve the rank of the child after search. Evaluate the evidence delivered separately from ranking.
+
+A bi-encoder runs a network separately on each query and document. Documents can be processed once. A contrastive training loss such as InfoNCE for a positive pair (q,d+) is
+
+    -log(exp(sim(q,d+)/T) / sum_j exp(sim(q,d_j)/T))
+
+The denominator includes the positive and competing documents. Lower temperature T amplifies score differences. Training rewards a high positive score relative to the alternatives. Inference uses frozen weights. CodeRankEmbed also conditions queries with an instruction.
+
+Normalize a vector by dividing by its L2 length. For unit vectors, cosine equals dot product and squared Euclidean distance equals 2 minus twice that dot product. The same dimensions alone do not make two models compatible. A raw float32 vector needs 4D bytes, so 384, 768 and 1024 dimensions cost 1536, 3072 and 4096 bytes respectively before any index overhead.
+
+Batching amortizes model invocation costs. Padding to the longest example in a batch can waste compute. Standard attention work grows quadratically with token length. Larger batches and longer sequences also increase temporary memory. The local SQLite cache avoids repeat inference for identical input, model revision, role and formatting. A renamed file can reuse the vector but needs new citation metadata.
+
+Going from 75% to 95% is +20 percentage points. Relative improvement is (95 - 75) / 75 = 26.67%. A zero baseline has no defined relative percentage improvement.
+
+Exercise: compare ranks for 'Get the first N elements as a list' and 'Produce overlapping pairs of consecutive values' across validation JSON files. Explain why improving the aggregate can still lose an individual result. Then use a multi-window function to compare a child excerpt with its parent.
+
+Interview practice: Why can a bi-encoder precompute code vectors? When can a larger parent harm the answer? Why separate repository splits from model selection?
+
+## Phase 2 • Reading code without executing it
+
+A repository stores history. A branch points to a commit and can move. A commit records a tree, parents and metadata. Its Git object ID identifies that commit. A SHA-256 digest of one file answers a different question about identical bytes. Two commits can share an unchanged file hash.
+
+Raw source preserves spelling and layout. A concrete syntax tree includes punctuation and nodes for declarations. An abstract syntax tree emphasizes program structure. Tree-sitter builds a concrete syntax tree. We select named nodes to build a smaller symbol model. For example, (function_definition name: (identifier) @name) captures the identifier in a Python declaration. Each grammar has its own node names.
+
+Static analysis inspects syntax without running the program. Runtime analysis observes actual values and behavior on particular inputs. A client.save() call might use different classes depending on configuration. A syntax capture alone cannot resolve that. Cross-file resolution requires imports, scopes and often types or runtime evidence.
+
+Paths, declaration kinds, signatures and documentation can distinguish a definition from a mere mention or let retrieval filter by language. Phase 2 records these fields separately. We have not measured their effect on ranking.
+
+Exercises: compare the Python decorator and method byte ranges in tests/fixtures/python.txt. In a disposable Git repository, change a committed file without committing and repeat ingestion. Predict the SHA and content digest, then commit and compare again.
+
+Interview prompts: Why store both hashes? Why can syntax parsing succeed while a program fails at runtime? What would you need to resolve client.save() across files?
+
+## Phase 1, milestone 1 — Foundations and environment
+
+An index stores code chunks with their paths, line ranges and embeddings.
+At query time, embed the question in the same space and rank chunks by
+similarity. An optional generator reads the selected evidence. Inspect the
+retrieved lines first to distinguish missing evidence from a bad answer.
+
+For a query (1, 2) and chunk (2, 4), the dot product is 10 and the
+product of lengths is 10. Cosine similarity is 1. Euclidean distance
+is sqrt(5). Scaling a vector changes its length but preserves its direction
+when the scale is positive. Cosine is undefined for a zero vector.
+
+Exact search establishes a reference ranking. Approximate search can miss
+neighbors. Even exact search can rank irrelevant code first. Human judgments
+are needed to evaluate relevance.
+
+### Local checks
+
+Windows build 26300, Python 3.12.10, uv 0.13.6, Git 2.50.1.windows.1,
+WSL 2.6.3.0 with default version 2. Docker CLI absent from PATH.
+Git resolves to the user profile. Create a local project repository and
+verify its root before staging any files. No application tests or retrieval
+measurements yet.
+
+### Checkpoint
+
+For query (1, 2), compare (2, 4) and (1, 1) by cosine and Euclidean
+distance. Explain the difference. Then describe how to diagnose a wrong
+answer when the correct source was retrieved. Understanding check pending.
+
+## Phase 1 implementation
+
+1. The local Git root now isolates the project. uv.lock pins the environment. Ruff checks style, mypy checks application types and pytest exercises behavior.
+2. Trace a file through sources(), Encoder.split() and windows(). Character offsets retain exact snippets while a stride of 160 tokens repeats 32 tokens across full windows.
+3. Encoder.encode() projects both code and questions into the same vector space. index() stores chunks in batches. search() requests exact cosine ranking with source payloads.
+4. ask prints evidence before optional generation. A retrieval failure is visible even without a chat model.
+5. metrics() separates coverage, any success and ranking. The host extraction miss at rank one shows how a related function can outrank the correct operation.
+
+Exercise: inspect email.py and domain.py. Predict how the ranking changes for "split an address at the last @". Ask the CLI and compare. Keep the baseline labels unchanged.
+
+Interview prompts: Why must both encoders share a revision? How can hit rate exceed recall? Why does full Recall@3 allow MRR@3 below one? Answers pending the student's attempt.
+
+## LangChain migration
+
+Trace a Document from SourceLoader through SourceSplitter to QdrantVectorStore. Its page_content holds code and its metadata holds the citation. The model maps queries and documents into one space. The optional pipe operator connects prompt formatting, chat inference and text parsing.
+
+Exercise: change the repeated-line test to four copies of the same line. Predict the three line ranges before running it. Why would searching for the first occurrence fail? Why can equal benchmark scores hide different retrieval behavior?

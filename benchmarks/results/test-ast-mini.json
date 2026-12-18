@@ -1,0 +1,344 @@
+{
+  "summary": {
+    "split": "test",
+    "model": "mini",
+    "strategy": "ast",
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+    "commit": "ce1c164b52906b77dd76522f2c5ecef12b251087",
+    "chunks": 393,
+    "queries": 40,
+    "batch": 4,
+    "size": 192,
+    "overlap_fixed": 32,
+    "embedding_seconds": 54.93752550000136,
+    "chunks_per_second": 7.153580297314088,
+    "median_ms": 41.543300001649186,
+    "p95_ms": 51.02709999846411,
+    "peak_mib": 505.32421875,
+    "hit1": 0.225,
+    "hit5": 0.5,
+    "mrr5": 0.33
+  },
+  "results": [
+    {
+      "query": "Read a typed element using a negative index",
+      "path": "source/array-at.ts",
+      "byte": 947,
+      "rank": 0,
+      "latency_ms": 51.02709999846411,
+      "context_bytes": 1761
+    },
+    {
+      "query": "Combine arrays preserving precise types",
+      "path": "source/array-concat.ts",
+      "byte": 2168,
+      "rank": 0,
+      "latency_ms": 51.775899999483954,
+      "context_bytes": 2483
+    },
+    {
+      "query": "Retrieve the first tuple element",
+      "path": "source/array-first.ts",
+      "byte": 1178,
+      "rank": 0,
+      "latency_ms": 56.791099999827566,
+      "context_bytes": 2774
+    },
+    {
+      "query": "Narrow a value by checking array membership",
+      "path": "source/array-includes.ts",
+      "byte": 2009,
+      "rank": 4,
+      "latency_ms": 47.30579999886686,
+      "context_bytes": 1102
+    },
+    {
+      "query": "Locate the first position of an array element",
+      "path": "source/array-index-of.ts",
+      "byte": 1156,
+      "rank": 4,
+      "latency_ms": 44.488100000307895,
+      "context_bytes": 650
+    },
+    {
+      "query": "Combine array values into a delimited string",
+      "path": "source/array-join.ts",
+      "byte": 3838,
+      "rank": 1,
+      "latency_ms": 43.12240000217571,
+      "context_bytes": 1344
+    },
+    {
+      "query": "Find the final occurrence of an element in an array",
+      "path": "source/array-last-index-of.ts",
+      "byte": 1174,
+      "rank": 1,
+      "latency_ms": 44.05319999932544,
+      "context_bytes": 1716
+    },
+    {
+      "query": "Get the final element of a tuple",
+      "path": "source/array-last.ts",
+      "byte": 1221,
+      "rank": 0,
+      "latency_ms": 33.50750000026892,
+      "context_bytes": 2635
+    },
+    {
+      "query": "Remove a readonly restriction from a value",
+      "path": "source/as-writable.ts",
+      "byte": 932,
+      "rank": 0,
+      "latency_ms": 43.89380000066012,
+      "context_bytes": 1277
+    },
+    {
+      "query": "Throw when a value is undefined",
+      "path": "source/assert-defined.ts",
+      "byte": 973,
+      "rank": 2,
+      "latency_ms": 40.164300000469666,
+      "context_bytes": 995
+    },
+    {
+      "query": "Assert that an unknown exception is an Error",
+      "path": "source/assert-error.ts",
+      "byte": 1637,
+      "rank": 1,
+      "latency_ms": 48.52709999977378,
+      "context_bytes": 3135
+    },
+    {
+      "query": "Check exhaustiveness in a switch default case",
+      "path": "source/assert-never.ts",
+      "byte": 828,
+      "rank": 0,
+      "latency_ms": 42.10160000002361,
+      "context_bytes": 2247
+    },
+    {
+      "query": "Reject a null or undefined value using an assertion",
+      "path": "source/assert-present.ts",
+      "byte": 1017,
+      "rank": 0,
+      "latency_ms": 40.96610000124201,
+      "context_bytes": 2324
+    },
+    {
+      "query": "Assert a boolean condition for type narrowing",
+      "path": "source/assert.ts",
+      "byte": 691,
+      "rank": 0,
+      "latency_ms": 40.924299999460345,
+      "context_bytes": 3107
+    },
+    {
+      "query": "Render an arbitrary value for a diagnostic message",
+      "path": "source/describe-value.ts",
+      "byte": 1786,
+      "rank": 0,
+      "latency_ms": 41.98479999831761,
+      "context_bytes": 2237
+    },
+    {
+      "query": "Check a minimum array length",
+      "path": "source/has-at-least.ts",
+      "byte": 3198,
+      "rank": 1,
+      "latency_ms": 39.58060000149999,
+      "context_bytes": 1225
+    },
+    {
+      "query": "Assign fields while skipping an own proto key",
+      "path": "source/internal-proto.ts",
+      "byte": 619,
+      "rank": 2,
+      "latency_ms": 38.69889999987208,
+      "context_bytes": 2951
+    },
+    {
+      "query": "Predicate to filter out undefined",
+      "path": "source/is-defined.ts",
+      "byte": 518,
+      "rank": 0,
+      "latency_ms": 37.135599999601254,
+      "context_bytes": 1702
+    },
+    {
+      "query": "Determine whether a collection contains no items",
+      "path": "source/is-empty.ts",
+      "byte": 637,
+      "rank": 0,
+      "latency_ms": 39.78570000253967,
+      "context_bytes": 2281
+    },
+    {
+      "query": "Compare two types for equality",
+      "path": "source/is-equal-type.ts",
+      "byte": 1436,
+      "rank": 4,
+      "latency_ms": 44.68550000092364,
+      "context_bytes": 2159
+    },
+    {
+      "query": "Check whether a number represents infinity",
+      "path": "source/is-infinite.ts",
+      "byte": 371,
+      "rank": 1,
+      "latency_ms": 42.2446000011405,
+      "context_bytes": 1847
+    },
+    {
+      "query": "Narrow an array to one with at least one element",
+      "path": "source/is-non-empty.ts",
+      "byte": 1241,
+      "rank": 0,
+      "latency_ms": 39.059000002453104,
+      "context_bytes": 1364
+    },
+    {
+      "query": "Filter nullish values using a type predicate",
+      "path": "source/is-present.ts",
+      "byte": 370,
+      "rank": 0,
+      "latency_ms": 37.56479999719886,
+      "context_bytes": 1665
+    },
+    {
+      "query": "Check that a particular property is not undefined",
+      "path": "source/is-property-defined.ts",
+      "byte": 2220,
+      "rank": 2,
+      "latency_ms": 39.77709999890067,
+      "context_bytes": 3134
+    },
+    {
+      "query": "Check that an object field is neither null nor undefined",
+      "path": "source/is-property-present.ts",
+      "byte": 2316,
+      "rank": 0,
+      "latency_ms": 41.76450000159093,
+      "context_bytes": 2240
+    },
+    {
+      "query": "Use truthiness to narrow a value",
+      "path": "source/is-truthy.ts",
+      "byte": 1734,
+      "rank": 1,
+      "latency_ms": 37.53610000057961,
+      "context_bytes": 2074
+    },
+    {
+      "query": "Narrow a candidate key using an object",
+      "path": "source/key-in.ts",
+      "byte": 5698,
+      "rank": 0,
+      "latency_ms": 36.72459999870625,
+      "context_bytes": 2946
+    },
+    {
+      "query": "Test membership of a map key",
+      "path": "source/map-has.ts",
+      "byte": 1673,
+      "rank": 1,
+      "latency_ms": 40.79439999986789,
+      "context_bytes": 1728
+    },
+    {
+      "query": "Negate a predicate",
+      "path": "source/not.ts",
+      "byte": 3461,
+      "rank": 1,
+      "latency_ms": 50.962600002094405,
+      "context_bytes": 2962
+    },
+    {
+      "query": "Merge object properties into a target",
+      "path": "source/object-assign.ts",
+      "byte": 9191,
+      "rank": 2,
+      "latency_ms": 41.32210000170744,
+      "context_bytes": 2121
+    },
+    {
+      "query": "Check object membership including inherited properties",
+      "path": "source/object-has-in.ts",
+      "byte": 3898,
+      "rank": 0,
+      "latency_ms": 42.20810000333586,
+      "context_bytes": 2614
+    },
+    {
+      "query": "Check for a directly owned property",
+      "path": "source/object-has-own.ts",
+      "byte": 2962,
+      "rank": 0,
+      "latency_ms": 37.87139999985811,
+      "context_bytes": 4122
+    },
+    {
+      "query": "Transform the values in a record",
+      "path": "source/object-map-values.ts",
+      "byte": 16261,
+      "rank": 0,
+      "latency_ms": 50.94530000133091,
+      "context_bytes": 520
+    },
+    {
+      "query": "Apply a typed partial update in place",
+      "path": "source/object-update.ts",
+      "byte": 10503,
+      "rank": 2,
+      "latency_ms": 39.854899998317705,
+      "context_bytes": 2522
+    },
+    {
+      "query": "Perform a type checked cast",
+      "path": "source/safe-cast-to.ts",
+      "byte": 710,
+      "rank": 0,
+      "latency_ms": 42.385799999465235,
+      "context_bytes": 1952
+    },
+    {
+      "query": "Check whether a set contains a value",
+      "path": "source/set-has.ts",
+      "byte": 1945,
+      "rank": 4,
+      "latency_ms": 40.522499999497086,
+      "context_bytes": 612
+    },
+    {
+      "query": "Check a string suffix",
+      "path": "source/string-ends-with.ts",
+      "byte": 1189,
+      "rank": 0,
+      "latency_ms": 50.67309999867575,
+      "context_bytes": 2602
+    },
+    {
+      "query": "Split a literal string on a separator",
+      "path": "source/string-split.ts",
+      "byte": 1848,
+      "rank": 5,
+      "latency_ms": 42.49509999863221,
+      "context_bytes": 1735
+    },
+    {
+      "query": "Check a string prefix",
+      "path": "source/string-starts-with.ts",
+      "byte": 1188,
+      "rank": 2,
+      "latency_ms": 37.287600000126986,
+      "context_bytes": 2594
+    },
+    {
+      "query": "Which internal formatting helper shortens long text?",
+      "path": "source/describe-value.ts",
+      "byte": 5578,
+      "rank": 1,
+      "latency_ms": 39.68720000193571,
+      "context_bytes": 2104
+    }
+  ]
+}

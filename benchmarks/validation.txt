@@ -1,0 +1,60 @@
+take|Get the first N elements as a list
+tabulate|Apply a function to an increasing sequence of integers
+tail|Retrieve the final N items of a stream
+consume|Advance an iterator without saving the values
+nth|Return one element by position or a default
+all_equal|Check whether every element has the same key
+quantify|Count how often a predicate holds
+pad_none|Continue a finite iterator indefinitely with null placeholders
+ncycles|Replay the entire sequence a specified number of times
+dotproduct|Sum products of corresponding vector elements
+flatten|Remove one level of nesting from a list of lists
+repeatfunc|Invoke a callable repeatedly with the same arguments
+pairwise|Produce overlapping pairs of consecutive values
+grouper|Divide input into fixed length groups with configurable incomplete group handling
+roundrobin|Take turns yielding from multiple iterables until all are exhausted
+partition|Split input into false and true streams using a predicate
+powerset|Generate every subset including the empty set
+unique_everseen|Deduplicate globally while keeping encounter order
+unique_justseen|Collapse consecutive equal elements only
+unique|Sort and remove duplicates from possibly unhashable elements
+iter_except|Keep calling a function until it throws the specified exception
+first_true|Find the first matching value or a fallback
+random_product|Sample one tuple from a Cartesian product
+random_permutation|Randomly reorder a selection without repeating positions
+random_combination|Pick an ordered-by-position sample without replacement
+random_combination_with_replacement|Draw a sorted sample allowing repeated positions
+nth_combination|Find a combination by its lexicographic index
+prepend|Put one new value before an existing iterable
+convolve|Apply a discrete convolution kernel to a signal
+before_and_after|Split at the first failure of a predicate preserving the boundary item
+triplewise|Yield consecutive overlapping triples
+sliding_window|Generate moving windows of a requested width
+subslices|Enumerate contiguous nonempty slices
+polynomial_from_roots|Build polynomial coefficients from known zeros
+iter_index|Find all indices where a target value occurs
+sieve|List primes below a bound
+transpose|Turn matrix rows into columns
+reshape|Change a tensor's dimensions
+matmul|Multiply two matrices
+factor|Yield prime factors of an integer
+polynomial_eval|Compute the value of a polynomial at a point
+sum_of_squares|Add the squares of sequence elements
+polynomial_derivative|Differentiate a polynomial represented by coefficients
+totient|Count positive integers relatively prime to a number
+is_prime|Test whether one integer is prime
+loops|Run a loop a fixed number of times without an index
+multinomial|Count arrangements with repeated categories
+running_median|Track the middle value as observations arrive
+running_mean|Compute a moving arithmetic average
+running_min|Maintain the smallest element over a rolling interval
+running_max|Maintain the largest element over a rolling interval
+running_statistics|Compute streaming summary statistics
+random_derangement|Shuffle so no element stays in its original position
+_sliding_window_islice|Which internal window implementation uses slices of iterators?
+_sliding_window_deque|Which helper uses a double ended queue for windows?
+_flatten_tensor|Which internal routine flattens tensor dimensions?
+_factor_pollard|Where is Pollard factorization implemented?
+_shift_to_odd|Remove factors of two with a bit shift
+_strong_probable_prime|Which helper performs a strong probable primality test?
+_running_median_windowed|Which internal helper handles median with a bounded window?

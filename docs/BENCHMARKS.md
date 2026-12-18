@@ -1,0 +1,93 @@
+# Phase 1 retrieval baseline
+
+## Phase 3 • Declaration retrieval protocol
+
+### Validation measurements
+
+| Splitter | Encoder | Children | Hit@1 | Hit@5 | MRR@5 | Chunks/s | Median ms | p95 ms | Peak MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fixed | MiniLM | 91 | 31.67% | 75.00% | 0.4889 | 6.16 | 34.8 | 45.6 | 489 |
+| Recursive | MiniLM | 108 | 56.67% | 95.00% | 0.7219 | 8.83 | 30.8 | 34.5 | 419 |
+| AST | MiniLM | 119 | 60.00% | 96.67% | 0.7383 | 6.50 | 45.5 | 93.5 | 497 |
+| AST | BGE-M3 | 119 | 60.00% | 88.33% | 0.7092 | 0.39 | 505.5 | 588.6 | 1897 |
+| AST | CodeRankEmbed | 119 | 60.00% | 91.67% | 0.7247 | 1.01 | 223.6 | 290.4 | 927 |
+
+The selector returned ATLAS_STRATEGY=ast, ATLAS_MODEL=mini and ATLAS_BATCH=4 before test evaluation. This improves top-five coverage over fixed by 13 questions, 21.67 percentage points or 28.89% relative. The lead over recursive is one question. The two larger models tied MiniLM on first-place hits and lost on ranks two to five. A model's longer maximum context cannot directly increase the information in the same short children. These measurements do not isolate the cause of any model's errors.
+
+### Reproduction
+
+Held-out evaluation ran once with `uv run python benchmarks/run.py ast mini --split test`. Across 49 TypeScript files, 393 children and 40 queries the selected configuration reached 9/40 first hits (22.5%), 20/40 top-five hits (50%) and 0.3300 MRR@5. Measured embedding rate was 7.15 children/s, median query time 41.5 ms, p95 51.0 ms and peak working set 505 MiB. See [the held-out records](../benchmarks/results/test-ast-mini.json). Some system activity including test and type-check processes overlapped timing runs. Times are observations, not service-level guarantees.
+
+For example, arrayFirst and arrayAt were misses. Overload signatures and leading JSDoc can lie outside the implementation node. This could separate descriptive language from the target. The score also penalizes retrieving an overload instead of the implementation. These are hypotheses to study with a fresh split. No alternative was scored on this test. The selection is provisional and unsuited to an unconditional production rollout.
+
+Final checks passed with 31 tests in 73.63 seconds including the PostgreSQL and original retrieval regression tests, plus Ruff lint, format and mypy across 25 Python files.
+
+Use Python 3.12 and `uv sync --locked`. Run from the root. Download commands fetch data only. A cached MiniLM can run offline. On a fresh machine allow Hugging Face access on the first MiniLM run.
+
+```powershell
+uv run python benchmarks/prepare.py
+uv run python benchmarks/fetch_weights.py code
+uv run python benchmarks/fetch_weights.py bge
+uv run python benchmarks/run.py fixed mini
+uv run python benchmarks/run.py recursive mini
+uv run python benchmarks/run.py ast mini
+uv run python benchmarks/run.py ast bge
+uv run python benchmarks/run.py ast code
+uv run python benchmarks/select_config.py
+```
+
+The first stage fixes MiniLM. The second fixes the winning strategy (AST on this run). Select by descending validation MRR@5, breaking ties by higher Hit Rate@5, lower p95 then lower peak memory. Evaluate only the chosen pair using `uv run python benchmarks/run.py STRATEGY MODEL --split test`. Results are written to benchmarks/results by split, strategy and model. Copy those files before rerunning if keeping previous timing data.
+
+The validation set labels 60 declarations in more-itertools/more-itertools at 38a26e64cb4527d8130cc1c64bb182cd3841946e, limited to more_itertools/recipes.py. The test set labels 40 declarations across the source tree of sindresorhus/ts-extras at ce1c164b52906b77dd76522f2c5ecef12b251087. No test rankings enter selection. Hand-authored queries were checked against source names and documentation. Each label must resolve to exactly one extracted declaration. This is not an independently judged dataset. The test changes language, domain, code style and file layout together.
+
+Each query targets a single definition. The first child containing its name's starting UTF-8 byte in the target path counts. Rank 0 means absent from the first five. Recall@5 equals Hit Rate@5 under these single-target labels. MRR@5 averages reciprocal ranks with misses scored zero. A relevant body or expanded parent without a matching child anchor earns no credit. The protocol measures definition finding and does not score generated answers. Phase 1 file-level scores are not comparable.
+
+All comparisons use exact in-memory Qdrant cosine retrieval, FP32 CPU inference with two Torch threads and document batches of four. Input windows share the pinned MiniLM tokenizer, a 192-token budget and 32-token overlap for fixed windows. Recursive and AST use non-overlapping boundaries. The persistent cache is off, identical document inputs within a batch request can be deduplicated. The model is warmed with one query. Throughput counts child chunks per second during embedding only. Query timings include one embedding, search and in-memory parent expansion. They exclude process startup, model loading, network, storage initialization and generation. Windows peak working set covers the process, including loaded libraries and the index. Single-run timing is sensitive to system load. No throughput or memory extrapolation to large deployments is justified.
+
+### Model records
+
+| Alias | Official model and revision | Dense dimensions | Input limit | License | Input |
+|---|---|---:|---:|---|---|
+| mini | [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/c9745ed1d9f207416be6d2e6f8de32d1f16199bf) | 384 | 256 | Apache-2.0 | Plain question and code, mean pooling |
+| bge | [BGE-M3](https://huggingface.co/BAAI/bge-m3/tree/5617a9f61b028005a4858fdac845db406aefb181) | 1024 | 8192 | MIT | Plain question and code, dense CLS only |
+| code | [CodeRankEmbed](https://huggingface.co/nomic-ai/CodeRankEmbed/tree/3c4b60807d71f79b43f3c4363786d9493691f8b1) | 768 | 8192 | MIT | Prefix questions with `Represent this query for searching relevant code: ` and leave code plain, CLS pooling |
+
+Token limits include formatting and special tokens. Inputs beyond model limits truncate. MiniLM uses LangChain HuggingFaceEmbeddings on CPU. BGE uses Transformers XLMRobertaModel with memory-mapped weights-only loading. CodeRankEmbed's published usage enables custom model code. CodeAtlas reads verified safetensors and implements its pinned NomicBERT forward pass locally with Torch. It does not execute Python supplied with the weights. Numerical parity with the upstream custom implementation has not been independently established. Benchmark numbers describe these local adapters.
+
+## Phase 2 measurements on Windows, Python 3.12.10
+
+Final verification: 26 tests passed in 38.87 seconds, including PostgreSQL insert, repeat upsert and JSON readback, Unicode ranges, malformed-file recovery, local Git and the original retrieval tests. Windows blocked pg_ctl in the restricted sandbox, so the passing suite used an authorized local process with a fresh test directory and offline MiniLM cache. Ruff lint and formatting and mypy passed across 17 files. The GitHub CLI dry run for is-stream emitted four files and no errors. Compose was not runtime-tested.
+
+Run `uv run --locked python benchmarks/parse_speed.py`. One measured run warmed three grammars and repeatedly parsed the three small fixture files 1,000 times each. Tree construction, captures and typed symbol extraction took 0.3584 seconds for 3,000 files (8,370.8 files/s, 1.51 MiB/s). Excludes network, discovery, hashing, PostgreSQL and disk reads. Fixture sizes and line endings affect throughput. This is a microbenchmark, not a capacity estimate.
+
+Public main branches fetched via GitHub API and codeload, analyzed in memory. Each run used a fresh process. Parse times include cold grammar setup and exclude transport and persistence. Counts include imports. No syntax errors reported. Branches can advance.
+
+| Repository | SHA | Files | Symbols | Parse seconds |
+|---|---|---:|---:|---:|
+| pallets/markupsafe | 4e111271b1494995708a9e878a10829b5e10c7ba | 12 | 163 | 0.01885 |
+| sindresorhus/is-stream | 7a154e620ac1c4fabacf92af64d60e6083c6a8d1 | 4 | 17 | 0.01978 |
+| sindresorhus/ts-extras | ce1c164b52906b77dd76522f2c5ecef12b251087 | 97 | 588 | 0.20916 |
+
+The unchanged Phase 1 22-question benchmark reproduced all nine metrics below. No retrieval gain is claimed from Phase 2.
+
+## Phase 1 procedure
+
+Run `uv sync --locked` and `uv run --locked codeatlas benchmark` from the root. Use the supplied corpus and queries unchanged. The command prints ranked paths and macro averages. It rebuilds a separate in-memory Qdrant index each time.
+
+Measured twice on Windows with Python 3.12.10, CPU (two Torch threads), sentence-transformers/all-MiniLM-L6-v2 revision c9745ed1d9f207416be6d2e6f8de32d1f16199bf, normalized 384-dimensional vectors, exact cosine, 192 tokens with 32 overlap, no generator. See uv.lock for dependency versions.
+
+| K | Recall@K | Hit Rate@K | MRR@K |
+|---|---|---|---|
+| 1 | 0.909091 | 0.954545 | 0.954545 |
+| 3 | 1.000000 | 1.000000 | 0.977273 |
+| 5 | 1.000000 | 1.000000 | 0.977273 |
+
+Each of 24 synthetic Python files contains one two-line function. I reviewed the 22 hand-written questions against their functions. Twenty have one relevant file and two have two. Four files serve as distractors. No independent human review has been recorded. Each file produces one chunk. Labels are relative paths. All evidence spans lines 1–2.
+
+For each question count unique relevant files among the first K chunks divided by expected files for recall. Score any match as 1 for hit rate. Score the first match as 1/rank for reciprocal rank, or 0 if absent. Average each over questions. The host extraction query ranked email.py before domain.py. Thus MRR@5 is (21 + 1/2)/22.
+
+This small development fixture has strong lexical cues. Scores do not estimate performance on real projects, multi-chunk functions, server throughput or generation accuracy. Preserve this fixture and add a separate held-out corpus for broader claims.
+
+## LangChain rerun
+
+The LangChain run matched all nine values above to six decimals. The email host extraction result still ranked second. This establishes aggregate parity for these fixtures only. The pre-migration implementation and lockfile were archived locally in data/phase1-original.zip (ignored by Git). Extract to a separate folder for historical comparisons.
