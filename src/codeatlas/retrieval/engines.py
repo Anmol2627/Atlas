@@ -1,4 +1,4 @@
-"""Source-aware ranking of LangChain documents, with per-channel evidence."""
+"""Source-aware ranking of LangChain documents with per-channel evidence."""
 
 import re
 from collections import Counter, defaultdict

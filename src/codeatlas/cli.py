@@ -24,10 +24,32 @@ def main() -> None:
     lookup.add_argument("collection")
     lookup.add_argument("question")
     lookup.add_argument("-k", type=int, default=5)
+    search_parser = commands.add_parser("search")
+    search_parser.add_argument("collection")
+    search_parser.add_argument("question")
+    search_parser.add_argument(
+        "--mode", choices=["dense", "bm25", "hybrid", "symbol"], default="hybrid"
+    )
+    search_parser.add_argument("-k", "--top-k", type=int, default=5)
+    for field in ("repository", "commit", "language", "path"):
+        search_parser.add_argument("--" + field)
+    search_parser.add_argument("--dense-k", type=int, default=30)
+    search_parser.add_argument("--sparse-k", type=int, default=30)
+    search_parser.add_argument("--rrf-k", type=int, default=60)
+    search_parser.add_argument("--ef", type=int, default=128)
+    search_parser.add_argument("--exact", action="store_true")
     ingest_parser = commands.add_parser("ingest")
     ingest_parser.add_argument("source")
     ingest_parser.add_argument("--dry-run", action="store_true", help="Skip PostgreSQL")
     args = parser.parse_args()
+    if args.cmd == "search":
+        from codeatlas.retrieval.command import run_search
+
+        try:
+            run_search(args)
+        except ValueError as error:
+            parser.error(str(error))
+        return
     if args.cmd in {"build", "lookup"}:
         from codeatlas.retrieval.optimized import execute
 

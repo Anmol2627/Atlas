@@ -6,7 +6,7 @@ from langchain_core.embeddings import Embeddings
 from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient, models
 
-from codeatlas.retrieval.search import (
+from codeatlas.retrieval.engines import (
     Dense,
     Filters,
     Hybrid,
@@ -114,3 +114,15 @@ def test_fusion() -> None:
     assert fuse({}, 5) == []
     assert len(fuse({"dense": left, "bm25": []}, 5)) == 2
     assert not fuse({"dense": left}, 3, filters=Filters(repository="two"))
+
+
+def test_metrics_with_duplicates() -> None:
+    from math import log2
+
+    from codeatlas.evaluation.ranking import ranking_metrics
+
+    m = ranking_metrics(["miss", "a", "a", "b"], {"a", "b"}, 3)
+    assert m["precision"] == pytest.approx(1 / 3)
+    assert m["recall"] == m["mrr"] == 0.5
+    assert m["ndcg"] == pytest.approx((1 / log2(3)) / (1 + 1 / log2(3)))
+    assert ranking_metrics([], {"a"}, 10)["ndcg"] == 0

@@ -14,7 +14,7 @@ from codeatlas.ingestion.models import Report
 from codeatlas.ingestion.pipeline import SnapshotLoader
 from codeatlas.ingestion.snapshot import snapshot
 from codeatlas.retrieval import connect
-from codeatlas.retrieval.search import Dense
+from codeatlas.retrieval.engines import Dense
 
 
 def configured() -> Provider:
