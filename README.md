@@ -1,5 +1,24 @@
 # CodeAtlas
 
+## Phase 5 • Optional reranking and bounded source context
+
+From the project root, use a collection produced by `codeatlas build` with the same embedding configuration. PowerShell example for a local Git repository with an existing commit
+
+```powershell
+uv sync --locked
+uv run codeatlas build .
+$collection = Read-Host "Collection name printed by build"
+uv run codeatlas search $collection "Where is reciprocal rank fusion implemented?" --no-rerank --context --budget 1024
+uv run python benchmarks/fetch_reranker.py
+uv run codeatlas search $collection "Where is reciprocal rank fusion implemented?" --rerank --candidates 20 --dense-k 50 --sparse-k 50 -k 5 --context --budget 1024
+```
+
+BGE is opt-in. The download needs about 2.3 GB plus runtime space. Search reads local weights only. The first use of a tiktoken encoding can download its vocabulary. See [.env.example](.env.example) for defaults. CLI flags override the environment. The candidate cap must cover top-k and cannot create hits beyond those returned by the retriever. Symbol lookup always bypasses scoring.
+
+With `--context`, read `text` for exact source, `tokens` for the evidence count, and join `citations[].rank` to `scores[].final_rank`. A score row can have no citation if it overlaps or exceeds the budget. Without context, search emits individual hits. Check stderr or the context JSON's `fallback` when rerank scores are null. Only `--generate` sends the question and bounded text to the configured chat endpoint. Confirm it is appropriate for your repository before use. Match ATLAS_CONTEXT_ENCODING to the generator and reserve room for instructions, question and response separately.
+
+See [the validation results](docs/BENCHMARKS.md) and [practice questions](docs/LEARNING_LOG.md).
+
 ## Phase 4 • Dense, lexical and hybrid search
 
 Run in the trusted project directory. A fresh build adds declaration keys for symbol lookup. Local mode uses exact dense search. For HNSW use the Qdrant server described below and set QDRANT_MODE=server before building.

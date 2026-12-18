@@ -1,11 +1,14 @@
+import argparse
+import json
 from collections.abc import Sequence
 from unittest.mock import Mock
 
 import pytest
 from langchain_core.documents import Document
 
+from codeatlas.retrieval.command import present
 from codeatlas.retrieval.context import assemble
-from codeatlas.retrieval.engines import SearchResult
+from codeatlas.retrieval.engines import ALL, SearchResult
 from codeatlas.retrieval.rerank import BGE, rank
 
 
@@ -34,6 +37,44 @@ def hits() -> list[SearchResult]:
         SearchResult(document=doc(s), score=1 / i, trace={})
         for i, s in enumerate(["first", "second", "third"], 1)
     ]
+
+
+@pytest.mark.parametrize(
+    "mode,flag,limit", [("symbol", True, 1), ("hybrid", False, 1), ("hybrid", None, 20)]
+)
+def test_search_context(
+    mode: str,
+    flag: bool | None,
+    limit: int,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("ATLAS_RERANK", "true")
+    monkeypatch.setenv("ATLAS_CANDIDATES", "20")
+    monkeypatch.setattr("tiktoken.get_encoding", lambda _: Bytes())
+    scorer = Mock(side_effect=RuntimeError("private"))
+    monkeypatch.setattr(BGE, "score", scorer)
+    retriever = Mock()
+    retriever.search.return_value = hits()
+    args = argparse.Namespace(
+        mode=mode,
+        rerank=flag,
+        question="q",
+        top_k=1,
+        context=True,
+        generate=False,
+        candidates=None,
+        budget=50,
+    )
+    present(args, retriever, ALL)
+    retriever.search.assert_called_once_with("q", limit, ALL)
+    captured = capsys.readouterr()
+    result = json.loads(captured.out)
+    assert result["text"].endswith("first") and result["tokens"] <= 50
+    assert "document" not in result["scores"][0]
+    assert result["fallback"] == ("RuntimeError" if limit == 20 else None)
+    assert scorer.call_count == int(limit == 20)
+    assert "private" not in captured.err
 
 
 def test_scores() -> None:

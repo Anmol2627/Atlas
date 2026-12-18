@@ -1,5 +1,21 @@
 # CodeAtlas learning log
 
+## Phase 5 • Why score twice?
+
+A bi-encoder computes a vector for each chunk once. A new query costs one encoding plus vector search. A cross-encoder reads the query and one candidate in a single sequence. Attention lets a word like “descending” interact directly with `reverse=True`. The classification head emits a relevance number called a logit. Larger ranks higher within this query. It is neither a calibrated probability nor comparable to an RRF score.
+
+A query about reversing sort order might put a function named reverse ahead of a sort helper. The second pass can fix that ordering only if the helper reached the shortlist. Fifty pairs mean 2.5 times the pair count of twenty. Padding, batch sizes and device overhead determine elapsed time. The 512-token pair cap is independent of the generation evidence budget.
+
+A context window is the model's total token allowance. For a hypothetical 4,096-token window with 600 prompt tokens and 1,000 reserved output tokens, at most 2,496 remain for evidence. Token boundaries can change where strings meet, so count the full rendered text including headers and separators. Leave margin for chat framing. [Lost in the Middle](https://arxiv.org/abs/2307.03172) found models can overlook evidence buried between distractors. We lead with the strongest evidence and avoid repeating it. These experiments measure evidence coverage, not generated answers.
+
+**Exercise** Pick one query from the validation JSON whose rank changes. Locate its label in benchmarks/validation.txt. Compare the original rank, reranked rank and context_hit. Repeat a local search with budgets 1024 and 128. Match the byte ranges against the indexed commit and identify whether truncation, ranking or the budget caused a miss.
+
+**Interview practice**
+
+1. If the target is ranked 27th, what can reranking the first 20 change?
+2. Why discard every rerank score if the last batch fails?
+3. Can Recall@5 increase while fewer correct declarations reach the generator? Give an example.
+
 ## Phase 4 • Debugging one query by hand
 
 Dense retrieval ranks by vector similarity. Sparse retrieval builds an inverted index mapping a token to the chunks containing it and their occurrence counts. A TF-IDF weight increases with term frequency and decreases with document frequency. BM25 saturates repeated terms and normalizes for document length. For a filtered corpus of N chunks, a term in df chunks, frequency f, length L and average length A, add the following score once per distinct query term.

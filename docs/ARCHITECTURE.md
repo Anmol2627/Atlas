@@ -1,5 +1,18 @@
 # Phase 1 architecture
 
+## Phase 5 search path
+
+```text
+Scoped LangChain documents -> dense + lexical -> RRF shortlist
+   -> optional BGE query/code pairs -> stable sort -> first K
+   -> parent or child -> subtract covered bytes -> count rendered evidence
+   -> citations and code -> optional LangChain chat prompt
+```
+
+The scorer contract in retrieval/rerank.py returns one logit per input, preserving alignment across batches. The adapter uses Transformers directly for local safetensors, explicit device/dtype, batch boundaries and raw scores. A compressor that drops candidates would lose information needed for the original ranks and fallback. The original SearchResult keeps each channel's trace. Ties retain retrieval order. Failed inference or incomplete/nonfinite scores discard the entire scoring pass. A configuration error such as a negative batch size fails before search.
+
+In retrieval/context.py, intervals are half-open UTF-8 byte offsets keyed by repository, commit and path. A stored AST parent (up to 16 KiB at indexing) must contain the exact child at its recorded offset. Otherwise the assembler starts with the child. It tries the uncovered pieces together and falls back to the child when the parent exceeds the remaining budget. Oversized children are skipped. Citation lines are one-based and inclusive. Newlines before each fragment shift its start line. No LLM rewrites source. Different source locations with identical text remain independently citable.
+
 ## Phase 4 • Search
 
 Retriever.search returns SearchResult objects carrying LangChain Documents and channel contributions. Dense delegates to QdrantVectorStore with a metadata filter and search parameters. Lexical reconstructs a term-to-chunk frequency map from paginated Qdrant payloads, without fetching vectors. Symbol mode uses simple and qualified declaration names in new payloads. A per-process instance can serve repeated queries. CLI lexical searches rebuild each invocation. Scoped statistics are recomputed over eligible documents, so very large collections would benefit from a persisted index and precomputed scopes.

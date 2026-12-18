@@ -38,6 +38,15 @@ def main() -> None:
     search_parser.add_argument("--rrf-k", type=int, default=60)
     search_parser.add_argument("--ef", type=int, default=128)
     search_parser.add_argument("--exact", action="store_true")
+    search_parser.add_argument("--rerank", action=argparse.BooleanOptionalAction)
+    search_parser.add_argument("--candidates", type=int)
+    search_parser.add_argument("--context", action="store_true")
+    search_parser.add_argument("--budget", type=int)
+    search_parser.add_argument(
+        "--generate",
+        action="store_true",
+        help="Send bounded evidence to the configured chat endpoint",
+    )
     ingest_parser = commands.add_parser("ingest")
     ingest_parser.add_argument("source")
     ingest_parser.add_argument("--dry-run", action="store_true", help="Skip PostgreSQL")
