@@ -14,6 +14,7 @@ from codeatlas.ingestion.models import Report
 from codeatlas.ingestion.pipeline import SnapshotLoader
 from codeatlas.ingestion.snapshot import snapshot
 from codeatlas.retrieval import connect
+from codeatlas.retrieval.search import Dense
 
 
 def configured() -> Provider:
@@ -25,18 +26,36 @@ def configured() -> Provider:
 
 
 def open_store(
-    db: QdrantClient, model: Provider, name: str | None = None
+    db: QdrantClient,
+    model: Provider,
+    name: str | None = None,
+    *,
+    benchmark_hnsw: bool = False,
 ) -> QdrantVectorStore:
-    prefix = f"p3_{model.namespace}_"
+    # Leave room for nested Qdrant segment paths on Windows.
+    prefix = f"p4_{model.namespace[:24]}_"
     if name is None:
-        name = prefix + uuid4().hex
+        name = prefix + uuid4().hex[:16]
         db.create_collection(
             name,
+            hnsw_config=models.HnswConfigDiff(
+                m=16,
+                ef_construct=100,
+                full_scan_threshold=10 if benchmark_hnsw else 10000,
+            ),
+            optimizers_config=models.OptimizersConfigDiff(
+                indexing_threshold=10, default_segment_number=1
+            )
+            if benchmark_hnsw
+            else None,
             vectors_config=models.VectorParams(
                 size=model.spec.dimension, distance=models.Distance.COSINE
             ),
         )
-    elif not name.startswith(prefix) or not name.replace("_", "").isalnum():
+    elif (
+        not name.startswith((prefix, f"p3_{model.namespace}_"))
+        or not name.replace("_", "").isalnum()
+    ):
         raise ValueError("incompatible collection")
     return QdrantVectorStore(
         client=db,
@@ -49,9 +68,7 @@ def open_store(
 def hits(
     store: QdrantVectorStore, question: str, k: int
 ) -> list[tuple[Document, float]]:
-    return store.similarity_search_with_score(
-        question, k=k, search_params=models.SearchParams(exact=True)
-    )
+    return [(r.document, r.score) for r in Dense(store).search(question, k)]
 
 
 def build(db: QdrantClient, provider: Provider, source: str, strategy: str) -> str:

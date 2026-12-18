@@ -79,6 +79,23 @@ class CodeChunker:
                         parent_end_byte=parent.end_byte,
                     )
                 output.append(Document(page_content=child, metadata=meta))
+        # Attach an exact lookup key only to the child containing the declaration.
+        for symbol in symbols:
+            pos = raw.find(symbol.name.encode(), symbol.start_byte, symbol.end_byte)
+            if pos < 0:
+                continue
+            scope = [
+                s.name
+                for s in symbols
+                if s.start_byte <= symbol.start_byte and symbol.end_byte <= s.end_byte
+            ]
+            for chunk in output:
+                m = chunk.metadata
+                if m["start_byte"] <= pos < m["end_byte"]:
+                    m.setdefault("definitions", []).extend(
+                        dict.fromkeys([symbol.name, ".".join(scope)])
+                    )
+                    break
         return output
 
     def parts(self, text: str, lang: str | None) -> list[tuple[int, str]]:
