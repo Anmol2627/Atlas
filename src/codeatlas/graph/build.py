@@ -78,6 +78,8 @@ def module(
         prefix = paths.join(paths.dirname(path), "../" * (dots - 1)) if dots else ""
         stem = paths.normpath(paths.join(prefix, spec[dots:].replace(".", "/")))
         options = [stem + ".py", paths.normpath(stem + "/__init__.py")]
+        if not dots:
+            options += ["src/" + x for x in options]
     else:
         if not spec.startswith(("./", "../")):
             return None
@@ -173,7 +175,10 @@ def build(repo: Repository, entries: Entries) -> Graph:
                 dest = module(path, spec, python, files)
                 if dest is None:
                     continue
-                edges.add(Link(file, "IMPORTS", dest))
+                inferred = (
+                    python and not spec.startswith(".") and dest.path.startswith("src/")
+                ) or (not python and not paths.splitext(spec)[1])
+                edges.add(Link(file, "IMPORTS", dest, inferred))
                 if alias:
                     bindings[alias].update(
                         names[dest.path, export] if export else {dest}
@@ -198,9 +203,9 @@ def build(repo: Repository, entries: Entries) -> Graph:
             return next(iter(matches)) if len(matches) == 1 else None
 
         # Carry lexical ownership down the AST, including nested declarations.
-        todo = [(tree, file)]
+        todo = [(tree, file, frozenset[str]())]
         while todo:
-            n, owner = todo.pop()
+            n, owner, shadowed = todo.pop()
             if n.type in {
                 "class_definition",
                 "class_declaration",
@@ -211,7 +216,12 @@ def build(repo: Repository, entries: Entries) -> Graph:
                 "method_definition",
             }:
                 owner = declarations.get((path, n.start_byte), owner)
-            todo.extend((child, owner) for child in n.named_children)
+            params = n.child_by_field_name("parameters")
+            if params:
+                shadowed = shadowed.union(
+                    text(c) for c in walk(params) if c.type == "identifier"
+                )
+            todo.extend((child, owner, shadowed) for child in n.named_children)
             relation = ""
             targets: list[str] = []
             if n.type in ("call", "call_expression", "new_expression"):
@@ -250,6 +260,8 @@ def build(repo: Repository, entries: Entries) -> Graph:
                 relation = "REFERENCES"
                 targets = [text(n)]
             for expr in targets:
+                if expr.partition(".")[0] in shadowed:
+                    continue
                 target = resolve(expr)
                 if (
                     not target

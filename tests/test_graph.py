@@ -30,6 +30,8 @@ def test_triples() -> None:
         )
         assert edge.inferred == (
             edge.kind in {"CALLS", "REFERENCES", "TESTS", "INHERITS_FROM"}
+            or edge.kind == "IMPORTS"
+            and a.language == "typescript"
         )
     expected = set((ROOT / "graph_labels.txt").read_text().splitlines())
     assert actual == expected - {"invoke CALLS execute"}
@@ -53,6 +55,20 @@ def test_ambiguous_and_invalid() -> None:
     assert graph.errors == ["bad.py"]
     assert not any(e.kind == "CALLS" for e in graph.edges)
     assert not any(v.path == "img.png" for v in graph.nodes)
+
+
+def test_src_and_parameter_shadowing() -> None:
+    graph = build(
+        REPO,
+        {
+            "src/pkg/lib.py": b"def work(): pass",
+            "main.py": b"from pkg.lib import work\ndef use(): work()\ndef skip(work): work()",
+        },
+    )
+    assert [
+        (e.source.name, e.target.name) for e in graph.edges if e.kind == "CALLS"
+    ] == [("use", "work")]
+    assert any(e.kind == "IMPORTS" and e.inferred for e in graph.edges)
 
 
 def test_module_alias() -> None:

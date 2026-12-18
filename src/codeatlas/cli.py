@@ -8,6 +8,9 @@ def main() -> None:
     load_dotenv(Path.cwd() / ".env")
     parser = argparse.ArgumentParser(prog="codeatlas")
     commands = parser.add_subparsers(dest="cmd", required=True)
+    from codeatlas.graph.command import options
+
+    options(commands.add_parser("graph"))
     build = commands.add_parser("index")
     build.add_argument("root", type=Path)
     build.add_argument("--size", type=int, default=192)
@@ -51,6 +54,14 @@ def main() -> None:
     ingest_parser.add_argument("source")
     ingest_parser.add_argument("--dry-run", action="store_true", help="Skip PostgreSQL")
     args = parser.parse_args()
+    if args.cmd == "graph":
+        from codeatlas.graph.command import run
+
+        try:
+            run(args)
+        except (ValueError, PermissionError) as exc:
+            parser.error(str(exc))
+        return
     if args.cmd == "search":
         from codeatlas.retrieval.command import run_search
 
