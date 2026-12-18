@@ -1,0 +1,10 @@
+{
+  "py/core.py": "class Base:\n    def ping(self): return 1\n\ndef work(): return 1\n",
+  "py/app.py": "from .core import Base, work as run\nclass Child(Base):\n    def execute(self): return run()\ndef callback(): return run\ndef invoke(): return Child().execute()\ndef unknown(obj): return obj.ping()\n",
+  "py/test_core.py": "from .core import work\ndef test_work(): assert work() == 1\n",
+  "js/math.js": "export function add(a,b) {return a+b;}\n",
+  "js/use.js": "import {add as sum} from './math.js';\nexport function compute() {return sum(1,2);}\n",
+  "ts/base.ts": "export class Parent {}\nexport function parseValue(): number { return 1; }\n",
+  "ts/app.ts": "import {Parent, parseValue} from './base';\nclass Derived extends Parent { read() {return parseValue();} }\n",
+  "ts/app.test.ts": "import {parseValue} from './base';\nfunction check() {return parseValue();}\n"
+}

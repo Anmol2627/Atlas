@@ -1,0 +1,64 @@
+{
+  "metrics": {
+    "all": {
+      "tp": 43,
+      "predicted": 43,
+      "expected": 44,
+      "precision": 1.0,
+      "recall": 0.9772727272727273
+    },
+    "CALLS": {
+      "tp": 6,
+      "predicted": 6,
+      "expected": 7,
+      "precision": 1.0,
+      "recall": 0.8571428571428571
+    },
+    "CONTAINS": {
+      "tp": 8,
+      "predicted": 8,
+      "expected": 8,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "DEFINES": {
+      "tp": 16,
+      "predicted": 16,
+      "expected": 16,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "IMPORTS": {
+      "tp": 5,
+      "predicted": 5,
+      "expected": 5,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "INHERITS_FROM": {
+      "tp": 2,
+      "predicted": 2,
+      "expected": 2,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "REFERENCES": {
+      "tp": 1,
+      "predicted": 1,
+      "expected": 1,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "TESTS": {
+      "tp": 5,
+      "predicted": 5,
+      "expected": 5,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "missed": [
+    "invoke CALLS execute"
+  ],
+  "extra": []
+}

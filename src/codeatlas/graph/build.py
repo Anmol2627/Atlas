@@ -1,0 +1,276 @@
+"""Construct a deterministic graph without importing repository code."""
+
+import hashlib
+import json
+import posixpath as paths
+import re
+from collections import defaultdict
+from collections.abc import Iterator
+from dataclasses import dataclass
+from pathlib import PurePosixPath
+
+from tree_sitter import Node, Parser
+
+from codeatlas.ingestion.models import LanguageName, Report, Repository
+from codeatlas.ingestion.parser import grammar, parse, text
+from codeatlas.ingestion.pipeline import SnapshotLoader
+from codeatlas.ingestion.snapshot import Entries
+
+
+def digest(*parts: object) -> str:
+    return hashlib.sha256(json.dumps(parts, separators=(",", ":")).encode()).hexdigest()
+
+
+def scope(repo: Repository) -> str:
+    return digest(repo.identity, repo.commit)
+
+
+@dataclass(frozen=True, order=True)
+class Vertex:
+    kind: str
+    path: str
+    name: str
+    line: int = 0
+    end: int = 0
+    offset: int = 0
+    language: str = ""
+
+    def uid(self, key: str) -> str:
+        return digest(key, self.path, self.kind, self.name, self.offset)
+
+
+@dataclass(frozen=True, order=True)
+class Link:
+    source: Vertex
+    kind: str
+    target: Vertex
+    inferred: bool = False
+
+
+@dataclass
+class Graph:
+    repo: Repository
+    nodes: list[Vertex]
+    edges: list[Link]
+    errors: list[str]
+
+
+def walk(root: Node) -> Iterator[Node]:
+    todo = [root]
+    while todo:
+        node = todo.pop()
+        yield node
+        todo.extend(reversed(node.named_children))
+
+
+def field(node: Node, name: str) -> str:
+    value = node.child_by_field_name(name)
+    return text(value) if value else ""
+
+
+def module(
+    path: str, spec: str, python: bool, files: dict[str, Vertex]
+) -> Vertex | None:
+    if not spec:
+        return None
+    if python:
+        dots = len(spec) - len(spec.lstrip("."))
+        prefix = paths.join(paths.dirname(path), "../" * (dots - 1)) if dots else ""
+        stem = paths.normpath(paths.join(prefix, spec[dots:].replace(".", "/")))
+        options = [stem + ".py", paths.normpath(stem + "/__init__.py")]
+    else:
+        if not spec.startswith(("./", "../")):
+            return None
+        stem = paths.normpath(paths.join(paths.dirname(path), spec))
+        options = (
+            [stem]
+            if paths.splitext(stem)[1]
+            else [stem + ext for ext in (".ts", ".tsx", ".js", ".jsx", ".mjs")]
+        )
+    matches = [
+        files[x]
+        for x in options
+        if x in files and (files[x].language == "python") == python
+    ]
+    return matches[0] if len(matches) == 1 else None
+
+
+def imports(node: Node, python: bool) -> Iterator[tuple[str, str, str]]:
+    """Yield module, exported name (empty for module imports), local binding."""
+    if python:
+        spec = field(node, "module_name")
+        for part in node.children_by_field_name("name"):
+            name = field(part, "name") or text(part)
+            yield spec or name, name if spec else "", field(part, "alias") or name
+    else:
+        source = field(node, "source")[1:-1]
+        yield source, "", ""
+        for sub in walk(node):
+            if sub.type == "import_specifier":
+                name = field(sub, "name")
+                yield source, name, field(sub, "alias") or name
+
+
+def is_test(path: str) -> bool:
+    return bool(
+        re.search(r"(^|/)(tests?/|__tests__/|test_)|(_test|\.test|\.spec)\.", path)
+    )
+
+
+def build(repo: Repository, entries: Entries) -> Graph:
+    root = Vertex("Repository", "", repo.identity)
+    files: dict[str, Vertex] = {}
+    edges: set[Link] = set()
+    nodes = [root]
+    errors = []
+    declarations: dict[tuple[str, int], Vertex] = {}
+    names: dict[tuple[str, str], set[Vertex]] = defaultdict(set)
+    sources: dict[str, tuple[bytes, LanguageName]] = {}
+    for doc in SnapshotLoader(entries, Report(repository=repo)).lazy_load():
+        path = doc.metadata["path"]
+        language: LanguageName = doc.metadata["language"]
+        raw = doc.page_content.encode()
+        file = Vertex("File", path, paths.basename(path), language=language)
+        files[path] = file
+        nodes.append(file)
+        edges.add(Link(root, "CONTAINS", file))
+        symbols, broken = parse(raw, language)
+        if broken:
+            errors.append(path)
+            continue
+        sources[path] = (raw, language)
+        stack: list[tuple[int, Vertex]] = []
+        for s in symbols:
+            if s.kind == "import":
+                continue
+            while stack and stack[-1][0] <= s.start_byte:
+                stack.pop()
+            item = Vertex(
+                s.kind.title(),
+                path,
+                s.name,
+                s.start_line,
+                s.end_line,
+                s.start_byte,
+                language,
+            )
+            nodes.append(item)
+            declarations[path, s.start_byte] = item
+            owner = stack[-1][1] if stack else file
+            edges.add(Link(owner, "DEFINES", item))
+            if not stack:
+                names[path, s.name].add(item)
+            stack.append((s.end_byte, item))
+    for path, (raw, lang) in sources.items():
+        file = files[path]
+        python = lang == "python"
+        tree = Parser(grammar(lang)[0]).parse(raw).root_node
+        bindings: dict[str, set[Vertex]] = defaultdict(set)
+        for statement in tree.named_children:
+            if statement.type not in ("import_statement", "import_from_statement"):
+                continue
+            for spec, export, alias in imports(statement, python):
+                dest = module(path, spec, python, files)
+                if dest is None:
+                    continue
+                edges.add(Link(file, "IMPORTS", dest))
+                if alias:
+                    bindings[alias].update(
+                        names[dest.path, export] if export else {dest}
+                    )
+                if is_test(path) and not is_test(dest.path):
+                    edges.add(Link(file, "TESTS", dest, True))
+
+        def resolve(
+            expr: str, path: str = path, bindings: dict[str, set[Vertex]] = bindings
+        ) -> Vertex | None:
+            prefix, _, tail = expr.rpartition(".")
+            if prefix:
+                choices = bindings.get(prefix, set())
+                if len(choices) != 1:
+                    return None
+                parent = next(iter(choices))
+                if parent.kind != "File":
+                    return None
+                matches = names[parent.path, tail]
+            else:
+                matches = names[path, tail] | bindings.get(tail, set())
+            return next(iter(matches)) if len(matches) == 1 else None
+
+        # Carry lexical ownership down the AST, including nested declarations.
+        todo = [(tree, file)]
+        while todo:
+            n, owner = todo.pop()
+            if n.type in {
+                "class_definition",
+                "class_declaration",
+                "function_definition",
+                "function_declaration",
+                "generator_function_declaration",
+                "variable_declarator",
+                "method_definition",
+            }:
+                owner = declarations.get((path, n.start_byte), owner)
+            todo.extend((child, owner) for child in n.named_children)
+            relation = ""
+            targets: list[str] = []
+            if n.type in ("call", "call_expression", "new_expression"):
+                relation = "CALLS"
+                targets = [field(n, "function") or field(n, "constructor")]
+            elif n.type == "class_definition":
+                bases = n.child_by_field_name("superclasses")
+                relation = "INHERITS_FROM"
+                targets = [text(b) for b in bases.named_children] if bases else []
+            elif n.type == "class_heritage":
+                relation = "INHERITS_FROM"
+                targets = [
+                    field(c, "value") or text(c)
+                    for c in n.named_children
+                    if c.type in ("extends_clause", "identifier", "member_expression")
+                ]
+            elif (
+                n.type == "identifier"
+                and n.parent
+                and n.parent.type
+                in (
+                    "return_statement",
+                    "arguments",
+                    "argument_list",
+                    "assignment",
+                    "variable_declarator",
+                )
+            ):
+                if n.parent.parent and n.parent.parent.type == "class_definition":
+                    continue
+                if n.parent.type in (
+                    "assignment",
+                    "variable_declarator",
+                ) and n != n.parent.child_by_field_name("right" if python else "value"):
+                    continue
+                relation = "REFERENCES"
+                targets = [text(n)]
+            for expr in targets:
+                target = resolve(expr)
+                if (
+                    not target
+                    or target.kind == "File"
+                    or (relation == "INHERITS_FROM" and target.kind != "Class")
+                ):
+                    continue
+                edges.add(Link(owner, relation, target, True))
+                if relation == "CALLS" and is_test(path) and not is_test(target.path):
+                    edges.add(Link(owner, "TESTS", target, True))
+        if is_test(path):
+            stem = re.sub(
+                r"^test_|(_test|\.test|\.spec)$", "", PurePosixPath(path).stem
+            )
+            candidates = [
+                f
+                for f in files.values()
+                if not is_test(f.path)
+                and PurePosixPath(f.path).stem == stem
+                and file.language == f.language
+            ]
+            if len(candidates) == 1:
+                edges.add(Link(file, "TESTS", candidates[0], True))
+    return Graph(repo, sorted(nodes), sorted(edges), errors)
