@@ -1,5 +1,7 @@
 # Roadmap
 
+Phase 5 adds optional BGE reranking, overlap removal, AST expansion and bounded evidence. Before wider deployment, repeat on new repositories and languages, measure concurrent service latency and evaluate generated answers. No next phase has started.
+
 Phase 4 implements dense, lexical, symbol and fusion search. Future experiments could measure identifier-heavy queries, persistent postings, new repositories and reranking after approval.
 
 Phase 3 adds a separate controlled chunking and embedding comparison. Future work needs multiple repositories per language, repeated performance trials and evaluation of parent usefulness before broader deployment.

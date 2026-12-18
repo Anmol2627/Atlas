@@ -1,5 +1,42 @@
 # Phase 1 retrieval baseline
 
+## Phase 5 • Reranking validation
+
+Run from the repository root in PowerShell. The first step obtains the existing pinned snapshots as plain text. The candidate builder uses only the validation split. Use a fresh shell for the optional CUDA overlay to keep the locked CPU environment unchanged.
+
+```powershell
+uv sync --locked
+uv run python benchmarks/prepare.py
+uv run python benchmarks/fetch_reranker.py
+uv run python benchmarks/candidates.py
+# Optional matching CUDA build on compatible Windows hardware
+uv pip install --target data/torch-cu126 --no-deps --index-url https://download.pytorch.org/whl/cu126 torch==2.8.0+cu126
+$env:PYTHONPATH = (Resolve-Path data/torch-cu126).Path
+.venv\Scripts\python benchmarks/reranking.py
+```
+
+Skip the two CUDA setup lines for CPU FP32. CPU and GPU timings are not interchangeable. [BAAI's model card](https://huggingface.co/BAAI/bge-reranker-v2-m3) documents Transformers sequence classification on pairs and the potential FP16 precision trade-off. The pinned Apache-2.0 weights alone occupy 2,271,071,852 bytes on disk. Plan additional space for the tokenizer, Torch wheel, activations and runtime. No fixed GPU requirement is assumed.
+
+**Protocol** — 60 existing Python questions over more-itertools recipes.py, 119 MiniLM AST children. Each query has one target function-name byte. Rebuild an in-memory exact Qdrant collection and BM25, fuse the first 50 from each channel with RRF constant 60, then freeze the first 50 fused hits under ignored data/. No test questions or generation. Compare identical lists with and without BGE. This differs from Phase 4 HNSW runs.
+
+Batch size 4, longest-first pair truncation at 512 tokens, descending raw logits. The first 20 scores are shared since 20 is a batch boundary. Elapsed scoring time includes tokenization, inference and copying logits to CPU. The 50-pair measurement includes the 20-pair prefix and the remaining 30. No extrapolation. Timings exclude retrieval, sorting, assembly and cold start. They are one pass per query on a shared machine, not end-to-end service latency. The [per-query report](../benchmarks/results/reranking-validation.json) includes shared retrieval time. A rank of zero denotes absence from the candidate pool. Missing targets contribute zero at the metric cutoff.
+
+Each arm assembles the first five ranked children using a 1,024-token cl100k_base evidence budget. Context hit means the target byte actually appeared in a citation, including via expansion. The runner reconstructs rendered evidence from the original snapshot, verifies lines and offsets, rejects overlapping ranges and recounts tokens. An inference failure aborts the measurement to avoid labeling fallback as BGE.
+
+### Observed validation results
+
+Verification after the Windows loader change passed 46 Pytest cases in 42.73 s. Ruff lint passed. Ruff formatting passed for 36 files excluding the frozen corpus, where ten existing fixtures would change. Strict mypy passed for 31 files covering src, tests, benchmarks/run.py and the Phase 5 scripts.
+
+Windows, NVIDIA GeForce RTX 2050 4 GB, Torch 2.8.0+cu126, FP16. Model setup and first four pairs took 47.93 s after imports. Peak PyTorch CUDA allocation was 1,111.6 MiB, excluding driver and non-Torch allocations. Shared hybrid retrieval median was 15.89 ms in the candidate builder using the CPU environment. Zero scoring time denotes a skipped stage.
+
+| Hybrid variant | Recall@5 | Recall@10 | MRR@10 | nDCG@10 | Added scoring p50 / p95 ms | Tokens mean / max | Context hits |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | 93.33% | 95.00% | .7588 | .8060 | 0 / 0 | 916.4 / 1023 | 55/60 |
+| BGE 20 | 91.67% | 96.67% | .7544 | .8061 | 324.2 / 349.5 | 895.7 / 1019 | 55/60 |
+| BGE 50 | 85.00% | 95.00% | .7412 | .7910 | 806.3 / 869.6 | 919.8 / 1018 | 51/60 |
+
+All 180 assembled responses passed the checks, covering 722 citations. “Track the middle value as observations arrive” moved from rank 14 to 4 with BGE 20. “Sample one tuple from a Cartesian product” dropped from 1 to 12. Two top-five gains and three losses left a net loss of one. Reranking 20 improved Recall@10 by 1.67 percentage points but left context hit count unchanged. Reranking 50 allowed more competitors to displace correct hits. The measurements establish changes in ordering, not a causal explanation of model behavior. This small, single-file sample cannot establish performance on unfamiliar codebases.
+
 ## Phase 4 • Retrieval comparison
 
 Use a dedicated Qdrant 1.15.1 server with the pinned CPU MiniLM weights. These PowerShell commands create fresh benchmark collections and regenerate the HNSW reports. With QDRANT_URL unset the script instead creates separate local exact-search reports. Server collections persist until explicitly removed.

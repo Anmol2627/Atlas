@@ -1,0 +1,2269 @@
+{
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "torch": "2.8.0+cu126",
+  "device": "NVIDIA GeForce RTX 2050",
+  "warmup_s": 47.931708700001764,
+  "peak_cuda_allocated": 1165597184,
+  "batch_size": 4,
+  "budget": 1024,
+  "summary": {
+    "0": {
+      "recall5": 0.9333333333333333,
+      "recall10": 0.95,
+      "mrr10": 0.75875,
+      "ndcg10": 0.8059885792020007,
+      "tokens": 916.4166666666666,
+      "context_hit": 0.9166666666666666,
+      "scoring_ms": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "max_tokens": 1023
+    },
+    "20": {
+      "recall5": 0.9166666666666666,
+      "recall10": 0.9666666666666667,
+      "mrr10": 0.7543518518518518,
+      "ndcg10": 0.8060793029999672,
+      "tokens": 895.7166666666667,
+      "context_hit": 0.9166666666666666,
+      "scoring_ms": 323.6744049999591,
+      "p50_ms": 324.2036499977985,
+      "p95_ms": 349.5302700008324,
+      "max_tokens": 1019
+    },
+    "50": {
+      "recall5": 0.85,
+      "recall10": 0.95,
+      "mrr10": 0.7411574074074074,
+      "ndcg10": 0.7910326812154402,
+      "tokens": 919.8166666666667,
+      "context_hit": 0.85,
+      "scoring_ms": 807.0834133331422,
+      "p50_ms": 806.2548999987484,
+      "p95_ms": 869.5811200010212,
+      "max_tokens": 1018
+    }
+  },
+  "queries": [
+    {
+      "query": "Get the first N elements as a list",
+      "retrieval_ms": 35.40039999643341,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 763,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 323.97320000018226,
+        "tokens": 807,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 831.8779999972321,
+        "tokens": 1004,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Apply a function to an increasing sequence of integers",
+      "retrieval_ms": 17.346499997074716,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 1022,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 343.09050000592833,
+        "tokens": 874,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 862.6358000037726,
+        "tokens": 1016,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Retrieve the final N items of a stream",
+      "retrieval_ms": 15.669199994590599,
+      "0": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 0.0,
+        "tokens": 856,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 321.92419999773847,
+        "tokens": 753,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 811.9545000008657,
+        "tokens": 949,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Advance an iterator without saving the values",
+      "retrieval_ms": 32.50099999422673,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 711,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 324.08059999579564,
+        "tokens": 780,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 809.974499999953,
+        "tokens": 780,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Return one element by position or a default",
+      "retrieval_ms": 15.82580000103917,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 870,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 298.49530000501545,
+        "tokens": 822,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 759.1641000035452,
+        "tokens": 939,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Check whether every element has the same key",
+      "retrieval_ms": 23.973099996510427,
+      "0": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 0.0,
+        "tokens": 929,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 326.020199994673,
+        "tokens": 929,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 819.0150999944308,
+        "tokens": 929,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Count how often a predicate holds",
+      "retrieval_ms": 27.688099995430093,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 929,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 305.3795999949216,
+        "tokens": 946,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 789.6645000000717,
+        "tokens": 937,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Continue a finite iterator indefinitely with null placeholders",
+      "retrieval_ms": 18.892000000050757,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 814,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 315.90399999549845,
+        "tokens": 758,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 798.3327999972971,
+        "tokens": 838,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Replay the entire sequence a specified number of times",
+      "retrieval_ms": 15.949599997838959,
+      "0": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 0.0,
+        "tokens": 867,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 329.92660000309115,
+        "tokens": 656,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 835.4251000055228,
+        "tokens": 607,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Sum products of corresponding vector elements",
+      "retrieval_ms": 27.571099999477156,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 886,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 299.4914000009885,
+        "tokens": 952,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 742.6440999988699,
+        "tokens": 904,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Remove one level of nesting from a list of lists",
+      "retrieval_ms": 16.431100004410837,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 917,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 320.3547000011895,
+        "tokens": 1012,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 813.5229000035906,
+        "tokens": 853,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Invoke a callable repeatedly with the same arguments",
+      "retrieval_ms": 16.760400001658127,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 921,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 327.73330000054557,
+        "tokens": 926,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 806.5719000005629,
+        "tokens": 722,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Produce overlapping pairs of consecutive values",
+      "retrieval_ms": 15.326499997172505,
+      "0": {
+        "rank": 35,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr10": 0.0,
+        "ndcg10": 0.0,
+        "scoring_ms": 0.0,
+        "tokens": 829,
+        "citations": 3,
+        "context_hit": 0
+      },
+      "20": {
+        "rank": 0,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr10": 0.0,
+        "ndcg10": 0.0,
+        "scoring_ms": 343.0810999998357,
+        "tokens": 956,
+        "citations": 5,
+        "context_hit": 0
+      },
+      "50": {
+        "rank": 13,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr10": 0.0,
+        "ndcg10": 0.0,
+        "scoring_ms": 820.6702999959816,
+        "tokens": 963,
+        "citations": 5,
+        "context_hit": 0
+      }
+    },
+    {
+      "query": "Divide input into fixed length groups with configurable incomplete group handling",
+      "retrieval_ms": 24.5162999999593,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 864,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 328.99129999714205,
+        "tokens": 865,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 785.3844999990542,
+        "tokens": 865,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Take turns yielding from multiple iterables until all are exhausted",
+      "retrieval_ms": 16.963599999144208,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 950,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 348.6327999999048,
+        "tokens": 900,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 926.5501999980188,
+        "tokens": 978,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Split input into false and true streams using a predicate",
+      "retrieval_ms": 16.606600001978222,
+      "0": {
+        "rank": 5,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.2,
+        "ndcg10": 0.38685280723454163,
+        "scoring_ms": 0.0,
+        "tokens": 860,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 365.1515000019572,
+        "tokens": 860,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 867.1136000048136,
+        "tokens": 860,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Generate every subset including the empty set",
+      "retrieval_ms": 22.35350000410108,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 933,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 331.60700000007637,
+        "tokens": 933,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 820.2491999982158,
+        "tokens": 1011,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Deduplicate globally while keeping encounter order",
+      "retrieval_ms": 20.77160000044387,
+      "0": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 0.0,
+        "tokens": 904,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 323.01990000269143,
+        "tokens": 834,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 794.2021999988356,
+        "tokens": 878,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Collapse consecutive equal elements only",
+      "retrieval_ms": 18.788300003507175,
+      "0": {
+        "rank": 5,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.2,
+        "ndcg10": 0.38685280723454163,
+        "scoring_ms": 0.0,
+        "tokens": 1021,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 302.65769999823533,
+        "tokens": 914,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 6,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.16666666666666666,
+        "ndcg10": 0.3562071871080222,
+        "scoring_ms": 759.4438999949489,
+        "tokens": 971,
+        "citations": 4,
+        "context_hit": 0
+      }
+    },
+    {
+      "query": "Sort and remove duplicates from possibly unhashable elements",
+      "retrieval_ms": 15.95209999504732,
+      "0": {
+        "rank": 4,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.25,
+        "ndcg10": 0.43067655807339306,
+        "scoring_ms": 0.0,
+        "tokens": 921,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 5,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.2,
+        "ndcg10": 0.38685280723454163,
+        "scoring_ms": 307.5853999980609,
+        "tokens": 735,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 6,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.16666666666666666,
+        "ndcg10": 0.3562071871080222,
+        "scoring_ms": 835.703899996588,
+        "tokens": 929,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Keep calling a function until it throws the specified exception",
+      "retrieval_ms": 17.96240000112448,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 677,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 351.4923999973689,
+        "tokens": 921,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 869.1064000013284,
+        "tokens": 921,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Find the first matching value or a fallback",
+      "retrieval_ms": 16.192399998544715,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 970,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 330.97380000253906,
+        "tokens": 1019,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 837.8738000028534,
+        "tokens": 957,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Sample one tuple from a Cartesian product",
+      "retrieval_ms": 15.271399999619462,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 890,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 12,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr10": 0.0,
+        "ndcg10": 0.0,
+        "scoring_ms": 330.6885999991209,
+        "tokens": 1009,
+        "citations": 5,
+        "context_hit": 0
+      },
+      "50": {
+        "rank": 17,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr10": 0.0,
+        "ndcg10": 0.0,
+        "scoring_ms": 836.6208999941591,
+        "tokens": 840,
+        "citations": 4,
+        "context_hit": 0
+      }
+    },
+    {
+      "query": "Randomly reorder a selection without repeating positions",
+      "retrieval_ms": 15.32230000157142,
+      "0": {
+        "rank": 4,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.25,
+        "ndcg10": 0.43067655807339306,
+        "scoring_ms": 0.0,
+        "tokens": 927,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 6,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.16666666666666666,
+        "ndcg10": 0.3562071871080222,
+        "scoring_ms": 322.82320000376785,
+        "tokens": 910,
+        "citations": 5,
+        "context_hit": 0
+      },
+      "50": {
+        "rank": 6,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.16666666666666666,
+        "ndcg10": 0.3562071871080222,
+        "scoring_ms": 842.6774000035948,
+        "tokens": 910,
+        "citations": 5,
+        "context_hit": 0
+      }
+    },
+    {
+      "query": "Pick an ordered-by-position sample without replacement",
+      "retrieval_ms": 15.435799999977462,
+      "0": {
+        "rank": 4,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.25,
+        "ndcg10": 0.43067655807339306,
+        "scoring_ms": 0.0,
+        "tokens": 994,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 4,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.25,
+        "ndcg10": 0.43067655807339306,
+        "scoring_ms": 343.6178999982076,
+        "tokens": 865,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 6,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.16666666666666666,
+        "ndcg10": 0.3562071871080222,
+        "scoring_ms": 828.604299997096,
+        "tokens": 1002,
+        "citations": 4,
+        "context_hit": 0
+      }
+    },
+    {
+      "query": "Draw a sorted sample allowing repeated positions",
+      "retrieval_ms": 14.786700005060993,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 967,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 319.86029999825405,
+        "tokens": 946,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 826.1290000009467,
+        "tokens": 946,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Find a combination by its lexicographic index",
+      "retrieval_ms": 13.964300000225194,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 858,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 343.0551999990712,
+        "tokens": 919,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 805.937899996934,
+        "tokens": 1018,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Put one new value before an existing iterable",
+      "retrieval_ms": 14.607199998863507,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 1013,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 296.69250000006286,
+        "tokens": 869,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 823.9993000024697,
+        "tokens": 961,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Apply a discrete convolution kernel to a signal",
+      "retrieval_ms": 16.366200004995335,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 1002,
+        "citations": 2,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 358.2525000019814,
+        "tokens": 981,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 862.3485999996774,
+        "tokens": 981,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Split at the first failure of a predicate preserving the boundary item",
+      "retrieval_ms": 21.815699998114724,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 1001,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 345.67580000293674,
+        "tokens": 1000,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 880.5321000036201,
+        "tokens": 926,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Yield consecutive overlapping triples",
+      "retrieval_ms": 19.033299999136943,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 866,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 337.74889999767765,
+        "tokens": 758,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 860.0459999943268,
+        "tokens": 667,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Generate moving windows of a requested width",
+      "retrieval_ms": 15.838899998925626,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 1011,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 324.32669999980135,
+        "tokens": 924,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 760.432100003527,
+        "tokens": 796,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Enumerate contiguous nonempty slices",
+      "retrieval_ms": 14.896199994836934,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 939,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 286.5501999986009,
+        "tokens": 905,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 737.7159999959986,
+        "tokens": 960,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Build polynomial coefficients from known zeros",
+      "retrieval_ms": 15.333499999542255,
+      "0": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 0.0,
+        "tokens": 988,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 321.845200000098,
+        "tokens": 986,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 743.2498999987729,
+        "tokens": 986,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Find all indices where a target value occurs",
+      "retrieval_ms": 14.009899998200126,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 998,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 319.3089000051259,
+        "tokens": 873,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 786.396200004674,
+        "tokens": 976,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "List primes below a bound",
+      "retrieval_ms": 13.598999998066574,
+      "0": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 0.0,
+        "tokens": 999,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 313.65830000140704,
+        "tokens": 998,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 765.5431999955908,
+        "tokens": 998,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Turn matrix rows into columns",
+      "retrieval_ms": 16.345500000170432,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 890,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 339.3798999968567,
+        "tokens": 839,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 794.3557999969926,
+        "tokens": 1000,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Change a tensor's dimensions",
+      "retrieval_ms": 16.6899999967427,
+      "0": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 0.0,
+        "tokens": 759,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 4,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.25,
+        "ndcg10": 0.43067655807339306,
+        "scoring_ms": 320.7805000056396,
+        "tokens": 741,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 4,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.25,
+        "ndcg10": 0.43067655807339306,
+        "scoring_ms": 766.7713000046206,
+        "tokens": 741,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Multiply two matrices",
+      "retrieval_ms": 13.616399999591522,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 982,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 332.202600002347,
+        "tokens": 975,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 808.802999999898,
+        "tokens": 975,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Yield prime factors of an integer",
+      "retrieval_ms": 150.03060000162804,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 911,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 293.329400003131,
+        "tokens": 1007,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 792.966000000888,
+        "tokens": 1007,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Compute the value of a polynomial at a point",
+      "retrieval_ms": 15.482599999813829,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 988,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 322.0218999995268,
+        "tokens": 988,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 817.620399997395,
+        "tokens": 988,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Add the squares of sequence elements",
+      "retrieval_ms": 14.85300000058487,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 703,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 5,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.2,
+        "ndcg10": 0.38685280723454163,
+        "scoring_ms": 327.7460999961477,
+        "tokens": 754,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 9,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.1111111111111111,
+        "ndcg10": 0.3010299956639812,
+        "scoring_ms": 797.6457999975537,
+        "tokens": 952,
+        "citations": 5,
+        "context_hit": 0
+      }
+    },
+    {
+      "query": "Differentiate a polynomial represented by coefficients",
+      "retrieval_ms": 17.22009999502916,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 988,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 346.60040000017034,
+        "tokens": 842,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 819.1890999951283,
+        "tokens": 842,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Count positive integers relatively prime to a number",
+      "retrieval_ms": 14.271199994254857,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 926,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 295.7648000010522,
+        "tokens": 830,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 752.627100002428,
+        "tokens": 1014,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Test whether one integer is prime",
+      "retrieval_ms": 15.657400006602984,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 926,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 279.52109999750974,
+        "tokens": 848,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 777.6852999959374,
+        "tokens": 848,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Run a loop a fixed number of times without an index",
+      "retrieval_ms": 15.4917000036221,
+      "0": {
+        "rank": 8,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.125,
+        "ndcg10": 0.31546487678572877,
+        "scoring_ms": 0.0,
+        "tokens": 975,
+        "citations": 4,
+        "context_hit": 0
+      },
+      "20": {
+        "rank": 6,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.16666666666666666,
+        "ndcg10": 0.3562071871080222,
+        "scoring_ms": 331.35570000013104,
+        "tokens": 919,
+        "citations": 4,
+        "context_hit": 0
+      },
+      "50": {
+        "rank": 8,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.125,
+        "ndcg10": 0.31546487678572877,
+        "scoring_ms": 810.1428000009037,
+        "tokens": 1006,
+        "citations": 4,
+        "context_hit": 0
+      }
+    },
+    {
+      "query": "Count arrangements with repeated categories",
+      "retrieval_ms": 15.262799999618437,
+      "0": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 0.0,
+        "tokens": 878,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 327.724800001306,
+        "tokens": 910,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 793.1091000064043,
+        "tokens": 1009,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Track the middle value as observations arrive",
+      "retrieval_ms": 14.764300001843367,
+      "0": {
+        "rank": 14,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr10": 0.0,
+        "ndcg10": 0.0,
+        "scoring_ms": 0.0,
+        "tokens": 952,
+        "citations": 4,
+        "context_hit": 0
+      },
+      "20": {
+        "rank": 4,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.25,
+        "ndcg10": 0.43067655807339306,
+        "scoring_ms": 329.8766000007163,
+        "tokens": 937,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 5,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.2,
+        "ndcg10": 0.38685280723454163,
+        "scoring_ms": 797.1409000019776,
+        "tokens": 904,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Compute a moving arithmetic average",
+      "retrieval_ms": 13.748899997153785,
+      "0": {
+        "rank": 4,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.25,
+        "ndcg10": 0.43067655807339306,
+        "scoring_ms": 0.0,
+        "tokens": 909,
+        "citations": 3,
+        "context_hit": 0
+      },
+      "20": {
+        "rank": 9,
+        "recall5": 0.0,
+        "recall10": 1.0,
+        "mrr10": 0.1111111111111111,
+        "ndcg10": 0.3010299956639812,
+        "scoring_ms": 333.47860000503715,
+        "tokens": 973,
+        "citations": 3,
+        "context_hit": 0
+      },
+      "50": {
+        "rank": 15,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr10": 0.0,
+        "ndcg10": 0.0,
+        "scoring_ms": 748.425000005227,
+        "tokens": 958,
+        "citations": 3,
+        "context_hit": 0
+      }
+    },
+    {
+      "query": "Maintain the smallest element over a rolling interval",
+      "retrieval_ms": 16.625800002657343,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 1011,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 330.172499998298,
+        "tokens": 951,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 773.9225999976043,
+        "tokens": 900,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Maintain the largest element over a rolling interval",
+      "retrieval_ms": 16.70439999725204,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 1010,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 336.4252999963355,
+        "tokens": 845,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 4,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.25,
+        "ndcg10": 0.43067655807339306,
+        "scoring_ms": 794.0926000010222,
+        "tokens": 965,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Compute streaming summary statistics",
+      "retrieval_ms": 14.332799997646362,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 1001,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 297.03029999654973,
+        "tokens": 972,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 749.9717999962741,
+        "tokens": 959,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Shuffle so no element stays in its original position",
+      "retrieval_ms": 14.683100002002902,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 891,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 315.82069999421947,
+        "tokens": 903,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 777.7662000007695,
+        "tokens": 774,
+        "citations": 5,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Which internal window implementation uses slices of iterators?",
+      "retrieval_ms": 15.051900001708418,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 959,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 314.71630000305595,
+        "tokens": 867,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 839.8021000029985,
+        "tokens": 867,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Which helper uses a double ended queue for windows?",
+      "retrieval_ms": 17.387299994879868,
+      "0": {
+        "rank": 14,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr10": 0.0,
+        "ndcg10": 0.0,
+        "scoring_ms": 0.0,
+        "tokens": 1023,
+        "citations": 5,
+        "context_hit": 0
+      },
+      "20": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 304.98290000105044,
+        "tokens": 1016,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 5,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.2,
+        "ndcg10": 0.38685280723454163,
+        "scoring_ms": 795.6024000013713,
+        "tokens": 981,
+        "citations": 4,
+        "context_hit": 0
+      }
+    },
+    {
+      "query": "Which internal routine flattens tensor dimensions?",
+      "retrieval_ms": 15.759299996716436,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 759,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 336.0280999986571,
+        "tokens": 744,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 798.5669000045164,
+        "tokens": 871,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Where is Pollard factorization implemented?",
+      "retrieval_ms": 14.649199998530094,
+      "0": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 0.0,
+        "tokens": 1011,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 298.80430000048364,
+        "tokens": 931,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 808.4092999997665,
+        "tokens": 931,
+        "citations": 3,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Remove factors of two with a bit shift",
+      "retrieval_ms": 14.542500000970904,
+      "0": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 0.0,
+        "tokens": 881,
+        "citations": 5,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 314.18509999639355,
+        "tokens": 915,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 797.3411999992095,
+        "tokens": 968,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Which helper performs a strong probable primality test?",
+      "retrieval_ms": 15.635100004146807,
+      "0": {
+        "rank": 3,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.3333333333333333,
+        "ndcg10": 0.5,
+        "scoring_ms": 0.0,
+        "tokens": 1009,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 309.4187000024249,
+        "tokens": 986,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 777.1330999967176,
+        "tokens": 996,
+        "citations": 4,
+        "context_hit": 1
+      }
+    },
+    {
+      "query": "Which internal helper handles median with a bounded window?",
+      "retrieval_ms": 18.38520000455901,
+      "0": {
+        "rank": 2,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 0.5,
+        "ndcg10": 0.6309297535714575,
+        "scoring_ms": 0.0,
+        "tokens": 776,
+        "citations": 3,
+        "context_hit": 1
+      },
+      "20": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 349.4270000010147,
+        "tokens": 955,
+        "citations": 4,
+        "context_hit": 1
+      },
+      "50": {
+        "rank": 1,
+        "recall5": 1.0,
+        "recall10": 1.0,
+        "mrr10": 1.0,
+        "ndcg10": 1.0,
+        "scoring_ms": 878.6007999951835,
+        "tokens": 955,
+        "citations": 4,
+        "context_hit": 1
+      }
+    }
+  ]
+}

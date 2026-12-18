@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 5
+
+- Added optional local BGE reranking with configurable batches, original scores, rank traces and fallback. Existing baseline commands remain available.
+- Added verbatim evidence with parent expansion, overlap removal, tokenizer budgets and citations to search. Explicit generation uses this evidence.
+- Added matched hybrid validation with scoring time, ranking metrics and checks against source snapshots.
+
 ## Phase 4 • Unreleased
 
 Added filtered dense, BM25, RRF hybrid and exact symbol searches, contribution traces, Qdrant HNSW benchmarking and binary relevance metrics. Phase 1 search and Phase 3 lookup remain available.

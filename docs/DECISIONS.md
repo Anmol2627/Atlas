@@ -1,5 +1,11 @@
 # Phase 1 decisions
 
+## Phase 5 • Keep hybrid as the default
+
+Use hybrid, reranking off, top five and a 1,024-token evidence allowance when the generator has that space. Use 50 results from each channel to reproduce validation. Existing Phase 4 channel defaults remain 30. BGE 20 is the opt-in alternative for experiments prioritizing Recall@10 with a resident model. It tied the default on evidence coverage while adding 324 ms median scoring. BGE 50 reduced coverage at a higher cost. See [measurements](BENCHMARKS.md).
+
+A standard Windows CUDA load failed with OS error 1455 under memory pressure. On Windows CUDA we instantiate the pinned classification architecture on device, check all keys and shapes and stream safetensors in blocks of at most 4,096 rows. The final block stops at the tensor boundary. Other platforms and CPU retain the standard Transformers loader. The measured run used an isolated CUDA Torch directory. No change to system paging settings or the locked CPU runtime was needed. CPU performance and cross-device score parity remain unmeasured.
+
 ## Phase 4
 
 Keep one Qdrant collection per build. Rebuild BM25 from the same persisted child text to avoid synchronization failures. This trades startup time and memory for simplicity. Use direct Python RRF to make each vote visible. Preserve exact identifier tokens and provide declaration lookup separately. Dense remains the recommended definition-search option for the tested TypeScript corpus. Do not tune weights on the reused test split.

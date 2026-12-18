@@ -1,5 +1,6 @@
 """Joint query/document relevance scoring. Model loading is strictly opt-in."""
 
+import sys
 from collections.abc import Sequence
 from functools import cached_property
 from itertools import batched
@@ -38,6 +39,32 @@ class BGE:
         tokenizer = AutoTokenizer.from_pretrained(
             ROOT, local_files_only=True, trust_remote_code=False
         )
+        if sys.platform == "win32" and self.device == "cuda":
+            # Avoid reserving an entire writable checkpoint mapping on Windows.
+            from safetensors import safe_open
+            from transformers import AutoConfig
+
+            config = AutoConfig.from_pretrained(
+                ROOT, local_files_only=True, trust_remote_code=False
+            )
+            with torch.device("cuda"):
+                model = AutoModelForSequenceClassification.from_config(
+                    config, dtype=torch.float16
+                )
+            state = model.state_dict()
+            with safe_open(
+                ROOT / "model.safetensors", "numpy", backend="pread"
+            ) as reader:
+                if set(reader.keys()) != set(state):
+                    raise ValueError("Unexpected BGE checkpoint keys")
+                for name, target in state.items():
+                    source = reader.get_slice(name)
+                    if list(target.shape) != source.get_shape():
+                        raise ValueError("Unexpected BGE tensor shape")
+                    for start in range(0, target.shape[0], 4096):
+                        rows = slice(start, min(start + 4096, target.shape[0]))
+                        target[rows].copy_(torch.from_numpy(source[rows]))
+            return tokenizer, model.eval()
         model = AutoModelForSequenceClassification.from_pretrained(
             ROOT,
             local_files_only=True,
