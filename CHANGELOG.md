@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 4 • Unreleased
+
+Added filtered dense, BM25, RRF hybrid and exact symbol searches, contribution traces, Qdrant HNSW benchmarking and binary relevance metrics. Phase 1 search and Phase 3 lookup remain available.
+
 ## Phase 3 • Unreleased
 
 Added configurable build and lookup commands, three splitting strategies, three embedding providers, local embedding caching, isolated vector collections, repository-separated declaration retrieval labels and per-query benchmark records.

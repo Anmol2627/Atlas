@@ -1,5 +1,34 @@
 # Phase 1 retrieval baseline
 
+## Phase 4 • Retrieval comparison
+
+Use a dedicated Qdrant 1.15.1 server with the pinned CPU MiniLM weights. These PowerShell commands create fresh benchmark collections and regenerate the HNSW reports. With QDRANT_URL unset the script instead creates separate local exact-search reports. Server collections persist until explicitly removed.
+
+```powershell
+uv sync --locked
+uv run python benchmarks/prepare.py
+docker compose up -d qdrant
+$env:QDRANT_URL = "http://127.0.0.1:6333"
+uv run python benchmarks/retrieval.py
+```
+
+The observed run used the checksum-verified official Windows binary on loopback port 16433. The two Phase 3 splits were reused for comparison, so the TypeScript set is no longer an unseen estimate of future changes. No tuning was performed. All methods saw the same query texts, declaration labels and AST children. One relevant anchor per question means Precision@10 cannot exceed 0.1. A zero rank in JSON indicates absence from the first ten. Metrics are macro averages with missing targets scored zero.
+
+| Corpus | Method | Recall@5 | Recall@10 | Precision@10 | MRR@10 | nDCG@10 | Median ms | p95 ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Python, 60 | Dense | 96.67% | 96.67% | 9.67% | .7383 | .7952 | 31.58 | 46.02 |
+| Python | BM25 | 80.00% | 88.33% | 8.83% | .5931 | .6632 | .45 | .89 |
+| Python | Hybrid | 91.67% | 93.33% | 9.33% | .7553 | .7995 | 31.97 | 51.96 |
+| TypeScript, 40 | Dense | 50.00% | 62.50% | 6.25% | .3484 | .4145 | 29.10 | 43.04 |
+| TypeScript | BM25 | 27.50% | 32.50% | 3.25% | .1852 | .2186 | 1.16 | 2.31 |
+| TypeScript | Hybrid | 35.00% | 50.00% | 5.00% | .2548 | .3127 | 29.90 | 51.84 |
+
+Each method received a warm-up. Timed queries rotated execution order and excluded process start, corpus embedding and lexical index creation. BM25 reconstruction including payload scroll took 33.0 ms for Python and 76.1 ms for TypeScript. BM25 latency in the table is for a ready index. Hybrid used 30 candidates per channel and RRF constant 60. Dense and BM25 alone returned ten. Single-run timings on a shared Windows system are approximate.
+
+Qdrant reported 119/119 and 393/393 indexed vectors with m=16, ef_construct=100, ef=128 and 10 KiB scan and indexing thresholds. Mean top-ten neighbor overlap versus exact search was 100% and 99.75% respectively. Exact and approximate dense relevance metrics agreed on both splits. Exact median times were 31.66 and 26.71 ms. These small corpora do not show a consistent ANN speedup.
+
+Hybrid brought 'Transform the values in a record' from outside the dense top ten to third, with BM25 rank five. It demoted the isTruthy definition from first to eighth. See the trace walkthrough in LEARNING_LOG.md. Inspect [Python ranks](../benchmarks/results/retrieval-validation-hnsw.json) and [TypeScript ranks](../benchmarks/results/retrieval-test-hnsw.json) before generalizing. Final regression tests passed 35/35 in 29.45 s.
+
 ## Phase 3 • Declaration retrieval protocol
 
 ### Validation measurements

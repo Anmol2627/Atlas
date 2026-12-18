@@ -1,0 +1,8527 @@
+{
+  "summary": {
+    "dense": {
+      "recall5": 0.5,
+      "recall10": 0.625,
+      "precision10": 0.0625,
+      "mrr10": 0.3484027777777778,
+      "ndcg10": 0.4145063498682659,
+      "ann_recall10": 0.9975,
+      "median_ms": 29.10360000169021,
+      "p95_ms": 43.03999999683583
+    },
+    "bm25": {
+      "recall5": 0.275,
+      "recall10": 0.325,
+      "precision10": 0.0325,
+      "mrr10": 0.18523809523809523,
+      "ndcg10": 0.21857220507148384,
+      "median_ms": 1.1645000013231765,
+      "p95_ms": 2.3104000065359287
+    },
+    "hybrid": {
+      "recall5": 0.35,
+      "recall10": 0.5,
+      "precision10": 0.05,
+      "mrr10": 0.2548214285714286,
+      "ndcg10": 0.3126810965632638,
+      "median_ms": 29.897000000346452,
+      "p95_ms": 51.83699999906821
+    },
+    "exact": {
+      "recall5": 0.5,
+      "recall10": 0.625,
+      "precision10": 0.0625,
+      "mrr10": 0.3484027777777778,
+      "ndcg10": 0.4145063498682659,
+      "median_ms": 26.705550000770018,
+      "p95_ms": 43.84800000116229
+    }
+  },
+  "queries": [
+    {
+      "query": "Read a typed element using a negative index",
+      "path": "source/array-at.ts",
+      "byte": 947,
+      "results": {
+        "dense": {
+          "rank": 0,
+          "ms": 30.063600002904423,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/object-update.ts",
+              3417
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/is-infinite.ts",
+              362
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/object-update.ts",
+              4167
+            ],
+            [
+              "source/object-from-entries.ts",
+              2155
+            ],
+            [
+              "source/array-index-of.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.0330000004614703,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-concat.ts",
+              1601
+            ],
+            [
+              "source/has-at-least.ts",
+              2462
+            ],
+            [
+              "source/has-at-least.ts",
+              409
+            ],
+            [
+              "source/array-index-of.ts",
+              0
+            ],
+            [
+              "source/array-last-index-of.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ],
+            [
+              "source/internal-types.ts",
+              16324
+            ],
+            [
+              "source/has-at-least.ts",
+              0
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 46.220300006098114,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-index-of.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              3417
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/object-update.ts",
+              4167
+            ],
+            [
+              "source/is-infinite.ts",
+              362
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/array-index-of.ts",
+              836
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 38.32140000304207,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/object-update.ts",
+              3417
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/is-infinite.ts",
+              362
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/object-update.ts",
+              4167
+            ],
+            [
+              "source/object-from-entries.ts",
+              2155
+            ],
+            [
+              "source/array-index-of.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Combine arrays preserving precise types",
+      "path": "source/array-concat.ts",
+      "byte": 2168,
+      "results": {
+        "bm25": {
+          "rank": 0,
+          "ms": 1.305600002524443,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-concat.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              12666
+            ],
+            [
+              "source/object-keys.ts",
+              328
+            ],
+            [
+              "source/is-property-present.ts",
+              0
+            ],
+            [
+              "source/safe-cast-to.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              7559
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/array-concat.ts",
+              1601
+            ],
+            [
+              "source/array-first.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              2591
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 40.35079999448499,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-concat.ts",
+              0
+            ],
+            [
+              "source/array-concat.ts",
+              1601
+            ],
+            [
+              "source/array-concat.ts",
+              819
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              2591
+            ],
+            [
+              "source/array-join.ts",
+              1058
+            ],
+            [
+              "source/array-is-array.ts",
+              322
+            ],
+            [
+              "source/object-map-values.ts",
+              5306
+            ],
+            [
+              "source/array-concat.ts",
+              2387
+            ],
+            [
+              "source/array-concat.ts",
+              1281
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 43.84800000116229,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-concat.ts",
+              2387
+            ],
+            [
+              "source/array-concat.ts",
+              1281
+            ],
+            [
+              "source/array-concat.ts",
+              819
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-concat.ts",
+              0
+            ],
+            [
+              "source/object-keys.ts",
+              1769
+            ],
+            [
+              "source/array-concat.ts",
+              1601
+            ],
+            [
+              "source/array-join.ts",
+              1058
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              1589
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 33.34819999872707,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-concat.ts",
+              2387
+            ],
+            [
+              "source/array-concat.ts",
+              1281
+            ],
+            [
+              "source/array-concat.ts",
+              819
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-concat.ts",
+              0
+            ],
+            [
+              "source/object-keys.ts",
+              1769
+            ],
+            [
+              "source/array-concat.ts",
+              1601
+            ],
+            [
+              "source/array-join.ts",
+              1058
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              1589
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Retrieve the first tuple element",
+      "path": "source/array-first.ts",
+      "byte": 1178,
+      "results": {
+        "hybrid": {
+          "rank": 0,
+          "ms": 46.67029999836814,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-first.ts",
+              0
+            ],
+            [
+              "source/is-non-empty.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/array-first.ts",
+              548
+            ],
+            [
+              "source/array-at.ts",
+              650
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/object-map-values.ts",
+              3719
+            ],
+            [
+              "source/is-non-empty.ts",
+              861
+            ],
+            [
+              "source/object-map-values.ts",
+              4543
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 28.178500004287343,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-first.ts",
+              0
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              1589
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/object-map-values.ts",
+              3719
+            ],
+            [
+              "source/is-non-empty.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              650
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-first.ts",
+              548
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 30.92070000275271,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-first.ts",
+              0
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              1589
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/object-map-values.ts",
+              3719
+            ],
+            [
+              "source/is-non-empty.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              650
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-first.ts",
+              548
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.1292999988654628,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-non-empty.ts",
+              0
+            ],
+            [
+              "source/array-first.ts",
+              548
+            ],
+            [
+              "source/array-first.ts",
+              0
+            ],
+            [
+              "source/has-at-least.ts",
+              409
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/is-non-empty.ts",
+              861
+            ],
+            [
+              "source/array-at.ts",
+              650
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/object-map-values.ts",
+              12666
+            ],
+            [
+              "source/object-map-values.ts",
+              4543
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Narrow a value by checking array membership",
+      "path": "source/array-includes.ts",
+      "byte": 2009,
+      "results": {
+        "exact": {
+          "rank": 4,
+          "ms": 20.314200002758298,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.25,
+          "ndcg10": 0.43067655807339306,
+          "top": [
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-is-array.ts",
+              919
+            ],
+            [
+              "source/array-includes.ts",
+              2000
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/internal-types.ts",
+              5539
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 4,
+          "ms": 43.03999999683583,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.25,
+          "ndcg10": 0.43067655807339306,
+          "top": [
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-is-array.ts",
+              919
+            ],
+            [
+              "source/array-includes.ts",
+              2000
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/internal-types.ts",
+              5539
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 2.3104000065359287,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/not.ts",
+              901
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/object-map-values.ts",
+              14555
+            ],
+            [
+              "source/object-keys.ts",
+              2707
+            ],
+            [
+              "source/array-join.ts",
+              46
+            ],
+            [
+              "source/internal-types.ts",
+              18959
+            ],
+            [
+              "source/is-equal-type.ts",
+              1427
+            ],
+            [
+              "source/object-map-values.ts",
+              12666
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 69.9940000049537,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-at.ts",
+              1821
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-includes.ts",
+              934
+            ],
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/not.ts",
+              901
+            ],
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-is-array.ts",
+              919
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Locate the first position of an array element",
+      "path": "source/array-index-of.ts",
+      "byte": 1156,
+      "results": {
+        "dense": {
+          "rank": 4,
+          "ms": 48.408099995867815,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.25,
+          "ndcg10": 0.43067655807339306,
+          "top": [
+            [
+              "source/array-first.ts",
+              1169
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-last.ts",
+              1212
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/array-first.ts",
+              467
+            ],
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-first.ts",
+              0
+            ],
+            [
+              "source/string-starts-with.ts",
+              1179
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.0953000019071624,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-first.ts",
+              548
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/has-at-least.ts",
+              409
+            ],
+            [
+              "source/array-first.ts",
+              0
+            ],
+            [
+              "source/is-non-empty.ts",
+              0
+            ],
+            [
+              "source/array-index-of.ts",
+              0
+            ],
+            [
+              "source/array-last-index-of.ts",
+              0
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-concat.ts",
+              1601
+            ],
+            [
+              "source/array-includes.ts",
+              0
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 38.625300003332086,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-first.ts",
+              0
+            ],
+            [
+              "source/array-first.ts",
+              548
+            ],
+            [
+              "source/array-last-index-of.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/string-starts-with.ts",
+              1179
+            ],
+            [
+              "source/array-first.ts",
+              467
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-index-of.ts",
+              0
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 4,
+          "ms": 53.72580000403104,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.25,
+          "ndcg10": 0.43067655807339306,
+          "top": [
+            [
+              "source/array-first.ts",
+              1169
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-last.ts",
+              1212
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/array-first.ts",
+              467
+            ],
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-first.ts",
+              0
+            ],
+            [
+              "source/string-starts-with.ts",
+              1179
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Combine array values into a delimited string",
+      "path": "source/array-join.ts",
+      "byte": 3838,
+      "results": {
+        "bm25": {
+          "rank": 0,
+          "ms": 1.1603000020841137,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/internal-types.ts",
+              5539
+            ],
+            [
+              "source/object-values.ts",
+              1501
+            ],
+            [
+              "source/internal-types.ts",
+              9913
+            ],
+            [
+              "source/object-values.ts",
+              1326
+            ],
+            [
+              "source/object-map-values.ts",
+              16252
+            ],
+            [
+              "source/object-map-values.ts",
+              14555
+            ],
+            [
+              "source/object-values.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              10763
+            ],
+            [
+              "source/internal-types.ts",
+              19715
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "ms": 34.33030000451254,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/array-join.ts",
+              3177
+            ],
+            [
+              "source/array-join.ts",
+              3829
+            ],
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/array-join.ts",
+              2263
+            ],
+            [
+              "source/internal-types.ts",
+              5539
+            ],
+            [
+              "source/array-join.ts",
+              2508
+            ],
+            [
+              "source/object-values.ts",
+              1501
+            ],
+            [
+              "source/array-concat.ts",
+              1281
+            ],
+            [
+              "source/internal-types.ts",
+              9913
+            ],
+            [
+              "source/array-join.ts",
+              2961
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 1,
+          "ms": 26.518099999520928,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/array-join.ts",
+              3829
+            ],
+            [
+              "source/array-join.ts",
+              2263
+            ],
+            [
+              "source/array-join.ts",
+              2508
+            ],
+            [
+              "source/array-concat.ts",
+              1281
+            ],
+            [
+              "source/array-join.ts",
+              2961
+            ],
+            [
+              "source/array-includes.ts",
+              699
+            ],
+            [
+              "source/string-split.ts",
+              567
+            ],
+            [
+              "source/set-has.ts",
+              672
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/string-split.ts",
+              940
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 1,
+          "ms": 31.017099994642194,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/array-join.ts",
+              3829
+            ],
+            [
+              "source/array-join.ts",
+              2263
+            ],
+            [
+              "source/array-join.ts",
+              2508
+            ],
+            [
+              "source/array-concat.ts",
+              1281
+            ],
+            [
+              "source/array-join.ts",
+              2961
+            ],
+            [
+              "source/array-includes.ts",
+              699
+            ],
+            [
+              "source/string-split.ts",
+              567
+            ],
+            [
+              "source/set-has.ts",
+              672
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/string-split.ts",
+              940
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Find the final occurrence of an element in an array",
+      "path": "source/array-last-index-of.ts",
+      "byte": 1174,
+      "results": {
+        "hybrid": {
+          "rank": 2,
+          "ms": 19.986400002380833,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/array-last-index-of.ts",
+              0
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/array-index-of.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ],
+            [
+              "source/array-concat.ts",
+              2387
+            ],
+            [
+              "source/array-last.ts",
+              580
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 1,
+          "ms": 17.879200000606943,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-includes.ts",
+              2000
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/array-last-index-of.ts",
+              0
+            ],
+            [
+              "source/array-last.ts",
+              1212
+            ],
+            [
+              "source/array-first.ts",
+              1169
+            ],
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 1,
+          "ms": 15.512699996179435,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-includes.ts",
+              2000
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/array-last-index-of.ts",
+              0
+            ],
+            [
+              "source/array-last.ts",
+              1212
+            ],
+            [
+              "source/array-first.ts",
+              1169
+            ],
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.1632000023382716,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-never.ts",
+              0
+            ],
+            [
+              "source/array-includes.ts",
+              0
+            ],
+            [
+              "source/array-index-of.ts",
+              0
+            ],
+            [
+              "source/array-last-index-of.ts",
+              0
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-concat.ts",
+              1601
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/internal-types.ts",
+              2233
+            ],
+            [
+              "source/array-join.ts",
+              3177
+            ],
+            [
+              "source/array-index-of.ts",
+              836
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Get the final element of a tuple",
+      "path": "source/array-last.ts",
+      "byte": 1221,
+      "results": {
+        "exact": {
+          "rank": 0,
+          "ms": 14.240100004826672,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/object-map-values.ts",
+              1589
+            ],
+            [
+              "source/object-map-values.ts",
+              3719
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/is-non-empty.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              4543
+            ],
+            [
+              "source/has-at-least.ts",
+              0
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-first.ts",
+              0
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 38.59540000121342,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/object-map-values.ts",
+              1589
+            ],
+            [
+              "source/object-map-values.ts",
+              3719
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/is-non-empty.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              4543
+            ],
+            [
+              "source/has-at-least.ts",
+              0
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-first.ts",
+              0
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.2328000011621043,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-never.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/is-non-empty.ts",
+              0
+            ],
+            [
+              "source/map-has.ts",
+              458
+            ],
+            [
+              "source/object-map-values.ts",
+              3719
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/array-join.ts",
+              3177
+            ],
+            [
+              "source/internal-types.ts",
+              0
+            ],
+            [
+              "source/assert.ts",
+              0
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 51.83699999906821,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/is-non-empty.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              3719
+            ],
+            [
+              "source/object-map-values.ts",
+              4543
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ],
+            [
+              "source/string-split.ts",
+              1201
+            ],
+            [
+              "source/array-first.ts",
+              548
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Remove a readonly restriction from a value",
+      "path": "source/as-writable.ts",
+      "byte": 932,
+      "results": {
+        "dense": {
+          "rank": 6,
+          "ms": 38.7680999992881,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.3562071871080222,
+          "top": [
+            [
+              "source/object-update.ts",
+              4800
+            ],
+            [
+              "source/set-has.ts",
+              1936
+            ],
+            [
+              "source/is-empty.ts",
+              628
+            ],
+            [
+              "source/is-non-empty.ts",
+              1232
+            ],
+            [
+              "source/set-has.ts",
+              936
+            ],
+            [
+              "source/as-writable.ts",
+              923
+            ],
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/as-writable.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              6018
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.1990999992121942,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/object-update.ts",
+              4800
+            ],
+            [
+              "source/internal-types.ts",
+              11896
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/as-writable.ts",
+              0
+            ],
+            [
+              "source/is-property-present.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              3666
+            ],
+            [
+              "source/object-from-entries.ts",
+              2905
+            ],
+            [
+              "source/is-property-defined.ts",
+              1835
+            ],
+            [
+              "source/is-property-present.ts",
+              1898
+            ],
+            [
+              "source/object-from-entries.ts",
+              4978
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 22.240300000703428,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/object-update.ts",
+              4800
+            ],
+            [
+              "source/as-writable.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              3666
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ],
+            [
+              "source/array-includes.ts",
+              2000
+            ],
+            [
+              "source/array-is-array.ts",
+              322
+            ],
+            [
+              "source/object-update.ts",
+              6018
+            ],
+            [
+              "source/internal-types.ts",
+              7487
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 6,
+          "ms": 105.55849999946076,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.3562071871080222,
+          "top": [
+            [
+              "source/object-update.ts",
+              4800
+            ],
+            [
+              "source/set-has.ts",
+              1936
+            ],
+            [
+              "source/is-empty.ts",
+              628
+            ],
+            [
+              "source/is-non-empty.ts",
+              1232
+            ],
+            [
+              "source/set-has.ts",
+              936
+            ],
+            [
+              "source/as-writable.ts",
+              923
+            ],
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/as-writable.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              6018
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Throw when a value is undefined",
+      "path": "source/assert-defined.ts",
+      "byte": 973,
+      "results": {
+        "bm25": {
+          "rank": 1,
+          "ms": 1.218700002937112,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/object-map-values.ts",
+              11087
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              0
+            ],
+            [
+              "source/assert-never.ts",
+              819
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/assert-present.ts",
+              1008
+            ],
+            [
+              "source/describe-value.ts",
+              1070
+            ],
+            [
+              "source/describe-value.ts",
+              0
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "ms": 16.482400002132636,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              0
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/assert-never.ts",
+              819
+            ],
+            [
+              "source/assert-error.ts",
+              1832
+            ],
+            [
+              "source/object-map-values.ts",
+              11087
+            ],
+            [
+              "source/is-present.ts",
+              361
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 2,
+          "ms": 16.809599997941405,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/is-present.ts",
+              361
+            ],
+            [
+              "source/array-last.ts",
+              501
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              5116
+            ],
+            [
+              "source/assert-error.ts",
+              219
+            ],
+            [
+              "source/array-first.ts",
+              467
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 2,
+          "ms": 38.180600000487175,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/is-present.ts",
+              361
+            ],
+            [
+              "source/array-last.ts",
+              501
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              5116
+            ],
+            [
+              "source/assert-error.ts",
+              219
+            ],
+            [
+              "source/array-first.ts",
+              467
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Assert that an unknown exception is an Error",
+      "path": "source/assert-error.ts",
+      "byte": 1637,
+      "results": {
+        "hybrid": {
+          "rank": 3,
+          "ms": 17.65210000303341,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.3333333333333333,
+          "ndcg10": 0.5,
+          "top": [
+            [
+              "source/assert-error.ts",
+              340
+            ],
+            [
+              "source/assert-error.ts",
+              1115
+            ],
+            [
+              "source/assert-error.ts",
+              1628
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              3462
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/assert.ts",
+              682
+            ],
+            [
+              "source/assert-never.ts",
+              0
+            ],
+            [
+              "source/assert-never.ts",
+              819
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 1,
+          "ms": 28.86860000580782,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/assert-error.ts",
+              1628
+            ],
+            [
+              "source/assert-error.ts",
+              340
+            ],
+            [
+              "source/describe-value.ts",
+              3462
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              1115
+            ],
+            [
+              "source/assert-never.ts",
+              819
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              4567
+            ],
+            [
+              "source/assert.ts",
+              682
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 1,
+          "ms": 14.224700003978796,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/assert-error.ts",
+              1628
+            ],
+            [
+              "source/assert-error.ts",
+              340
+            ],
+            [
+              "source/describe-value.ts",
+              3462
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              1115
+            ],
+            [
+              "source/assert-never.ts",
+              819
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              4567
+            ],
+            [
+              "source/assert.ts",
+              682
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 5,
+          "ms": 1.1908999949810095,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.2,
+          "ndcg10": 0.38685280723454163,
+          "top": [
+            [
+              "source/assert-error.ts",
+              1115
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              340
+            ],
+            [
+              "source/describe-value.ts",
+              3462
+            ],
+            [
+              "source/assert-error.ts",
+              1628
+            ],
+            [
+              "source/assert-never.ts",
+              0
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/index.ts",
+              413
+            ],
+            [
+              "source/assert.ts",
+              682
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Check exhaustiveness in a switch default case",
+      "path": "source/assert-never.ts",
+      "byte": 828,
+      "results": {
+        "exact": {
+          "rank": 0,
+          "ms": 31.31240000220714,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-never.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              11567
+            ],
+            [
+              "source/is-property-present.ts",
+              0
+            ],
+            [
+              "source/is-empty.ts",
+              0
+            ],
+            [
+              "source/assert-never.ts",
+              440
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/is-property-present.ts",
+              2307
+            ],
+            [
+              "source/is-property-defined.ts",
+              2211
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 15.151100000366569,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-never.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              11567
+            ],
+            [
+              "source/is-property-present.ts",
+              0
+            ],
+            [
+              "source/is-empty.ts",
+              0
+            ],
+            [
+              "source/assert-never.ts",
+              440
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/is-property-present.ts",
+              2307
+            ],
+            [
+              "source/is-property-defined.ts",
+              2211
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.1345000020810403,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-never.ts",
+              440
+            ],
+            [
+              "source/assert-never.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ],
+            [
+              "source/array-includes.ts",
+              0
+            ],
+            [
+              "source/set-has.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/key-in.ts",
+              2604
+            ],
+            [
+              "source/key-in.ts",
+              4639
+            ],
+            [
+              "source/assert-error.ts",
+              340
+            ],
+            [
+              "source/map-has.ts",
+              1251
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 17.353000002913177,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-never.ts",
+              0
+            ],
+            [
+              "source/assert-never.ts",
+              440
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/object-has-in.ts",
+              803
+            ],
+            [
+              "source/is-property-defined.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              857
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              11567
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Reject a null or undefined value using an assertion",
+      "path": "source/assert-present.ts",
+      "byte": 1017,
+      "results": {
+        "dense": {
+          "rank": 0,
+          "ms": 29.567600002337713,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              1628
+            ],
+            [
+              "source/object-map-values.ts",
+              11567
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/assert-never.ts",
+              819
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/assert.ts",
+              682
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 2.0260999954189174,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              3099
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              1519
+            ],
+            [
+              "source/object-update.ts",
+              3417
+            ],
+            [
+              "source/is-property-present.ts",
+              1898
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 49.38589999801479,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/assert-present.ts",
+              487
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/is-present.ts",
+              361
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 42.907900002319366,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              1628
+            ],
+            [
+              "source/object-map-values.ts",
+              11567
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/assert-never.ts",
+              819
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/assert.ts",
+              682
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Assert a boolean condition for type narrowing",
+      "path": "source/assert.ts",
+      "byte": 691,
+      "results": {
+        "bm25": {
+          "rank": 1,
+          "ms": 2.216400003817398,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/assert.ts",
+              682
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/object-from-entries.ts",
+              3539
+            ],
+            [
+              "source/key-in.ts",
+              4639
+            ],
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/object-has-in.ts",
+              2937
+            ],
+            [
+              "source/object-has-own.ts",
+              0
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/object-has-in.ts",
+              386
+            ],
+            [
+              "source/object-has-own.ts",
+              1701
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 7,
+          "ms": 27.098600003228057,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.14285714285714285,
+          "ndcg10": 0.3333333333333333,
+          "top": [
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/object-has-in.ts",
+              2937
+            ],
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/object-has-in.ts",
+              386
+            ],
+            [
+              "source/object-has-own.ts",
+              0
+            ],
+            [
+              "source/object-has-in.ts",
+              3396
+            ],
+            [
+              "source/assert.ts",
+              682
+            ],
+            [
+              "source/internal-types.ts",
+              17763
+            ],
+            [
+              "source/object-has-own.ts",
+              2431
+            ],
+            [
+              "source/object-has-in.ts",
+              2542
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 18.219799996586516,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-property-defined.ts",
+              1159
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ],
+            [
+              "source/object-has-in.ts",
+              2937
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/key-in.ts",
+              1805
+            ],
+            [
+              "source/object-has-in.ts",
+              386
+            ],
+            [
+              "source/internal-types.ts",
+              18959
+            ],
+            [
+              "source/not.ts",
+              2513
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 13.981500000227243,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-property-defined.ts",
+              1159
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ],
+            [
+              "source/object-has-in.ts",
+              2937
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/key-in.ts",
+              1805
+            ],
+            [
+              "source/object-has-in.ts",
+              386
+            ],
+            [
+              "source/internal-types.ts",
+              18959
+            ],
+            [
+              "source/not.ts",
+              2513
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Render an arbitrary value for a diagnostic message",
+      "path": "source/describe-value.ts",
+      "byte": 1786,
+      "results": {
+        "hybrid": {
+          "rank": 0,
+          "ms": 34.145199999329634,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/describe-value.ts",
+              1519
+            ],
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/assert-error.ts",
+              1832
+            ],
+            [
+              "source/assert-present.ts",
+              1008
+            ],
+            [
+              "source/assert-error.ts",
+              1628
+            ],
+            [
+              "source/describe-value.ts",
+              2488
+            ],
+            [
+              "source/assert-error.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              728
+            ],
+            [
+              "source/assert.ts",
+              0
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 8,
+          "ms": 28.248499998881016,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.125,
+          "ndcg10": 0.31546487678572877,
+          "top": [
+            [
+              "source/describe-value.ts",
+              1519
+            ],
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/assert-error.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              1628
+            ],
+            [
+              "source/assert-error.ts",
+              1832
+            ],
+            [
+              "source/assert-present.ts",
+              1008
+            ],
+            [
+              "source/assert-never.ts",
+              819
+            ],
+            [
+              "source/describe-value.ts",
+              1777
+            ],
+            [
+              "source/assert-error.ts",
+              219
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 8,
+          "ms": 30.736399996385444,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.125,
+          "ndcg10": 0.31546487678572877,
+          "top": [
+            [
+              "source/describe-value.ts",
+              1519
+            ],
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/assert-error.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              1628
+            ],
+            [
+              "source/assert-error.ts",
+              1832
+            ],
+            [
+              "source/assert-present.ts",
+              1008
+            ],
+            [
+              "source/assert-never.ts",
+              819
+            ],
+            [
+              "source/describe-value.ts",
+              1777
+            ],
+            [
+              "source/assert-error.ts",
+              219
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.1607999986154027,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/describe-value.ts",
+              1519
+            ],
+            [
+              "source/describe-value.ts",
+              2488
+            ],
+            [
+              "source/assert-error.ts",
+              1832
+            ],
+            [
+              "source/assert-defined.ts",
+              964
+            ],
+            [
+              "source/assert-present.ts",
+              1008
+            ],
+            [
+              "source/describe-value.ts",
+              728
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              0
+            ],
+            [
+              "source/assert-error.ts",
+              340
+            ],
+            [
+              "source/assert-error.ts",
+              1628
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Check a minimum array length",
+      "path": "source/has-at-least.ts",
+      "byte": 3198,
+      "results": {
+        "exact": {
+          "rank": 1,
+          "ms": 14.55300000088755,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ],
+            [
+              "source/is-non-empty.ts",
+              1232
+            ],
+            [
+              "source/array-first.ts",
+              1169
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/is-empty.ts",
+              628
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 1,
+          "ms": 31.256199996278156,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ],
+            [
+              "source/is-non-empty.ts",
+              1232
+            ],
+            [
+              "source/array-first.ts",
+              1169
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/is-empty.ts",
+              628
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 1,
+          "ms": 1.629599995794706,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/has-at-least.ts",
+              2462
+            ],
+            [
+              "source/has-at-least.ts",
+              1522
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/has-at-least.ts",
+              409
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ],
+            [
+              "source/is-empty.ts",
+              0
+            ],
+            [
+              "source/has-at-least.ts",
+              3098
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "ms": 30.781000001297798,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/has-at-least.ts",
+              847
+            ],
+            [
+              "source/has-at-least.ts",
+              1522
+            ],
+            [
+              "source/is-non-empty.ts",
+              1232
+            ],
+            [
+              "source/has-at-least.ts",
+              409
+            ],
+            [
+              "source/has-at-least.ts",
+              3098
+            ],
+            [
+              "source/is-empty.ts",
+              628
+            ],
+            [
+              "source/has-at-least.ts",
+              2462
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Assign fields while skipping an own proto key",
+      "path": "source/internal-proto.ts",
+      "byte": 619,
+      "results": {
+        "dense": {
+          "rank": 2,
+          "ms": 13.386799997533672,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/key-in.ts",
+              219
+            ],
+            [
+              "source/internal-proto.ts",
+              610
+            ],
+            [
+              "source/object-assign.ts",
+              0
+            ],
+            [
+              "source/internal-proto.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-update.ts",
+              0
+            ],
+            [
+              "source/object-has-own.ts",
+              1701
+            ],
+            [
+              "source/object-assign.ts",
+              5649
+            ],
+            [
+              "source/key-in.ts",
+              1583
+            ],
+            [
+              "source/key-in.ts",
+              5689
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 1,
+          "ms": 1.043999996909406,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/internal-proto.ts",
+              610
+            ],
+            [
+              "source/internal-proto.ts",
+              0
+            ],
+            [
+              "source/object-assign.ts",
+              9182
+            ],
+            [
+              "source/object-update.ts",
+              0
+            ],
+            [
+              "source/object-assign.ts",
+              6963
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-assign.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              2488
+            ],
+            [
+              "source/as-writable.ts",
+              486
+            ],
+            [
+              "source/object-update.ts",
+              4167
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "ms": 33.64300000248477,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/internal-proto.ts",
+              610
+            ],
+            [
+              "source/internal-proto.ts",
+              0
+            ],
+            [
+              "source/object-assign.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/key-in.ts",
+              219
+            ],
+            [
+              "source/object-assign.ts",
+              6963
+            ],
+            [
+              "source/object-assign.ts",
+              5649
+            ],
+            [
+              "source/object-has-own.ts",
+              1701
+            ],
+            [
+              "source/key-in.ts",
+              5689
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 2,
+          "ms": 26.196200000413228,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/key-in.ts",
+              219
+            ],
+            [
+              "source/internal-proto.ts",
+              610
+            ],
+            [
+              "source/object-assign.ts",
+              0
+            ],
+            [
+              "source/internal-proto.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-update.ts",
+              0
+            ],
+            [
+              "source/object-has-own.ts",
+              1701
+            ],
+            [
+              "source/object-assign.ts",
+              5649
+            ],
+            [
+              "source/key-in.ts",
+              1583
+            ],
+            [
+              "source/key-in.ts",
+              5689
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Predicate to filter out undefined",
+      "path": "source/is-defined.ts",
+      "byte": 518,
+      "results": {
+        "bm25": {
+          "rank": 0,
+          "ms": 0.9393000000272878,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-truthy.ts",
+              0
+            ],
+            [
+              "source/is-truthy.ts",
+              1416
+            ],
+            [
+              "source/is-property-defined.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/is-property-present.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/is-integer.ts",
+              666
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 18.737899998086505,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/is-truthy.ts",
+              1416
+            ],
+            [
+              "source/is-truthy.ts",
+              1048
+            ],
+            [
+              "source/not.ts",
+              3452
+            ],
+            [
+              "source/is-finite.ts",
+              688
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/is-property-present.ts",
+              0
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 26.893000002019107,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/not.ts",
+              3452
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/is-truthy.ts",
+              1048
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1757
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/not.ts",
+              192
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 14.912899998307694,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/not.ts",
+              3452
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/is-truthy.ts",
+              1048
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1757
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/not.ts",
+              192
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Determine whether a collection contains no items",
+      "path": "source/is-empty.ts",
+      "byte": 637,
+      "results": {
+        "hybrid": {
+          "rank": 0,
+          "ms": 17.318299993348774,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-join.ts",
+              46
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/is-empty.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              3206
+            ],
+            [
+              "source/internal-types.ts",
+              13336
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 13.438100002531428,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-empty.ts",
+              0
+            ],
+            [
+              "source/object-from-entries.ts",
+              1762
+            ],
+            [
+              "source/array-join.ts",
+              46
+            ],
+            [
+              "source/set-has.ts",
+              1936
+            ],
+            [
+              "source/is-non-empty.ts",
+              1232
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/array-includes.ts",
+              2000
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 31.412999996973667,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-empty.ts",
+              0
+            ],
+            [
+              "source/object-from-entries.ts",
+              1762
+            ],
+            [
+              "source/array-join.ts",
+              46
+            ],
+            [
+              "source/set-has.ts",
+              1936
+            ],
+            [
+              "source/is-non-empty.ts",
+              1232
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/array-includes.ts",
+              2000
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.00640000164276,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/object-map-values.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              2233
+            ],
+            [
+              "source/array-join.ts",
+              3177
+            ],
+            [
+              "source/is-non-empty.ts",
+              861
+            ],
+            [
+              "source/object-keys.ts",
+              1769
+            ],
+            [
+              "source/array-join.ts",
+              46
+            ],
+            [
+              "source/array-join.ts",
+              2961
+            ],
+            [
+              "source/object-keys.ts",
+              0
+            ],
+            [
+              "source/array-join.ts",
+              2508
+            ],
+            [
+              "source/is-property-defined.ts",
+              1835
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Compare two types for equality",
+      "path": "source/is-equal-type.ts",
+      "byte": 1436,
+      "results": {
+        "exact": {
+          "rank": 4,
+          "ms": 13.761499998508953,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.25,
+          "ndcg10": 0.43067655807339306,
+          "top": [
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              614
+            ],
+            [
+              "source/is-equal-type.ts",
+              857
+            ],
+            [
+              "source/is-equal-type.ts",
+              1427
+            ],
+            [
+              "source/key-in.ts",
+              1115
+            ],
+            [
+              "source/has-at-least.ts",
+              1522
+            ],
+            [
+              "source/object-from-entries.ts",
+              0
+            ],
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/object-assign.ts",
+              2671
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 4,
+          "ms": 16.094299993710592,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.25,
+          "ndcg10": 0.43067655807339306,
+          "top": [
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              614
+            ],
+            [
+              "source/is-equal-type.ts",
+              857
+            ],
+            [
+              "source/is-equal-type.ts",
+              1427
+            ],
+            [
+              "source/key-in.ts",
+              1115
+            ],
+            [
+              "source/has-at-least.ts",
+              1522
+            ],
+            [
+              "source/object-from-entries.ts",
+              0
+            ],
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/object-assign.ts",
+              2671
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 0.8387000052607618,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-equal-type.ts",
+              614
+            ],
+            [
+              "source/is-equal-type.ts",
+              857
+            ],
+            [
+              "source/object-has-in.ts",
+              0
+            ],
+            [
+              "source/object-assign.ts",
+              2671
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/object-has-own.ts",
+              2953
+            ],
+            [
+              "source/object-from-entries.ts",
+              0
+            ],
+            [
+              "source/key-in.ts",
+              6204
+            ],
+            [
+              "source/internal-types.ts",
+              15170
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 10,
+          "ms": 17.17409999400843,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.1,
+          "ndcg10": 0.2890648263178879,
+          "top": [
+            [
+              "source/is-equal-type.ts",
+              614
+            ],
+            [
+              "source/is-equal-type.ts",
+              857
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/object-assign.ts",
+              2671
+            ],
+            [
+              "source/object-from-entries.ts",
+              0
+            ],
+            [
+              "source/key-in.ts",
+              1115
+            ],
+            [
+              "source/object-from-entries.ts",
+              256
+            ],
+            [
+              "source/object-assign.ts",
+              3943
+            ],
+            [
+              "source/object-has-in.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              1427
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Check whether a number represents infinity",
+      "path": "source/is-infinite.ts",
+      "byte": 371,
+      "results": {
+        "dense": {
+          "rank": 1,
+          "ms": 27.70829999644775,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/is-infinite.ts",
+              362
+            ],
+            [
+              "source/is-infinite.ts",
+              0
+            ],
+            [
+              "source/is-finite.ts",
+              0
+            ],
+            [
+              "source/is-finite.ts",
+              1558
+            ],
+            [
+              "source/is-safe-integer.ts",
+              215
+            ],
+            [
+              "source/is-safe-integer.ts",
+              0
+            ],
+            [
+              "source/has-at-least.ts",
+              0
+            ],
+            [
+              "source/is-integer.ts",
+              0
+            ],
+            [
+              "source/is-integer.ts",
+              1616
+            ],
+            [
+              "source/is-integer.ts",
+              666
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 2,
+          "ms": 1.0305000032531098,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/is-infinite.ts",
+              0
+            ],
+            [
+              "source/is-infinite.ts",
+              362
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              17151
+            ],
+            [
+              "source/is-empty.ts",
+              0
+            ],
+            [
+              "source/is-finite.ts",
+              0
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "ms": 34.66320000006817,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/is-infinite.ts",
+              0
+            ],
+            [
+              "source/is-infinite.ts",
+              362
+            ],
+            [
+              "source/is-finite.ts",
+              0
+            ],
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/is-finite.ts",
+              1558
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 1,
+          "ms": 13.970199994219001,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/is-infinite.ts",
+              362
+            ],
+            [
+              "source/is-infinite.ts",
+              0
+            ],
+            [
+              "source/is-finite.ts",
+              0
+            ],
+            [
+              "source/is-finite.ts",
+              1558
+            ],
+            [
+              "source/is-safe-integer.ts",
+              215
+            ],
+            [
+              "source/is-safe-integer.ts",
+              0
+            ],
+            [
+              "source/has-at-least.ts",
+              0
+            ],
+            [
+              "source/is-integer.ts",
+              0
+            ],
+            [
+              "source/is-integer.ts",
+              1616
+            ],
+            [
+              "source/is-integer.ts",
+              666
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Narrow an array to one with at least one element",
+      "path": "source/is-non-empty.ts",
+      "byte": 1241,
+      "results": {
+        "bm25": {
+          "rank": 0,
+          "ms": 1.1697000009007752,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/has-at-least.ts",
+              2462
+            ],
+            [
+              "source/array-join.ts",
+              3177
+            ],
+            [
+              "source/is-non-empty.ts",
+              290
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/array-first.ts",
+              548
+            ],
+            [
+              "source/object-update.ts",
+              8629
+            ],
+            [
+              "source/array-last.ts",
+              580
+            ],
+            [
+              "source/array-join.ts",
+              1311
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 19.19610000186367,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/has-at-least.ts",
+              1893
+            ],
+            [
+              "source/array-at.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              1821
+            ],
+            [
+              "source/internal-types.ts",
+              5539
+            ],
+            [
+              "source/has-at-least.ts",
+              3098
+            ],
+            [
+              "source/array-last.ts",
+              0
+            ],
+            [
+              "source/array-at.ts",
+              1173
+            ],
+            [
+              "source/array-index-of.ts",
+              836
+            ],
+            [
+              "source/array-last-index-of.ts",
+              850
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 14.608099998440593,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-includes.ts",
+              2000
+            ],
+            [
+              "source/array-is-array.ts",
+              919
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/array-first.ts",
+              1169
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/array-includes.ts",
+              934
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 14.793399997870438,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/has-at-least.ts",
+              3189
+            ],
+            [
+              "source/array-includes.ts",
+              2000
+            ],
+            [
+              "source/array-is-array.ts",
+              919
+            ],
+            [
+              "source/array-last-index-of.ts",
+              430
+            ],
+            [
+              "source/array-last-index-of.ts",
+              1165
+            ],
+            [
+              "source/array-index-of.ts",
+              1147
+            ],
+            [
+              "source/array-first.ts",
+              1169
+            ],
+            [
+              "source/array-index-of.ts",
+              422
+            ],
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/array-includes.ts",
+              934
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Filter nullish values using a type predicate",
+      "path": "source/is-present.ts",
+      "byte": 370,
+      "results": {
+        "hybrid": {
+          "rank": 0,
+          "ms": 16.67769999767188,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-truthy.ts",
+              1416
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/is-safe-integer.ts",
+              738
+            ],
+            [
+              "source/is-finite.ts",
+              688
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1757
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1019
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 14.412500000617001,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/not.ts",
+              3452
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1757
+            ],
+            [
+              "source/is-safe-integer.ts",
+              738
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 14.373999998497311,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/not.ts",
+              3452
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1757
+            ],
+            [
+              "source/is-safe-integer.ts",
+              738
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.1840000006486662,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/is-truthy.ts",
+              1416
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/is-integer.ts",
+              666
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1019
+            ],
+            [
+              "source/is-finite.ts",
+              688
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Check that a particular property is not undefined",
+      "path": "source/is-property-defined.ts",
+      "byte": 2220,
+      "results": {
+        "exact": {
+          "rank": 2,
+          "ms": 13.53699999890523,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/is-property-present.ts",
+              3198
+            ],
+            [
+              "source/is-property-defined.ts",
+              2211
+            ],
+            [
+              "source/object-map-values.ts",
+              11567
+            ],
+            [
+              "source/is-property-present.ts",
+              2307
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/is-present.ts",
+              361
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              5116
+            ],
+            [
+              "source/is-property-present.ts",
+              2541
+            ],
+            [
+              "source/key-in.ts",
+              5689
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 2,
+          "ms": 30.21009999793023,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/is-property-present.ts",
+              3198
+            ],
+            [
+              "source/is-property-defined.ts",
+              2211
+            ],
+            [
+              "source/object-map-values.ts",
+              11567
+            ],
+            [
+              "source/is-property-present.ts",
+              2307
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/is-present.ts",
+              361
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              5116
+            ],
+            [
+              "source/is-property-present.ts",
+              2541
+            ],
+            [
+              "source/key-in.ts",
+              5689
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.3187000004108995,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/object-update.ts",
+              9095
+            ],
+            [
+              "source/object-update.ts",
+              250
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/string-split.ts",
+              0
+            ],
+            [
+              "source/safe-cast-to.ts",
+              230
+            ],
+            [
+              "source/is-property-defined.ts",
+              2445
+            ],
+            [
+              "source/internal-types.ts",
+              13336
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 16.578700000536628,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/object-update.ts",
+              9095
+            ],
+            [
+              "source/is-property-present.ts",
+              2541
+            ],
+            [
+              "source/is-property-defined.ts",
+              2445
+            ],
+            [
+              "source/assert-defined.ts",
+              0
+            ],
+            [
+              "source/safe-cast-to.ts",
+              230
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Check that an object field is neither null nor undefined",
+      "path": "source/is-property-present.ts",
+      "byte": 2316,
+      "results": {
+        "dense": {
+          "rank": 6,
+          "ms": 30.225399998016655,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.3562071871080222,
+          "top": [
+            [
+              "source/object-map-values.ts",
+              11567
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/is-present.ts",
+              361
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ],
+            [
+              "source/is-property-defined.ts",
+              2211
+            ],
+            [
+              "source/is-property-present.ts",
+              2307
+            ],
+            [
+              "source/describe-value.ts",
+              5116
+            ],
+            [
+              "source/object-has-in.ts",
+              1467
+            ],
+            [
+              "source/object-has-in.ts",
+              3889
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.7941999976756051,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              8102
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/key-in.ts",
+              5689
+            ],
+            [
+              "source/object-has-in.ts",
+              3889
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/describe-value.ts",
+              3099
+            ],
+            [
+              "source/describe-value.ts",
+              0
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 32.77259999595117,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/assert-present.ts",
+              0
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/object-has-in.ts",
+              3889
+            ],
+            [
+              "source/key-in.ts",
+              5689
+            ],
+            [
+              "source/describe-value.ts",
+              5116
+            ],
+            [
+              "source/describe-value.ts",
+              3099
+            ],
+            [
+              "source/is-present.ts",
+              361
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 6,
+          "ms": 14.749699999811128,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.3562071871080222,
+          "top": [
+            [
+              "source/object-map-values.ts",
+              11567
+            ],
+            [
+              "source/is-defined.ts",
+              509
+            ],
+            [
+              "source/is-present.ts",
+              361
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ],
+            [
+              "source/is-property-defined.ts",
+              2211
+            ],
+            [
+              "source/is-property-present.ts",
+              2307
+            ],
+            [
+              "source/describe-value.ts",
+              5116
+            ],
+            [
+              "source/object-has-in.ts",
+              1467
+            ],
+            [
+              "source/object-has-in.ts",
+              3889
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Use truthiness to narrow a value",
+      "path": "source/is-truthy.ts",
+      "byte": 1734,
+      "results": {
+        "bm25": {
+          "rank": 0,
+          "ms": 1.2483000027714297,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/safe-cast-to.ts",
+              0
+            ],
+            [
+              "source/is-safe-integer.ts",
+              738
+            ],
+            [
+              "source/is-integer.ts",
+              0
+            ],
+            [
+              "source/assert.ts",
+              682
+            ],
+            [
+              "source/is-finite.ts",
+              0
+            ],
+            [
+              "source/assert-never.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              11087
+            ],
+            [
+              "source/not.ts",
+              3058
+            ],
+            [
+              "source/is-truthy.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              901
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 8,
+          "ms": 17.779999994672835,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.125,
+          "ndcg10": 0.31546487678572877,
+          "top": [
+            [
+              "source/is-property-defined.ts",
+              1159
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ],
+            [
+              "source/not.ts",
+              901
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/is-finite.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              614
+            ],
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/is-truthy.ts",
+              1725
+            ],
+            [
+              "source/safe-cast-to.ts",
+              0
+            ],
+            [
+              "source/is-infinite.ts",
+              362
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 1,
+          "ms": 14.424200002395082,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/is-truthy.ts",
+              1725
+            ],
+            [
+              "source/is-infinite.ts",
+              362
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/is-property-defined.ts",
+              1159
+            ],
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/internal-types.ts",
+              6766
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              1724
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 1,
+          "ms": 14.435199998843018,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/is-truthy.ts",
+              1725
+            ],
+            [
+              "source/is-infinite.ts",
+              362
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/is-property-defined.ts",
+              1159
+            ],
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/internal-types.ts",
+              6766
+            ],
+            [
+              "source/assert.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              1724
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Narrow a candidate key using an object",
+      "path": "source/key-in.ts",
+      "byte": 5698,
+      "results": {
+        "hybrid": {
+          "rank": 0,
+          "ms": 16.480099999171216,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/key-in.ts",
+              2604
+            ],
+            [
+              "source/key-in.ts",
+              1805
+            ],
+            [
+              "source/object-has-in.ts",
+              2937
+            ],
+            [
+              "source/internal-types.ts",
+              17763
+            ],
+            [
+              "source/key-in.ts",
+              5148
+            ],
+            [
+              "source/is-property-defined.ts",
+              1159
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ],
+            [
+              "source/object-has-own.ts",
+              1701
+            ],
+            [
+              "source/object-map-values.ts",
+              11705
+            ],
+            [
+              "source/internal-types.ts",
+              8795
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 14.273799999500625,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/key-in.ts",
+              2604
+            ],
+            [
+              "source/key-in.ts",
+              3083
+            ],
+            [
+              "source/object-update.ts",
+              1921
+            ],
+            [
+              "source/internal-types.ts",
+              6766
+            ],
+            [
+              "source/key-in.ts",
+              1805
+            ],
+            [
+              "source/object-keys.ts",
+              3090
+            ],
+            [
+              "source/key-in.ts",
+              1583
+            ],
+            [
+              "source/key-in.ts",
+              4639
+            ],
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/internal-types.ts",
+              5539
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 14.29910000297241,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/key-in.ts",
+              2604
+            ],
+            [
+              "source/key-in.ts",
+              3083
+            ],
+            [
+              "source/object-update.ts",
+              1921
+            ],
+            [
+              "source/internal-types.ts",
+              6766
+            ],
+            [
+              "source/key-in.ts",
+              1805
+            ],
+            [
+              "source/object-keys.ts",
+              3090
+            ],
+            [
+              "source/key-in.ts",
+              1583
+            ],
+            [
+              "source/key-in.ts",
+              4639
+            ],
+            [
+              "source/internal-types.ts",
+              18510
+            ],
+            [
+              "source/internal-types.ts",
+              5539
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.1635999981081113,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/array-concat.ts",
+              1601
+            ],
+            [
+              "source/object-update.ts",
+              8629
+            ],
+            [
+              "source/object-has-in.ts",
+              2937
+            ],
+            [
+              "source/key-in.ts",
+              1805
+            ],
+            [
+              "source/internal-types.ts",
+              17763
+            ],
+            [
+              "source/key-in.ts",
+              2604
+            ],
+            [
+              "source/object-has-own.ts",
+              1701
+            ],
+            [
+              "source/object-has-in.ts",
+              803
+            ],
+            [
+              "source/object-map-values.ts",
+              12666
+            ],
+            [
+              "source/object-map-values.ts",
+              11705
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Test membership of a map key",
+      "path": "source/map-has.ts",
+      "byte": 1673,
+      "results": {
+        "exact": {
+          "rank": 1,
+          "ms": 14.428199996473268,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/map-has.ts",
+              1664
+            ],
+            [
+              "source/map-has.ts",
+              0
+            ],
+            [
+              "source/map-has.ts",
+              1251
+            ],
+            [
+              "source/map-has.ts",
+              690
+            ],
+            [
+              "source/map-has.ts",
+              458
+            ],
+            [
+              "source/object-from-entries.ts",
+              4202
+            ],
+            [
+              "source/object-map-values.ts",
+              645
+            ],
+            [
+              "source/internal-types.ts",
+              8795
+            ],
+            [
+              "source/internal-types.ts",
+              6766
+            ],
+            [
+              "source/key-in.ts",
+              2604
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 1,
+          "ms": 13.766199997917283,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/map-has.ts",
+              1664
+            ],
+            [
+              "source/map-has.ts",
+              0
+            ],
+            [
+              "source/map-has.ts",
+              1251
+            ],
+            [
+              "source/map-has.ts",
+              690
+            ],
+            [
+              "source/map-has.ts",
+              458
+            ],
+            [
+              "source/object-from-entries.ts",
+              4202
+            ],
+            [
+              "source/object-map-values.ts",
+              645
+            ],
+            [
+              "source/internal-types.ts",
+              8795
+            ],
+            [
+              "source/internal-types.ts",
+              6766
+            ],
+            [
+              "source/key-in.ts",
+              2604
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 6,
+          "ms": 1.1305000007268973,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.3562071871080222,
+          "top": [
+            [
+              "source/map-has.ts",
+              0
+            ],
+            [
+              "source/map-has.ts",
+              458
+            ],
+            [
+              "source/array-last-index-of.ts",
+              0
+            ],
+            [
+              "source/map-has.ts",
+              1251
+            ],
+            [
+              "source/map-has.ts",
+              690
+            ],
+            [
+              "source/map-has.ts",
+              1664
+            ],
+            [
+              "source/object-map-values.ts",
+              13341
+            ],
+            [
+              "source/object-map-values.ts",
+              15342
+            ],
+            [
+              "source/internal-types.ts",
+              14316
+            ],
+            [
+              "source/object-map-values.ts",
+              16599
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "ms": 17.428899998776615,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/map-has.ts",
+              0
+            ],
+            [
+              "source/map-has.ts",
+              1664
+            ],
+            [
+              "source/map-has.ts",
+              458
+            ],
+            [
+              "source/map-has.ts",
+              1251
+            ],
+            [
+              "source/map-has.ts",
+              690
+            ],
+            [
+              "source/object-from-entries.ts",
+              4202
+            ],
+            [
+              "source/object-map-values.ts",
+              11705
+            ],
+            [
+              "source/internal-types.ts",
+              14316
+            ],
+            [
+              "source/object-map-values.ts",
+              14555
+            ],
+            [
+              "source/object-map-values.ts",
+              10189
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Negate a predicate",
+      "path": "source/not.ts",
+      "byte": 3461,
+      "results": {
+        "dense": {
+          "rank": 1,
+          "ms": 13.412099993729498,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/not.ts",
+              3452
+            ],
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/is-finite.ts",
+              688
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1019
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/is-integer.ts",
+              666
+            ],
+            [
+              "source/is-truthy.ts",
+              1725
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 5,
+          "ms": 0.91969999630237,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.2,
+          "ndcg10": 0.38685280723454163,
+          "top": [
+            [
+              "source/is-integer.ts",
+              666
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1019
+            ],
+            [
+              "source/is-finite.ts",
+              688
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/not.ts",
+              3452
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-truthy.ts",
+              1416
+            ],
+            [
+              "source/is-property-defined.ts",
+              2211
+            ],
+            [
+              "source/is-property-present.ts",
+              2307
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "ms": 22.252700000535697,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/not.ts",
+              3452
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1019
+            ],
+            [
+              "source/is-finite.ts",
+              688
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/is-integer.ts",
+              666
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ],
+            [
+              "source/is-property-present.ts",
+              2307
+            ],
+            [
+              "source/not.ts",
+              3058
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 1,
+          "ms": 35.52209999907063,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/not.ts",
+              3452
+            ],
+            [
+              "source/not.ts",
+              1067
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/is-finite.ts",
+              688
+            ],
+            [
+              "source/is-safe-integer.ts",
+              1019
+            ],
+            [
+              "source/not.ts",
+              192
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/is-integer.ts",
+              666
+            ],
+            [
+              "source/is-truthy.ts",
+              1725
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Merge object properties into a target",
+      "path": "source/object-assign.ts",
+      "byte": 9191,
+      "results": {
+        "bm25": {
+          "rank": 0,
+          "ms": 1.6586999990977347,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/object-assign.ts",
+              0
+            ],
+            [
+              "source/object-assign.ts",
+              5236
+            ],
+            [
+              "source/object-assign.ts",
+              5649
+            ],
+            [
+              "source/internal-types.ts",
+              9913
+            ],
+            [
+              "source/object-assign.ts",
+              6120
+            ],
+            [
+              "source/object-assign.ts",
+              2671
+            ],
+            [
+              "source/internal-proto.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              2587
+            ],
+            [
+              "source/internal-types.ts",
+              8102
+            ],
+            [
+              "source/object-assign.ts",
+              1920
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 6,
+          "ms": 50.6563000017195,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.3562071871080222,
+          "top": [
+            [
+              "source/object-assign.ts",
+              5236
+            ],
+            [
+              "source/object-assign.ts",
+              5649
+            ],
+            [
+              "source/object-assign.ts",
+              6120
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-assign.ts",
+              0
+            ],
+            [
+              "source/object-assign.ts",
+              9182
+            ],
+            [
+              "source/internal-proto.ts",
+              0
+            ],
+            [
+              "source/internal-proto.ts",
+              610
+            ],
+            [
+              "source/object-update.ts",
+              7999
+            ],
+            [
+              "source/object-assign.ts",
+              6495
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 2,
+          "ms": 32.67280000000028,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/object-assign.ts",
+              5236
+            ],
+            [
+              "source/object-assign.ts",
+              9182
+            ],
+            [
+              "source/object-update.ts",
+              8629
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-assign.ts",
+              8882
+            ],
+            [
+              "source/object-assign.ts",
+              5649
+            ],
+            [
+              "source/object-assign.ts",
+              6120
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/internal-proto.ts",
+              610
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 2,
+          "ms": 53.33599999721628,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/object-assign.ts",
+              5236
+            ],
+            [
+              "source/object-assign.ts",
+              9182
+            ],
+            [
+              "source/object-update.ts",
+              8629
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-assign.ts",
+              8882
+            ],
+            [
+              "source/object-assign.ts",
+              5649
+            ],
+            [
+              "source/object-assign.ts",
+              6120
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/internal-proto.ts",
+              610
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Check object membership including inherited properties",
+      "path": "source/object-has-in.ts",
+      "byte": 3898,
+      "results": {
+        "hybrid": {
+          "rank": 0,
+          "ms": 50.566299993079156,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/object-has-in.ts",
+              803
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/key-in.ts",
+              4639
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/object-has-in.ts",
+              1647
+            ],
+            [
+              "source/object-has-own.ts",
+              1098
+            ],
+            [
+              "source/key-in.ts",
+              219
+            ],
+            [
+              "source/key-in.ts",
+              2604
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 9,
+          "ms": 42.828000005101785,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.1111111111111111,
+          "ndcg10": 0.3010299956639812,
+          "top": [
+            [
+              "source/object-has-in.ts",
+              803
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/object-has-in.ts",
+              1647
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/describe-value.ts",
+              3884
+            ],
+            [
+              "source/key-in.ts",
+              4639
+            ],
+            [
+              "source/object-has-in.ts",
+              3889
+            ],
+            [
+              "source/internal-types.ts",
+              6008
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 9,
+          "ms": 19.71860000048764,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.1111111111111111,
+          "ndcg10": 0.3010299956639812,
+          "top": [
+            [
+              "source/object-has-in.ts",
+              803
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/object-has-in.ts",
+              1647
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/describe-value.ts",
+              3884
+            ],
+            [
+              "source/key-in.ts",
+              4639
+            ],
+            [
+              "source/object-has-in.ts",
+              3889
+            ],
+            [
+              "source/internal-types.ts",
+              6008
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 2.3539999965578318,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/object-has-in.ts",
+              803
+            ],
+            [
+              "source/key-in.ts",
+              4639
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/object-has-in.ts",
+              2106
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/internal-proto.ts",
+              0
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              6569
+            ],
+            [
+              "source/object-map-values.ts",
+              12425
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Check for a directly owned property",
+      "path": "source/object-has-own.ts",
+      "byte": 2962,
+      "results": {
+        "exact": {
+          "rank": 0,
+          "ms": 39.69869999855291,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-property-present.ts",
+              2541
+            ],
+            [
+              "source/is-property-defined.ts",
+              2445
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/is-property-defined.ts",
+              2211
+            ],
+            [
+              "source/object-has-own.ts",
+              1098
+            ],
+            [
+              "source/object-has-in.ts",
+              803
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 23.169899999629706,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-property-present.ts",
+              2541
+            ],
+            [
+              "source/is-property-defined.ts",
+              2445
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/is-property-present.ts",
+              3198
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/is-property-defined.ts",
+              2211
+            ],
+            [
+              "source/object-has-own.ts",
+              1098
+            ],
+            [
+              "source/object-has-in.ts",
+              803
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 2.7992000032099895,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/internal-types.ts",
+              7487
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/is-truthy.ts",
+              1416
+            ],
+            [
+              "source/is-property-defined.ts",
+              0
+            ],
+            [
+              "source/is-property-present.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              250
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/object-from-entries.ts",
+              256
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 53.59739999403246,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/not.ts",
+              1813
+            ],
+            [
+              "source/object-has-own.ts",
+              411
+            ],
+            [
+              "source/object-has-in.ts",
+              803
+            ],
+            [
+              "source/is-property-present.ts",
+              0
+            ],
+            [
+              "source/is-property-defined.ts",
+              0
+            ],
+            [
+              "source/object-from-entries.ts",
+              1762
+            ],
+            [
+              "source/key-in.ts",
+              2604
+            ],
+            [
+              "source/internal-types.ts",
+              7487
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Transform the values in a record",
+      "path": "source/object-map-values.ts",
+      "byte": 16261,
+      "results": {
+        "dense": {
+          "rank": 0,
+          "ms": 28.63960000104271,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/object-map-values.ts",
+              15253
+            ],
+            [
+              "source/set-has.ts",
+              672
+            ],
+            [
+              "source/internal-types.ts",
+              15882
+            ],
+            [
+              "source/array-includes.ts",
+              699
+            ],
+            [
+              "source/object-map-values.ts",
+              9459
+            ],
+            [
+              "source/is-truthy.ts",
+              1725
+            ],
+            [
+              "source/object-entries.ts",
+              1557
+            ],
+            [
+              "source/object-update.ts",
+              4540
+            ],
+            [
+              "source/object-values.ts",
+              981
+            ],
+            [
+              "source/object-map-values.ts",
+              13296
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 5,
+          "ms": 1.1654000045382418,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.2,
+          "ndcg10": 0.38685280723454163,
+          "top": [
+            [
+              "source/object-values.ts",
+              981
+            ],
+            [
+              "source/object-map-values.ts",
+              9459
+            ],
+            [
+              "source/is-property-present.ts",
+              2541
+            ],
+            [
+              "source/is-property-defined.ts",
+              2445
+            ],
+            [
+              "source/object-map-values.ts",
+              16252
+            ],
+            [
+              "source/object-keys.ts",
+              1370
+            ],
+            [
+              "source/internal-types.ts",
+              8795
+            ],
+            [
+              "source/object-map-values.ts",
+              15622
+            ],
+            [
+              "source/object-map-values.ts",
+              14555
+            ],
+            [
+              "source/internal-types.ts",
+              7487
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 3,
+          "ms": 34.338899997237604,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.3333333333333333,
+          "ndcg10": 0.5,
+          "top": [
+            [
+              "source/object-map-values.ts",
+              9459
+            ],
+            [
+              "source/object-values.ts",
+              981
+            ],
+            [
+              "source/object-map-values.ts",
+              16252
+            ],
+            [
+              "source/object-entries.ts",
+              1107
+            ],
+            [
+              "source/object-map-values.ts",
+              10763
+            ],
+            [
+              "source/object-map-values.ts",
+              15253
+            ],
+            [
+              "source/set-has.ts",
+              672
+            ],
+            [
+              "source/internal-types.ts",
+              15882
+            ],
+            [
+              "source/is-property-present.ts",
+              2541
+            ],
+            [
+              "source/array-includes.ts",
+              699
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 28.67780000087805,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/object-map-values.ts",
+              15253
+            ],
+            [
+              "source/set-has.ts",
+              672
+            ],
+            [
+              "source/internal-types.ts",
+              15882
+            ],
+            [
+              "source/array-includes.ts",
+              699
+            ],
+            [
+              "source/object-map-values.ts",
+              9459
+            ],
+            [
+              "source/is-truthy.ts",
+              1725
+            ],
+            [
+              "source/object-entries.ts",
+              1557
+            ],
+            [
+              "source/object-update.ts",
+              4540
+            ],
+            [
+              "source/object-values.ts",
+              981
+            ],
+            [
+              "source/object-map-values.ts",
+              13296
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Apply a typed partial update in place",
+      "path": "source/object-update.ts",
+      "byte": 10503,
+      "results": {
+        "bm25": {
+          "rank": 2,
+          "ms": 2.246999996714294,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/object-update.ts",
+              7999
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ],
+            [
+              "source/object-map-values.ts",
+              13902
+            ],
+            [
+              "source/object-update.ts",
+              10164
+            ],
+            [
+              "source/object-update.ts",
+              250
+            ],
+            [
+              "source/object-update.ts",
+              2587
+            ],
+            [
+              "source/internal-types.ts",
+              8795
+            ],
+            [
+              "source/object-map-values.ts",
+              15253
+            ],
+            [
+              "source/object-map-values.ts",
+              9726
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "ms": 30.591499998990912,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-update.ts",
+              7999
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ],
+            [
+              "source/object-map-values.ts",
+              15253
+            ],
+            [
+              "source/object-update.ts",
+              250
+            ],
+            [
+              "source/object-update.ts",
+              2587
+            ],
+            [
+              "source/object-map-values.ts",
+              9726
+            ],
+            [
+              "source/object-map-values.ts",
+              9459
+            ],
+            [
+              "source/object-map-values.ts",
+              13902
+            ],
+            [
+              "source/object-update.ts",
+              3417
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 2,
+          "ms": 26.32420000009006,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/object-map-values.ts",
+              15253
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ],
+            [
+              "source/object-update.ts",
+              7999
+            ],
+            [
+              "source/object-update.ts",
+              3417
+            ],
+            [
+              "source/object-update.ts",
+              2587
+            ],
+            [
+              "source/object-update.ts",
+              250
+            ],
+            [
+              "source/object-update.ts",
+              8629
+            ],
+            [
+              "source/object-map-values.ts",
+              9459
+            ],
+            [
+              "source/not.ts",
+              901
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 2,
+          "ms": 30.631000001449138,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/object-map-values.ts",
+              15253
+            ],
+            [
+              "source/object-update.ts",
+              10494
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ],
+            [
+              "source/object-update.ts",
+              7999
+            ],
+            [
+              "source/object-update.ts",
+              3417
+            ],
+            [
+              "source/object-update.ts",
+              2587
+            ],
+            [
+              "source/object-update.ts",
+              250
+            ],
+            [
+              "source/object-update.ts",
+              8629
+            ],
+            [
+              "source/object-map-values.ts",
+              9459
+            ],
+            [
+              "source/not.ts",
+              901
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Perform a type checked cast",
+      "path": "source/safe-cast-to.ts",
+      "byte": 710,
+      "results": {
+        "hybrid": {
+          "rank": 8,
+          "ms": 37.27960000105668,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.125,
+          "ndcg10": 0.31546487678572877,
+          "top": [
+            [
+              "source/safe-cast-to.ts",
+              0
+            ],
+            [
+              "source/as-writable.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              7999
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/is-property-defined.ts",
+              1159
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ],
+            [
+              "source/internal-types.ts",
+              17763
+            ],
+            [
+              "source/safe-cast-to.ts",
+              701
+            ],
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/safe-cast-to.ts",
+              230
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 0,
+          "ms": 37.795700001879595,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/safe-cast-to.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/object-update.ts",
+              7999
+            ],
+            [
+              "source/is-property-defined.ts",
+              1159
+            ],
+            [
+              "source/as-writable.ts",
+              0
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/set-has.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              18959
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 0,
+          "ms": 30.976000001828652,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/safe-cast-to.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/object-update.ts",
+              7999
+            ],
+            [
+              "source/is-property-defined.ts",
+              1159
+            ],
+            [
+              "source/as-writable.ts",
+              0
+            ],
+            [
+              "source/is-property-present.ts",
+              1222
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/set-has.ts",
+              0
+            ],
+            [
+              "source/internal-types.ts",
+              18959
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 2,
+          "ms": 1.0914000013144687,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/as-writable.ts",
+              0
+            ],
+            [
+              "source/safe-cast-to.ts",
+              701
+            ],
+            [
+              "source/safe-cast-to.ts",
+              0
+            ],
+            [
+              "source/safe-cast-to.ts",
+              230
+            ],
+            [
+              "source/object-update.ts",
+              7999
+            ],
+            [
+              "source/index.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              3417
+            ],
+            [
+              "source/internal-types.ts",
+              6503
+            ],
+            [
+              "source/object-entries.ts",
+              1649
+            ],
+            [
+              "source/object-keys.ts",
+              2024
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Check whether a set contains a value",
+      "path": "source/set-has.ts",
+      "byte": 1945,
+      "results": {
+        "exact": {
+          "rank": 4,
+          "ms": 29.57290000631474,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.25,
+          "ndcg10": 0.43067655807339306,
+          "top": [
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/set-has.ts",
+              1936
+            ],
+            [
+              "source/not.ts",
+              1724
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/not.ts",
+              901
+            ],
+            [
+              "source/set-has.ts",
+              0
+            ],
+            [
+              "source/set-has.ts",
+              747
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 4,
+          "ms": 31.188599998131394,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.25,
+          "ndcg10": 0.43067655807339306,
+          "top": [
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/is-finite.ts",
+              1430
+            ],
+            [
+              "source/set-has.ts",
+              1936
+            ],
+            [
+              "source/not.ts",
+              1724
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/not.ts",
+              901
+            ],
+            [
+              "source/set-has.ts",
+              0
+            ],
+            [
+              "source/array-includes.ts",
+              740
+            ]
+          ],
+          "ann_recall10": 0.9
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.0717000041040592,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/set-has.ts",
+              0
+            ],
+            [
+              "source/is-present.ts",
+              0
+            ],
+            [
+              "source/object-update.ts",
+              250
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/is-defined.ts",
+              0
+            ],
+            [
+              "source/is-infinite.ts",
+              0
+            ],
+            [
+              "source/is-property-present.ts",
+              648
+            ],
+            [
+              "source/set-has.ts",
+              672
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 5,
+          "ms": 19.306700000015553,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.2,
+          "ndcg10": 0.38685280723454163,
+          "top": [
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/set-has.ts",
+              0
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/set-has.ts",
+              1936
+            ],
+            [
+              "source/set-has.ts",
+              672
+            ],
+            [
+              "source/array-includes.ts",
+              776
+            ],
+            [
+              "source/set-has.ts",
+              747
+            ],
+            [
+              "source/array-includes.ts",
+              740
+            ],
+            [
+              "source/is-property-defined.ts",
+              626
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Check a string suffix",
+      "path": "source/string-ends-with.ts",
+      "byte": 1189,
+      "results": {
+        "dense": {
+          "rank": 6,
+          "ms": 14.340900001116097,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.3562071871080222,
+          "top": [
+            [
+              "source/internal-types.ts",
+              19715
+            ],
+            [
+              "source/string-ends-with.ts",
+              556
+            ],
+            [
+              "source/string-starts-with.ts",
+              1179
+            ],
+            [
+              "source/string-starts-with.ts",
+              548
+            ],
+            [
+              "source/string-ends-with.ts",
+              0
+            ],
+            [
+              "source/string-ends-with.ts",
+              1180
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              6167
+            ],
+            [
+              "source/describe-value.ts",
+              5973
+            ],
+            [
+              "source/not.ts",
+              1724
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.047199999447912,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/string-ends-with.ts",
+              556
+            ],
+            [
+              "source/string-ends-with.ts",
+              0
+            ],
+            [
+              "source/array-includes.ts",
+              740
+            ],
+            [
+              "source/set-has.ts",
+              747
+            ],
+            [
+              "source/string-split.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              4543
+            ],
+            [
+              "source/object-map-values.ts",
+              8205
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              3884
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 0,
+          "ms": 16.48640000348678,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/string-ends-with.ts",
+              556
+            ],
+            [
+              "source/string-ends-with.ts",
+              0
+            ],
+            [
+              "source/string-split.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/describe-value.ts",
+              3884
+            ],
+            [
+              "source/set-has.ts",
+              783
+            ],
+            [
+              "source/internal-types.ts",
+              19715
+            ],
+            [
+              "source/array-includes.ts",
+              740
+            ],
+            [
+              "source/string-starts-with.ts",
+              1179
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 6,
+          "ms": 15.141800002311356,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.3562071871080222,
+          "top": [
+            [
+              "source/internal-types.ts",
+              19715
+            ],
+            [
+              "source/string-ends-with.ts",
+              556
+            ],
+            [
+              "source/string-starts-with.ts",
+              1179
+            ],
+            [
+              "source/string-starts-with.ts",
+              548
+            ],
+            [
+              "source/string-ends-with.ts",
+              0
+            ],
+            [
+              "source/string-ends-with.ts",
+              1180
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              6167
+            ],
+            [
+              "source/describe-value.ts",
+              5973
+            ],
+            [
+              "source/not.ts",
+              1724
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Split a literal string on a separator",
+      "path": "source/string-split.ts",
+      "byte": 1848,
+      "results": {
+        "bm25": {
+          "rank": 1,
+          "ms": 1.0573000035947189,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/string-split.ts",
+              1839
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ],
+            [
+              "source/string-split.ts",
+              0
+            ],
+            [
+              "source/array-join.ts",
+              2508
+            ],
+            [
+              "source/string-split.ts",
+              1201
+            ],
+            [
+              "source/string-split.ts",
+              567
+            ],
+            [
+              "source/string-split.ts",
+              940
+            ],
+            [
+              "source/string-ends-with.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              5569
+            ],
+            [
+              "source/array-join.ts",
+              1311
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 2,
+          "ms": 28.251199997612275,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/string-split.ts",
+              0
+            ],
+            [
+              "source/string-split.ts",
+              1839
+            ],
+            [
+              "source/string-split.ts",
+              940
+            ],
+            [
+              "source/string-split.ts",
+              567
+            ],
+            [
+              "source/string-split.ts",
+              1201
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              5569
+            ],
+            [
+              "source/has-at-least.ts",
+              2422
+            ],
+            [
+              "source/string-ends-with.ts",
+              0
+            ],
+            [
+              "source/array-join.ts",
+              2508
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 5,
+          "ms": 28.3832999994047,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.2,
+          "ndcg10": 0.38685280723454163,
+          "top": [
+            [
+              "source/string-split.ts",
+              0
+            ],
+            [
+              "source/string-split.ts",
+              940
+            ],
+            [
+              "source/string-split.ts",
+              567
+            ],
+            [
+              "source/has-at-least.ts",
+              2422
+            ],
+            [
+              "source/string-split.ts",
+              1839
+            ],
+            [
+              "source/string-split.ts",
+              1201
+            ],
+            [
+              "source/describe-value.ts",
+              5569
+            ],
+            [
+              "source/string-ends-with.ts",
+              556
+            ],
+            [
+              "source/string-starts-with.ts",
+              548
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 5,
+          "ms": 18.62979999714298,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.2,
+          "ndcg10": 0.38685280723454163,
+          "top": [
+            [
+              "source/string-split.ts",
+              0
+            ],
+            [
+              "source/string-split.ts",
+              940
+            ],
+            [
+              "source/string-split.ts",
+              567
+            ],
+            [
+              "source/has-at-least.ts",
+              2422
+            ],
+            [
+              "source/string-split.ts",
+              1839
+            ],
+            [
+              "source/string-split.ts",
+              1201
+            ],
+            [
+              "source/describe-value.ts",
+              5569
+            ],
+            [
+              "source/string-ends-with.ts",
+              556
+            ],
+            [
+              "source/string-starts-with.ts",
+              548
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ]
+          ],
+          "ann_recall10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Check a string prefix",
+      "path": "source/string-starts-with.ts",
+      "byte": 1188,
+      "results": {
+        "hybrid": {
+          "rank": 6,
+          "ms": 29.202500001701992,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.3562071871080222,
+          "top": [
+            [
+              "source/string-starts-with.ts",
+              548
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/string-split.ts",
+              0
+            ],
+            [
+              "source/string-ends-with.ts",
+              556
+            ],
+            [
+              "source/string-starts-with.ts",
+              1179
+            ],
+            [
+              "source/array-includes.ts",
+              740
+            ],
+            [
+              "source/internal-types.ts",
+              19715
+            ],
+            [
+              "source/set-has.ts",
+              747
+            ],
+            [
+              "source/object-map-values.ts",
+              8205
+            ]
+          ]
+        },
+        "exact": {
+          "rank": 2,
+          "ms": 29.79300000151852,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/string-starts-with.ts",
+              548
+            ],
+            [
+              "source/string-starts-with.ts",
+              1179
+            ],
+            [
+              "source/internal-types.ts",
+              19715
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ],
+            [
+              "source/string-ends-with.ts",
+              556
+            ],
+            [
+              "source/string-ends-with.ts",
+              1180
+            ],
+            [
+              "source/string-ends-with.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              1724
+            ],
+            [
+              "source/is-equal-type.ts",
+              614
+            ],
+            [
+              "source/describe-value.ts",
+              5973
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 2,
+          "ms": 31.374699996376876,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.5,
+          "ndcg10": 0.6309297535714575,
+          "top": [
+            [
+              "source/string-starts-with.ts",
+              548
+            ],
+            [
+              "source/string-starts-with.ts",
+              1179
+            ],
+            [
+              "source/internal-types.ts",
+              19715
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ],
+            [
+              "source/string-ends-with.ts",
+              556
+            ],
+            [
+              "source/string-ends-with.ts",
+              1180
+            ],
+            [
+              "source/string-ends-with.ts",
+              0
+            ],
+            [
+              "source/not.ts",
+              1724
+            ],
+            [
+              "source/is-equal-type.ts",
+              614
+            ],
+            [
+              "source/describe-value.ts",
+              5973
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 0,
+          "ms": 1.4484999992419034,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "precision10": 0.0,
+          "mrr10": 0.0,
+          "ndcg10": 0.0,
+          "top": [
+            [
+              "source/string-starts-with.ts",
+              548
+            ],
+            [
+              "source/string-starts-with.ts",
+              0
+            ],
+            [
+              "source/array-includes.ts",
+              740
+            ],
+            [
+              "source/set-has.ts",
+              747
+            ],
+            [
+              "source/string-split.ts",
+              0
+            ],
+            [
+              "source/object-map-values.ts",
+              8205
+            ],
+            [
+              "source/is-equal-type.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              3884
+            ],
+            [
+              "source/is-truthy.ts",
+              558
+            ],
+            [
+              "source/object-update.ts",
+              7410
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "query": "Which internal formatting helper shortens long text?",
+      "path": "source/describe-value.ts",
+      "byte": 5578,
+      "results": {
+        "exact": {
+          "rank": 1,
+          "ms": 29.32439999858616,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/describe-value.ts",
+              5569
+            ],
+            [
+              "source/describe-value.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              1777
+            ],
+            [
+              "source/internal-types.ts",
+              15930
+            ],
+            [
+              "source/string-split.ts",
+              1839
+            ],
+            [
+              "source/array-join.ts",
+              46
+            ],
+            [
+              "source/array-join.ts",
+              1058
+            ],
+            [
+              "source/has-at-least.ts",
+              1522
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/object-map-values.ts",
+              13902
+            ]
+          ]
+        },
+        "dense": {
+          "rank": 1,
+          "ms": 14.988499999162741,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/describe-value.ts",
+              5569
+            ],
+            [
+              "source/describe-value.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              1777
+            ],
+            [
+              "source/internal-types.ts",
+              15930
+            ],
+            [
+              "source/string-split.ts",
+              1839
+            ],
+            [
+              "source/array-join.ts",
+              46
+            ],
+            [
+              "source/array-join.ts",
+              1058
+            ],
+            [
+              "source/has-at-least.ts",
+              1522
+            ],
+            [
+              "source/array-join.ts",
+              690
+            ],
+            [
+              "source/object-map-values.ts",
+              13902
+            ]
+          ],
+          "ann_recall10": 1.0
+        },
+        "bm25": {
+          "rank": 7,
+          "ms": 0.829399999929592,
+          "recall5": 0.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 0.14285714285714285,
+          "ndcg10": 0.3333333333333333,
+          "top": [
+            [
+              "source/object-from-entries.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              4599
+            ],
+            [
+              "source/describe-value.ts",
+              5116
+            ],
+            [
+              "source/describe-value.ts",
+              6167
+            ],
+            [
+              "source/describe-value.ts",
+              1070
+            ],
+            [
+              "source/has-at-least.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              5569
+            ],
+            [
+              "source/describe-value.ts",
+              1863
+            ],
+            [
+              "source/object-map-values.ts",
+              4969
+            ],
+            [
+              "source/object-map-values.ts",
+              6569
+            ]
+          ]
+        },
+        "hybrid": {
+          "rank": 1,
+          "ms": 33.01650000503287,
+          "recall5": 1.0,
+          "recall10": 1.0,
+          "precision10": 0.1,
+          "mrr10": 1.0,
+          "ndcg10": 1.0,
+          "top": [
+            [
+              "source/describe-value.ts",
+              5569
+            ],
+            [
+              "source/describe-value.ts",
+              4599
+            ],
+            [
+              "source/array-join.ts",
+              1311
+            ],
+            [
+              "source/object-from-entries.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              0
+            ],
+            [
+              "source/describe-value.ts",
+              1777
+            ],
+            [
+              "source/describe-value.ts",
+              5116
+            ],
+            [
+              "source/describe-value.ts",
+              6167
+            ],
+            [
+              "source/internal-types.ts",
+              15930
+            ],
+            [
+              "source/describe-value.ts",
+              1070
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "commit": "ce1c164b52906b77dd76522f2c5ecef12b251087",
+  "points": 393,
+  "indexed": 393,
+  "rebuild_ms": 76.06510000186972
+}

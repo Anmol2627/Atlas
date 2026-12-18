@@ -1,5 +1,9 @@
 # Phase 1 decisions
 
+## Phase 4
+
+Keep one Qdrant collection per build. Rebuild BM25 from the same persisted child text to avoid synchronization failures. This trades startup time and memory for simplicity. Use direct Python RRF to make each vote visible. Preserve exact identifier tokens and provide declaration lookup separately. Dense remains the recommended definition-search option for the tested TypeScript corpus. Do not tune weights on the reused test split.
+
 ## Phase 3 • Controlled comparisons
 
 Adopt AST + MiniLM with batch 4 on CPU as the local production candidate for build and lookup. Validation MRR@5 was 0.7383 versus 0.7247 for CodeRankEmbed and 0.7092 for BGE-M3 on identical children. Peak process memory stayed below 500 MiB in that run. Recursive MiniLM is a latency-oriented alternative. The validation lead is small and there is no evidence of statistical significance. Review per-repository performance and independent relevance labels before broad deployment. No held-out results were used to choose defaults.

@@ -1,5 +1,26 @@
 # CodeAtlas learning log
 
+## Phase 4 • Debugging one query by hand
+
+Dense retrieval ranks by vector similarity. Sparse retrieval builds an inverted index mapping a token to the chunks containing it and their occurrence counts. A TF-IDF weight increases with term frequency and decreases with document frequency. BM25 saturates repeated terms and normalizes for document length. For a filtered corpus of N chunks, a term in df chunks, frequency f, length L and average length A, add the following score once per distinct query term.
+
+    log(1 + (N - df + 0.5)/(df + 0.5)) * f * (k1 + 1) / (f + k1 * (1 - b + b * L/A))
+
+Here k1 = 1.2 controls saturation and b = 0.75 controls length normalization. getHTTPResponse retains the compound identifier and adds get, http and response. Case-sensitive symbol lookup uses declaration keys, so a call site or a similarly named variable cannot substitute for the requested declaration.
+
+RRF adds 1/(60 + rank) for each contributing list. Dense [A,B] and BM25 [C,B] give B two second-place votes worth 2/62 = 0.03226. A and C each receive 1/61 = 0.01639. Duplicate entries in one channel count once. Missing entries contribute zero. Increasing candidate count can add votes, while increasing final K only exposes more fused results.
+
+### Worked failure
+
+1. Locate isTruthy using symbol mode. Verify repository, commit, path and definition byte anchor. If the target is missing, inspect filtering and indexed metadata before changing ranking.
+2. Search "Use truthiness to narrow a value" in dense and BM25 separately with K=30. Dense ranked the definition first. BM25 omitted it from its candidate list. Inspect identifiers and whether the human explanation was split from the function.
+3. Inspect hybrid traces. The winning source/is-property-defined.ts chunk got dense rank 4 and BM25 rank 15, scoring 1/64 + 1/75 = 0.028958. isTruthy got only 1/61 = 0.016393 and finished eighth. Another chunk of the right file appeared fourth but did not contain the labeled declaration.
+4. Compare dense --exact with approximate search. Identical target ranks indicate that raising ef alone cannot repair this fusion error. Log the failed case and test proposed changes on validation or fresh data.
+
+Recall@K divides distinct relevant matches by all relevant items. Precision@K divides them by K. MRR averages the reciprocal of the first relevant rank, with zero for misses. Binary nDCG discounts each relevant rank r by 1/log2(r+1) and divides by the ideal discounted gain. One target at rank 2 yields Recall@5=1, Precision@5=0.2, reciprocal rank=0.5 and nDCG@5 about 0.631.
+
+Exercise: on a validation query, reduce sparse candidates from 30 to 5 while holding K fixed. Recompute the winning score by hand. Interview prompts: Why avoid summing cosine and BM25 directly? How can MRR rise while recall falls? Why filter before choosing candidates?
+
 ## Phase 3 • What changes a retrieval result?
 
 A chunk is the unit the model must compress into one vector. If the function name and explanation land in different chunks, a useful body can rank first while the declaration is absent. A broad chunk can also mix unrelated topics. Fixed windows are predictable and repeat boundary tokens. Recursive splitting tries language separators before falling back to smaller units. AST splitting uses the syntax tree to isolate declarations. It still needs a fallback for unsupported languages and oversized bodies.

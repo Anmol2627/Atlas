@@ -1,5 +1,22 @@
 # CodeAtlas
 
+## Phase 4 • Dense, lexical and hybrid search
+
+Run in the trusted project directory. A fresh build adds declaration keys for symbol lookup. Local mode uses exact dense search. For HNSW use the Qdrant server described below and set QDRANT_MODE=server before building.
+
+```powershell
+uv sync --locked
+$index = uv run codeatlas build https://github.com/sindresorhus/ts-extras
+uv run codeatlas search $index isTruthy --mode symbol --path source/is-truthy.ts
+uv run codeatlas search $index "Use truthiness to narrow a value" --mode dense -k 10
+uv run codeatlas search $index "Use truthiness to narrow a value" --mode bm25 -k 10
+uv run codeatlas search $index "Use truthiness to narrow a value" --mode hybrid --dense-k 30 --sparse-k 30 --rrf-k 60 -k 10
+```
+
+Each line is JSON with the child document, metadata, score and channel trace. The new search command defaults to hybrid. Existing lookup stays dense and expands parents. For definition finding on the measured TypeScript subset prefer dense. Set --repository, --commit, --language and --path to exact metadata values. The repository string is a canonical GitHub URL or local file URI for build, a slug for the benchmark. Filters combine with AND. Use --exact for a reference search or --ef 128 for a server search. Sparse and symbol modes need a built collection but never initialize the embedding provider. Rebuild older collections for symbol lookup.
+
+Read [debugging notes](docs/LEARNING_LOG.md) and [measured results](docs/BENCHMARKS.md). Commands above search current GitHub HEAD. Use the pinned benchmark for repeatability.
+
 ## Phase 3 • Code search experiments
 
 Use Python 3.12, uv and Git. From the project root, run this PowerShell example with the small local model. No API key or Docker is required. The first run needs model downloads if the weights are absent.

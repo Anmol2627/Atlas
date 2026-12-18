@@ -1,5 +1,7 @@
 # Roadmap
 
+Phase 4 implements dense, lexical, symbol and fusion search. Future experiments could measure identifier-heavy queries, persistent postings, new repositories and reranking after approval.
+
 Phase 3 adds a separate controlled chunking and embedding comparison. Future work needs multiple repositories per language, repeated performance trials and evaluation of parent usefulness before broader deployment.
 
 1. Establish a reproducible naive retrieval baseline with Python 3.12, uv, MiniLM, Qdrant, a CLI, optional generation and file relevance metrics.

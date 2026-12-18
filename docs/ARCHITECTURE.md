@@ -1,5 +1,13 @@
 # Phase 1 architecture
 
+## Phase 4 • Search
+
+Retriever.search returns SearchResult objects carrying LangChain Documents and channel contributions. Dense delegates to QdrantVectorStore with a metadata filter and search parameters. Lexical reconstructs a term-to-chunk frequency map from paginated Qdrant payloads, without fetching vectors. Symbol mode uses simple and qualified declaration names in new payloads. A per-process instance can serve repeated queries. CLI lexical searches rebuild each invocation. Scoped statistics are recomputed over eligible documents, so very large collections would benefit from a persisted index and precomputed scopes.
+
+Hybrid runs both channels, checks filters again, merges by repository, commit, path and byte range, and orders by fused score with deterministic key ties. The trace retains ranks, original scores and RRF credits. New p4 names shorten the namespace fingerprint to 96 bits to leave room for Windows segment paths. Old p3 names remain readable.
+
+HNSW uses a layered neighbor graph. Sparse upper layers route to a promising neighborhood. The bottom layer explores nearby vectors. m=16 controls graph connectivity and memory, ef_construct=100 sets build search breadth and hnsw_ef=128 sets query breadth. Higher breadth generally costs time and can improve neighbor recall. The optimizer indexing threshold controls when segments are indexed. The full-scan threshold lets Qdrant choose a scan for small candidate volumes. Server benchmarks use 10 KiB for both thresholds. Normal collections retain a 10000 KiB full-scan threshold. Local embedded Qdrant uses scans.
+
 ## Phase 3 • Optional optimized retrieval
 
 build reads a Phase 2 snapshot through SnapshotLoader. Each LangChain Document carries repository, branch, commit, file hash, path and language. CodeChunker implements the Chunker protocol. It adds child byte offsets, line ranges and intersecting symbols. Nested declarations use qualified names. The common MiniLM tokenizer keeps the candidate text constant across encoders.
