@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 6
+
+- Added optional Neo4j Community, a repository and commit scoped graph CLI, bounded queries and inferred relationships.
+- Added static graph fixtures, measured edge accuracy, live integration tests and manual Cypher exercises.
+- Recorded final project targets separately from development measurements.
+
 ## Phase 5
 
 - Added optional local BGE reranking with configurable batches, original scores, rank traces and fallback. Existing baseline commands remain available.

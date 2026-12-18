@@ -1,5 +1,9 @@
 # Phase 1 decisions
 
+## Phase 6 • Scoped static graph
+
+Reuse LangChain documents and the existing Tree-sitter parser. Use the [official Neo4j driver](https://neo4j.com/docs/python-manual/current/query-advanced/) for explicit transactions, typed fixed query modes and timeout control. Free-form model-generated Cypher could omit scope predicates. The host authorizes a repository and immutable commit before building or querying. Snapshot replacement is atomic and reproducible, but needs enough transaction memory for a full rebuild. Stable application IDs avoid depending on Neo4j internal IDs. Separate the graph from ranking until its retrieval value can be evaluated. Keep [Neo4j in an optional Docker profile](https://neo4j.com/docs/operations-manual/current/docker/introduction/) to preserve baseline workflows.
+
 ## Phase 5 • Keep hybrid as the default
 
 Use hybrid, reranking off, top five and a 1,024-token evidence allowance when the generator has that space. Use 50 results from each channel to reproduce validation. Existing Phase 4 channel defaults remain 30. BGE 20 is the opt-in alternative for experiments prioritizing Recall@10 with a resident model. It tied the default on evidence coverage while adding 324 ms median scoring. BGE 50 reduced coverage at a higher cost. See [measurements](BENCHMARKS.md).

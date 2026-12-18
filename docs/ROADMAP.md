@@ -1,5 +1,7 @@
 # Roadmap
 
+Phase 6 adds scoped static graphs and fixture evaluation. Open work includes broader labeled evaluation, authenticated multi-user grants, and a controlled graph-assisted retrieval comparison. Final project targets below remain open.
+
 ## Final project acceptance targets
 
 Keep these open until a reproducible final campaign supplies evidence. Earlier fixture results are scoped experiments. Every row below is unmeasured for the final campaign.

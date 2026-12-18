@@ -1,5 +1,26 @@
 # Phase 1 retrieval baseline
 
+## Phase 6 • Static relationship accuracy
+
+Run `uv run python benchmarks/graph_accuracy.py` to regenerate [the report](../benchmarks/results/graph.json). Eight short hand-written Python, JS and TS files in [the fixture](../benchmarks/graph_fixture.json) are parsed as strings. Review [the 44 directed triples](../benchmarks/graph_labels.txt) against source. Names are unique within this fixture. Each distinct source, relationship and target triple counts once, including inferred edges. No confidence calibration is measured. Unknown receiver obj.ping() has no established target. By contrast Child().execute() has a known method in the fixture, so missing it counts against recall.
+
+| Relationship | Correct / emitted / expected | Precision | Recall |
+|---|---:|---:|---:|
+| CONTAINS | 8 / 8 / 8 | 100% | 100% |
+| DEFINES | 16 / 16 / 16 | 100% | 100% |
+| IMPORTS | 5 / 5 / 5 | 100% | 100% |
+| INHERITS_FROM | 2 / 2 / 2 | 100% | 100% |
+| CALLS | 6 / 6 / 7 | 100% | 85.71% |
+| REFERENCES | 1 / 1 / 1 | 100% | 100% |
+| TESTS | 5 / 5 / 5 | 100% | 100% |
+| Micro average | 43 / 43 / 44 | 100% | 97.73% |
+
+Precision is correct divided by emitted. Recall is correct divided by expected. Removing CONTAINS and DEFINES leaves 19/20 expected links. These are small development fixtures reviewed during implementation. No independent reviewer or real-world ground truth was available. Do not confuse relationship recall with retrieval Recall@10.
+
+A no-checkout local copy of CodeAtlas commit c76ad293a7f19933e49d21697549e15160acc1b9 produced 280 nodes, 622 relationships and zero reported parse errors. The manual Cypher example returned five inferred callers. Counts measure construction only. The original workspace had split Git ownership. No trust settings were relaxed.
+
+Windows verification used checksum-verified Neo4j Community 5.26.20 with Java 21 and the pinned official Python driver. Docker was unavailable. Set ATLAS_TEST_NEO4J_URI and ATLAS_TEST_NEO4J_PASSWORD for an isolated disposable server, then run `uv run pytest -q`. The live test skips without that URI. With it set, 52 tests passed in 54.34 seconds, including live graph and PostgreSQL tests. Ruff lint passed, 43 files passed formatting excluding the frozen corpus, and mypy passed 34 files (src, tests and graph_accuracy.py).
+
 ## Phase 5 • Reranking validation
 
 Run from the repository root in PowerShell. The first step obtains the existing pinned snapshots as plain text. The candidate builder uses only the validation split. Use a fresh shell for the optional CUDA overlay to keep the locked CPU environment unchanged.

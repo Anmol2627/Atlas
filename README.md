@@ -1,5 +1,28 @@
 # CodeAtlas
 
+## Phase 6 • Code knowledge graph
+
+The graph is optional. PostgreSQL holds ingestion records, Qdrant finds semantically similar chunks, and Neo4j traces source relationships from a name or UID. Graph queries are separate from the existing retrieval benchmarks.
+
+Run in a trusted project directory. Set a unique strong NEO4J_PASSWORD in the ignored .env before starting the graph profile. Keep the password unchanged when reusing its data volume. Docker Desktop with Linux containers or an existing local Neo4j Community 5.26.20 server works. The following PowerShell example grants access to precisely the current local repository and HEAD. The checkout and .git must be trusted and owned by the executing user. A separate owned checkout works if they differ.
+
+```powershell
+uv sync --locked
+docker compose --profile graph up -d neo4j
+$env:ATLAS_GRAPH_REPOSITORY = uv run python -c "from pathlib import Path;print(Path.cwd().as_uri())"
+$env:ATLAS_GRAPH_COMMIT = git rev-parse HEAD
+uv run codeatlas graph build .
+uv run codeatlas graph lookup parse
+uv run codeatlas graph callers parse --limit 10
+uv run codeatlas graph callees analyze
+uv run codeatlas graph dependencies src/codeatlas/ingestion/pipeline.py --depth 2
+uv run codeatlas graph impact parse --depth 3 --limit 30
+uv run codeatlas graph tests parse
+uv run python benchmarks/graph_accuracy.py
+```
+
+Wait for Neo4j to accept connections before building. Use the canonical lowercase GitHub repository URL and exact resolved commit for remote grants. Reauthorize explicitly when HEAD changes. Build indexes committed source only. Rebuilding replaces the graph for that same snapshot in one transaction. Other snapshots remain separate. For duplicate names, pass the UID returned by lookup. Additional operations include members, bases and references. Add --confirmed to exclude inferred edges. See [manual Cypher practice](docs/LEARNING_LOG.md) and [graph limitations](docs/ARCHITECTURE.md).
+
 ## Phase 5 • Optional reranking and bounded source context
 
 From the project root, use a collection produced by `codeatlas build` with the same embedding configuration. PowerShell example for a local Git repository with an existing commit

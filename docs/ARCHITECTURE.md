@@ -1,5 +1,25 @@
 # Phase 1 architecture
 
+## Phase 6 • Code graph
+
+Graph nodes share the Atlas label. The kind property distinguishes Repository, File, Class, Function and Method. The snapshot scope hashes the repository identity and commit. A stable UID hashes the scope, file path, declaration kind, name and starting byte. Branch changes do not alter identity at a fixed commit. The line and end properties are inclusive. A symbol at another commit has a different UID.
+
+| From | Edge | To | Evidence |
+|---|---|---|---|
+| Repository | CONTAINS | File | Filtered Git snapshot |
+| File or declaration | DEFINES | Declaration | Tree-sitter span nesting |
+| File | IMPORTS | File | Unique local module path. Extensionless JS/TS and Python src layout matches are inferred |
+| Caller | CALLS | Function or class | Inferred direct binding |
+| Owner | REFERENCES | Symbol | Inferred simple value use |
+| Class | INHERITS_FROM | Class | Inferred base binding |
+| Test file or caller | TESTS | File or symbol | Inferred from name, import or call |
+
+The LangChain SnapshotLoader filters untrusted files. First pass indexes declarations and containment. Second pass reads AST expression nodes and module-level imports without executing source. Files with syntax errors retain a file node and are listed in parse_errors. Resolution covers Python absolute and relative imports, module aliases and named imports, plus relative JS/TS named ES imports. A unique candidate is required. Direct parameter shadowing is screened conservatively.
+
+Limitations include dynamic imports, reflection, package re-exports, CommonJS, JS default exports, tsconfig aliases, full lexical binding, runtime reassignment, inherited method dispatch, object type inference and overloaded names. Export visibility and Python import paths are not validated by a compiler. Same-name test files and imports are hints, not execution coverage. Direct calls are inferred even when unambiguous. Multiple calls between the same vertices collapse to one relationship.
+
+The trusted host supplies a single repository and commit grant. Every read uses fixed operations, parameterized values, and scope predicates on both endpoints and the edge. Breadth-first traversal expands each UID once. Results are edge records with via UID, depth and confidence. Impact follows incoming dependencies, callers, references, inheritance, definition owners and tests. Depth is 1–4, output 1–100 rows and read transaction timeout 5 s. Fan-out may truncate results or hit timeout. The CLI is a trusted local tool. Direct database credentials and Neo4j Browser bypass the application boundary. Before multi-user exposure, derive grants from authenticated policy and keep database credentials server-side.
+
 ## Phase 5 search path
 
 ```text

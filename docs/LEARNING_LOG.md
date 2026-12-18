@@ -1,5 +1,39 @@
 # CodeAtlas learning log
 
+## Phase 6 • Reading a graph
+
+A relational join connects rows by keys. A vector index ranks similar meanings. A property graph makes paths explicit. Starting with a semantically relevant function, follow incoming CALLS to find potential callers even if they share few words with the query. File dependencies and function calls differ because importing a module does not imply calling every exported routine.
+
+### Manual Cypher lab
+
+Start the graph and build a snapshot as in the README. Open http://localhost:7474 in a trusted local browser. Connect to bolt://localhost:7687 as neo4j with your configured password. Paste each block separately in the editor and use the run button or Ctrl+Enter. Replace the placeholder with the scope printed by build. Use only a database you administer.
+
+```cypher
+:param scope => 'paste-the-scope-here'
+```
+
+```cypher
+MATCH (n:Atlas {scope:$scope})
+RETURN n.kind, count(*) AS total ORDER BY n.kind
+```
+
+```cypher
+MATCH (caller:Atlas {scope:$scope})-[r:CALLS {scope:$scope}]->(f:Atlas {scope:$scope, name:'parse'})
+RETURN caller.path, caller.name, r.inferred
+ORDER BY caller.path, caller.name
+LIMIT 10
+```
+
+Parentheses describe nodes, square brackets bind a relationship and the arrow gives its direction. MATCH finds the pattern, RETURN selects columns and LIMIT caps output. The dollar sign identifies a bound parameter. A caller points to a callee. Changing the named endpoint reverses the question.
+
+**Exercise** Find a function UID with lookup. Modify the query to filter caller.uid instead of the callee name. Predict which results will disappear if you add WHERE r.inferred = false before RETURN. Compare against the CLI and verify one source span by hand.
+
+**Interview practice**
+
+1. Why include the exact commit in a graph key if a branch already has a name?
+2. Why can a dependency graph be correct while a call graph misses an edge?
+3. How would you stop a graph expansion from leaking another repository or revisiting a cycle?
+
 ## Phase 5 • Why score twice?
 
 A bi-encoder computes a vector for each chunk once. A new query costs one encoding plus vector search. A cross-encoder reads the query and one candidate in a single sequence. Attention lets a word like “descending” interact directly with `reverse=True`. The classification head emits a relevance number called a logit. Larger ranks higher within this query. It is neither a calibrated probability nor comparable to an RRF score.
