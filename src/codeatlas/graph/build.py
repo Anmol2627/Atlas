@@ -9,9 +9,10 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
+from pydantic import BaseModel
 from tree_sitter import Node, Parser
 
-from codeatlas.ingestion.models import LanguageName, Report, Repository
+from codeatlas.ingestion.models import CodeSymbol, LanguageName, Report, Repository
 from codeatlas.ingestion.parser import grammar, parse, text
 from codeatlas.ingestion.pipeline import SnapshotLoader
 from codeatlas.ingestion.snapshot import Entries
@@ -119,7 +120,91 @@ def is_test(path: str) -> bool:
     )
 
 
-def build(repo: Repository, entries: Entries) -> Graph:
+class Facts(BaseModel):
+    symbols: list[CodeSymbol]
+    broken: bool
+    imports: list[tuple[str, str, str]] = []
+    uses: list[tuple[int, str, str]] = []
+
+
+def extract(raw: bytes, lang: LanguageName) -> Facts:
+    symbols, broken = parse(raw, lang)
+    facts = Facts(symbols=symbols, broken=broken)
+    if broken:
+        return facts
+    python = lang == "python"
+    tree = Parser(grammar(lang)[0]).parse(raw).root_node
+    for statement in tree.named_children:
+        if statement.type in ("import_statement", "import_from_statement"):
+            facts.imports.extend(imports(statement, python))
+    offsets = {s.start_byte for s in symbols if s.kind != "import"}
+    # Carry lexical ownership down the AST, including nested declarations.
+    todo = [(tree, -1, frozenset[str]())]
+    while todo:
+        n, owner, shadowed = todo.pop()
+        if n.type in {
+            "class_definition",
+            "class_declaration",
+            "function_definition",
+            "function_declaration",
+            "generator_function_declaration",
+            "variable_declarator",
+            "method_definition",
+        }:
+            owner = n.start_byte if n.start_byte in offsets else owner
+        params = n.child_by_field_name("parameters")
+        if params:
+            shadowed = shadowed.union(
+                text(c) for c in walk(params) if c.type == "identifier"
+            )
+        todo.extend((child, owner, shadowed) for child in n.named_children)
+        relation = ""
+        targets: list[str] = []
+        if n.type in ("call", "call_expression", "new_expression"):
+            relation = "CALLS"
+            targets = [field(n, "function") or field(n, "constructor")]
+        elif n.type == "class_definition":
+            bases = n.child_by_field_name("superclasses")
+            relation = "INHERITS_FROM"
+            targets = [text(b) for b in bases.named_children] if bases else []
+        elif n.type == "class_heritage":
+            relation = "INHERITS_FROM"
+            targets = [
+                field(c, "value") or text(c)
+                for c in n.named_children
+                if c.type in ("extends_clause", "identifier", "member_expression")
+            ]
+        elif (
+            n.type == "identifier"
+            and n.parent
+            and n.parent.type
+            in (
+                "return_statement",
+                "arguments",
+                "argument_list",
+                "assignment",
+                "variable_declarator",
+            )
+        ):
+            if n.parent.parent and n.parent.parent.type == "class_definition":
+                continue
+            if n.parent.type in (
+                "assignment",
+                "variable_declarator",
+            ) and n != n.parent.child_by_field_name("right" if python else "value"):
+                continue
+            relation = "REFERENCES"
+            targets = [text(n)]
+        for expr in targets:
+            if expr.partition(".")[0] in shadowed:
+                continue
+            facts.uses.append((owner, relation, expr))
+    return facts
+
+
+def build(
+    repo: Repository, entries: Entries, cached: dict[str, Facts] | None = None
+) -> Graph:
     root = Vertex("Repository", "", repo.identity)
     files: dict[str, Vertex] = {}
     edges: set[Link] = set()
@@ -127,7 +212,7 @@ def build(repo: Repository, entries: Entries) -> Graph:
     errors = []
     declarations: dict[tuple[str, int], Vertex] = {}
     names: dict[tuple[str, str], set[Vertex]] = defaultdict(set)
-    sources: dict[str, tuple[bytes, LanguageName]] = {}
+    sources: dict[str, tuple[Facts, LanguageName]] = {}
     for doc in SnapshotLoader(entries, Report(repository=repo)).lazy_load():
         path = doc.metadata["path"]
         language: LanguageName = doc.metadata["language"]
@@ -136,11 +221,12 @@ def build(repo: Repository, entries: Entries) -> Graph:
         files[path] = file
         nodes.append(file)
         edges.add(Link(root, "CONTAINS", file))
-        symbols, broken = parse(raw, language)
-        if broken:
+        facts = cached[path] if cached is not None else extract(raw, language)
+        symbols = facts.symbols
+        if facts.broken:
             errors.append(path)
             continue
-        sources[path] = (raw, language)
+        sources[path] = (facts, language)
         stack: list[tuple[int, Vertex]] = []
         for s in symbols:
             if s.kind == "import":
@@ -163,28 +249,22 @@ def build(repo: Repository, entries: Entries) -> Graph:
             if not stack:
                 names[path, s.name].add(item)
             stack.append((s.end_byte, item))
-    for path, (raw, lang) in sources.items():
+    for path, (facts, lang) in sources.items():
         file = files[path]
         python = lang == "python"
-        tree = Parser(grammar(lang)[0]).parse(raw).root_node
         bindings: dict[str, set[Vertex]] = defaultdict(set)
-        for statement in tree.named_children:
-            if statement.type not in ("import_statement", "import_from_statement"):
+        for spec, export, alias in facts.imports:
+            dest = module(path, spec, python, files)
+            if dest is None:
                 continue
-            for spec, export, alias in imports(statement, python):
-                dest = module(path, spec, python, files)
-                if dest is None:
-                    continue
-                inferred = (
-                    python and not spec.startswith(".") and dest.path.startswith("src/")
-                ) or (not python and not paths.splitext(spec)[1])
-                edges.add(Link(file, "IMPORTS", dest, inferred))
-                if alias:
-                    bindings[alias].update(
-                        names[dest.path, export] if export else {dest}
-                    )
-                if is_test(path) and not is_test(dest.path):
-                    edges.add(Link(file, "TESTS", dest, True))
+            inferred = (
+                python and not spec.startswith(".") and dest.path.startswith("src/")
+            ) or (not python and not paths.splitext(spec)[1])
+            edges.add(Link(file, "IMPORTS", dest, inferred))
+            if alias:
+                bindings[alias].update(names[dest.path, export] if export else {dest})
+            if is_test(path) and not is_test(dest.path):
+                edges.add(Link(file, "TESTS", dest, True))
 
         def resolve(
             expr: str, path: str = path, bindings: dict[str, set[Vertex]] = bindings
@@ -202,76 +282,18 @@ def build(repo: Repository, entries: Entries) -> Graph:
                 matches = names[path, tail] | bindings.get(tail, set())
             return next(iter(matches)) if len(matches) == 1 else None
 
-        # Carry lexical ownership down the AST, including nested declarations.
-        todo = [(tree, file, frozenset[str]())]
-        while todo:
-            n, owner, shadowed = todo.pop()
-            if n.type in {
-                "class_definition",
-                "class_declaration",
-                "function_definition",
-                "function_declaration",
-                "generator_function_declaration",
-                "variable_declarator",
-                "method_definition",
-            }:
-                owner = declarations.get((path, n.start_byte), owner)
-            params = n.child_by_field_name("parameters")
-            if params:
-                shadowed = shadowed.union(
-                    text(c) for c in walk(params) if c.type == "identifier"
-                )
-            todo.extend((child, owner, shadowed) for child in n.named_children)
-            relation = ""
-            targets: list[str] = []
-            if n.type in ("call", "call_expression", "new_expression"):
-                relation = "CALLS"
-                targets = [field(n, "function") or field(n, "constructor")]
-            elif n.type == "class_definition":
-                bases = n.child_by_field_name("superclasses")
-                relation = "INHERITS_FROM"
-                targets = [text(b) for b in bases.named_children] if bases else []
-            elif n.type == "class_heritage":
-                relation = "INHERITS_FROM"
-                targets = [
-                    field(c, "value") or text(c)
-                    for c in n.named_children
-                    if c.type in ("extends_clause", "identifier", "member_expression")
-                ]
-            elif (
-                n.type == "identifier"
-                and n.parent
-                and n.parent.type
-                in (
-                    "return_statement",
-                    "arguments",
-                    "argument_list",
-                    "assignment",
-                    "variable_declarator",
-                )
+        for offset, relation, expr in facts.uses:
+            owner = declarations.get((path, offset), file)
+            target = resolve(expr)
+            if (
+                not target
+                or target.kind == "File"
+                or (relation == "INHERITS_FROM" and target.kind != "Class")
             ):
-                if n.parent.parent and n.parent.parent.type == "class_definition":
-                    continue
-                if n.parent.type in (
-                    "assignment",
-                    "variable_declarator",
-                ) and n != n.parent.child_by_field_name("right" if python else "value"):
-                    continue
-                relation = "REFERENCES"
-                targets = [text(n)]
-            for expr in targets:
-                if expr.partition(".")[0] in shadowed:
-                    continue
-                target = resolve(expr)
-                if (
-                    not target
-                    or target.kind == "File"
-                    or (relation == "INHERITS_FROM" and target.kind != "Class")
-                ):
-                    continue
-                edges.add(Link(owner, relation, target, True))
-                if relation == "CALLS" and is_test(path) and not is_test(target.path):
-                    edges.add(Link(owner, "TESTS", target, True))
+                continue
+            edges.add(Link(owner, relation, target, True))
+            if relation == "CALLS" and is_test(path) and not is_test(target.path):
+                edges.add(Link(owner, "TESTS", target, True))
         if is_test(path):
             stem = re.sub(
                 r"^test_|(_test|\.test|\.spec)$", "", PurePosixPath(path).stem

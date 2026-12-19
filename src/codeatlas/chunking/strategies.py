@@ -31,13 +31,15 @@ class CodeChunker:
         self.stride = size - overlap
         self.tokenizer = tokenizer
 
-    def split(self, doc: Document) -> list[Document]:
+    def split(
+        self, doc: Document, parsed: list[CodeSymbol] | None = None
+    ) -> list[Document]:
         src = doc.page_content
         raw = src.encode()
         newlines = [i for i, c in enumerate(raw) if c == 10]
         lang = doc.metadata.get("language")
-        symbols: list[CodeSymbol] = []
-        if lang in ("python", "javascript", "typescript", "tsx"):
+        symbols: list[CodeSymbol] = parsed or []
+        if parsed is None and lang in ("python", "javascript", "typescript", "tsx"):
             try:
                 symbols, _ = parse(raw, lang)
             except (KeyError, ValueError, RuntimeError):

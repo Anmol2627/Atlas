@@ -91,7 +91,7 @@ def remote(url: str) -> tuple[Repository, Entries]:
     return repo, entries
 
 
-def local(root: Path) -> tuple[Repository, Entries]:
+def git_command(root: Path) -> tuple[list[str], dict[str, str]]:
     if (
         not root.is_dir()
         or not (root / ".git").is_dir()
@@ -116,6 +116,12 @@ def local(root: Path) -> tuple[Repository, Entries]:
         "-C",
         str(root.resolve()),
     ]
+
+    return cmd, env
+
+
+def local(root: Path) -> tuple[Repository, Entries]:
+    cmd, env = git_command(root)
 
     def run(*args: str, stdin: bytes = b"") -> bytes:
         return subprocess.run(

@@ -151,7 +151,7 @@ class Lexical:
         self.lengths: list[int] = []
         for i, d in enumerate(self.docs):
             terms = (
-                tokens(d.page_content)
+                (d.metadata.get("bm25_terms") or tokens(d.page_content))
                 if mode == "bm25"
                 else d.metadata.get("definitions", [])
             )
