@@ -1,5 +1,11 @@
 # Phase 1 retrieval baseline
 
+## Phase 8 follow-up • Docker smoke test
+
+On Windows with Docker Desktop's Linux engine 29.10.2 and Compose v5.8.1, all four Compose services started on loopback. From the project Python environment, PostgreSQL authenticated as codeatlas against the codeatlas database, Neo4j returned 1 over authenticated Bolt, Qdrant listed zero collections on the new volume and Redis responded to PING. Neo4j needed one startup retry and passed a second connectivity check. Qdrant reported all shards ready. A live RQ SimpleWorker on a separate Redis queue completed an arithmetic job with JSON serialization and returned 42.
+
+This verifies service connectivity and job dispatch. The incremental timings below still describe the original isolated benchmark. A full queued repository update through the four containers and an external GitHub webhook delivery remain unverified.
+
 ## Phase 8 • Controlled synchronization
 
 [Raw results](../benchmarks/results/incremental.json) and [workload generator](../benchmarks/incremental.py). Windows, CPU MiniLM batch 16, 100 generated Python files in a separate local Git history, 300 AST chunks, temporary PostgreSQL via pgserver, persistent embedded Qdrant and an isolated local Neo4j 5.26.20 server. No generated source was executed. Each file imports another file and contains two functions. Each edit changes one numeric constant in one function. Rates refer to changed files, not changed chunks.
