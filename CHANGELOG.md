@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 11
+
+- Added intake limits, secret filtering, shared HTTP quotas, structured diagnostics, request correlation, scoped result caching and connection reuse.
+- Added transactional migrations, application and worker instrumentation, separate local production Compose, two Grafana dashboards, CI, runbooks, Locust and security regressions.
+- Bumped the ingestion configuration to sync-v3-secret-policy. Existing indexes must be synchronized again to remove newly excluded content. Legacy copies and external backups are not automatically erased.
+
 ## Phase 10
 
 - Added a React, TypeScript and Tailwind web dashboard with seven pages, read-only source views and interactive React Flow graphs.

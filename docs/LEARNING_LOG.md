@@ -1,5 +1,27 @@
 # CodeAtlas learning log
 
+## Phase 11 • Production engineering
+
+A container packages a process and its dependencies. Compose gives related containers a network where service names work as hostnames. The API connects to postgres:5432. A browser uses the published loopback port 8011. Each container has its own localhost.
+
+CI rebuilds and tests changes on a clean runner. CD would deliver a tested artifact to a deployment environment. This workflow has no deployment credentials. A passing local test does not establish that a hosted workflow passed.
+
+Authentication determines which key was presented. Authorization determines which repository and operation it permits. Always check grants before accessing a cache. Rate limiting controls calls over time. Backpressure limits simultaneous work. A queue that is too short rejects useful work, while a queue that is too long increases waiting time and memory use.
+
+A log describes an event. A metric summarizes many events. A distributed trace records linked spans across processes. CodeAtlas propagates a request ID from HTTP into RQ for correlation. It has no distributed span collector. Prometheus scrapes time series. Grafana queries them.
+
+With 100 sorted successful observations, the nearest-rank p50, p95 and p99 are the 50th, 95th and 99th values. The slow tail matters to an agent making multiple calls. A low p95 can coexist with an unusable failure rate when rejected calls are excluded. Inspect errors and throughput first. Simulated users pause between requests, so 50 users need not mean 50 simultaneous database queries.
+
+A malicious source comment may try to instruct an LLM. Treat it as evidence only, validate citations and keep tool permission decisions outside generation. SSRF occurs when an attacker directs a server to an unintended network destination. CodeAtlas constructs GitHub URLs, validates addresses and does not follow redirects. Path traversal uses a name to escape a source boundary. Reject unsafe names and links and use the committed manifest for source previews.
+
+Exercise — Run a known search twice with caching enabled. Capture X-Request-ID and compare atlas_cache_total by outcome. Publish a new commit and repeat. Verify that a key without access receives 403 even when the result was cached.
+
+Interview practice
+
+1. Why include both collection and SHA in a cache address?
+2. How can successful-request p95 improve while overall reliability gets worse?
+3. Which guarantees would be lost if this single-process deployment used four replicas?
+
 ## Phase 10 • Building a repository dashboard
 
 React components are functions that describe what the page should look like for their current inputs. App chooses a page, Heading and Modal are reusable components, and Preview is shared by the assistant and graph. Props pass the active repository down. Selecting another SHA changes the component key and discards the old page state.

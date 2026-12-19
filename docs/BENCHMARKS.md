@@ -1,5 +1,61 @@
 # Phase 1 retrieval baseline
 
+## Phase 11 • Windows reliability experiment
+
+### Deployment checks
+
+The staged Docker build used 913,405 bytes of selected files after Windows denied direct access to a pytest cache. The isolated local Compose project ran both schema migrations, served the React dashboard and passed readiness. API and worker became healthy. Prometheus reported both targets up, a real HTTP 401 sample and nonnegative queue depth. Grafana returned four service and six pipeline panels. Runtime UID was 10001. No .env files or frontend node_modules were present in /app. Neo4j initially exited 137 on shutdown without an OOM event. A 90-second grace period yielded exit 0 on retry. API and Qdrant reported 143 on SIGTERM. Normal shutdown of in-flight jobs and disaster recovery have not been demonstrated under failure load.
+
+The expanded Chrome test against the host API and real development stores passed all seven pages. It verified a cache hit, different correlation IDs, a 403 for an unauthorized repository and a 404 for a deleted snapshot. The first hybrid search in this separate browser run took **17,016 ms** in the API log. The warm fixture percentiles below do not describe cold model startup.
+
+### Scope
+
+The Python coverage run exercised Docker-backed API and MCP integration plus Neo4j using local test scopes. Pytest passed 76 tests in 112.19 seconds with one Starlette TestClient deprecation warning. Coverage.py 7.13.1 measured 2,623 of 3,199 Python statements in src/codeatlas, or 82.0%. This is process-local statement coverage. It excludes the frontend, branch coverage and separately launched interpreters.
+
+The host ran Windows 11 build 26300, Intel Family 6 Model 186, 12 logical CPUs and 16,802,910,208 bytes of RAM. Docker Desktop reported 8,141,942,784 bytes and 12 CPUs. API and Locust ran on the host. PostgreSQL, Redis, Qdrant and Neo4j ran in Docker. No GPU generation, remote LLM, frontend or WAN requests were part of the measurement.
+
+The generator commits 30 synthetic Python modules with 60 chunks using MiniLM and AST indexing. The server permits only the test alias to a disposable read key and listens on a random loopback port. Each user cycles a hybrid natural-language query, sparse identifier, exact declaration, dense natural-language query and graph caller query with a random 250–650 ms think time. Each asks for three results pinned to the fixture SHA. Non-200 responses, empty results or mismatched scope count as failures. The quota is raised to 60,000 per minute in the harness alone. Logging is suppressed. Five warmup requests precede each stage. Redis is disabled for the first stage. Model and query embedding caches can still be warm.
+
+Locust 2.43.3 spawns ten users per second for a 25-second run per stage. Count only requests begun after all users spawned and completed by stop. Throughput includes failed requests. The nearest-rank percentiles use successful end-to-end responses including JSON validation. Memory is peak sampled host API process RSS every 250 ms, including the fixture builder. It excludes Locust and Docker. Windows can page memory out. These short repeated-query samples measure a favorable cache workload. No inference about large repositories or independent production traffic is warranted.
+
+### Measured before and after
+
+The first version used a new PostgreSQL connection, Neo4j driver and Qdrant client on each missed read with eight outstanding slots. The optimized version reuses per-thread SQL connections with independent transactions, reuses driver pools, avoids scrolling all vectors in dense mode and allows 64 outstanding reads behind the same four threads. Changes were evaluated together. Host load, ramp duration and random think times varied. This comparison cannot attribute the difference to one change alone.
+
+| Users | Result cache | Requests | Responses/s | p50 ms | p95 ms | p99 ms | Errors | Peak MiB |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 10 | Off, initial | 106 | 5.81 | 2530.41 | 5024.80 | 5127.21 | 62 | 592.1 |
+| 10 | Warm, initial | 483 | 19.90 | 45.82 | 92.38 | 121.09 | 2 | 546.7 |
+| 25 | Warm, initial | 952 | 44.07 | 58.24 | 315.66 | 876.81 | 92 | 546.6 |
+| 50 | Warm, initial | 1955 | 97.49 | 63.04 | 103.76 | 122.15 | 217 | 550.9 |
+| 10 | Off, optimized | 447 | 18.75 | 61.69 | 177.08 | 324.54 | 0 | 542.0 |
+| 10 | Warm, optimized | 510 | 21.02 | 22.20 | 40.75 | 63.71 | 0 | 498.6 |
+| 25 | Warm, optimized | 1140 | 51.67 | 26.60 | 55.80 | 77.02 | 0 | 500.3 |
+| 50 | Warm, optimized | 1996 | 99.14 | 35.81 | 101.17 | 421.08 | 0 | 504.7 |
+
+All initial errors were HTTP 503. The initial 50-user p95 excludes 217 failed responses. Inspect [initial](../benchmarks/results/load-initial.json) and [optimized](../benchmarks/results/load.json) stage records. For the initial implementation use the original recorded results. Current code reruns the optimized workload. Memory checks stopped two attempts before traffic and both were retried serially.
+
+### Sustained optimized run
+
+[Measured 50-user run](../benchmarks/results/load-sustained.json) with a 120-second Locust duration, including ramp, covered more than one 60-second TTL window. It recorded 11,638 completed requests in 115.017 measured seconds, 101.18 requests/s, zero recorded failures and 543.2 MiB peak API RSS. p50 was 33.31 ms, p95 was 83.90 ms and p99 was 123.61 ms. This workload meets the request count and simulated user targets. The repeating query set is intentionally cache-friendly. [Python coverage summary](../benchmarks/results/coverage.json) records the exact denominator.
+
+### Reproduction
+
+Use the Phase 8 local .env and four Docker services, Python 3.12 and cached MiniLM weights. Run from the project root. Locust stays in its own environment so its concurrency dependencies cannot alter the API interpreter.
+
+```powershell
+uv sync --locked
+uv venv data/load-venv --python 3.12
+uv pip install --python data/load-venv/Scripts/python.exe locust==2.43.3
+uv run python benchmarks/run_load.py
+$env:ATLAS_SUSTAINED='1'
+$env:ATLAS_LOAD_REPORT='load-repeat-long.json'
+uv run python benchmarks/run_load.py
+Remove-Item Env:ATLAS_SUSTAINED, Env:ATLAS_LOAD_REPORT
+```
+
+The ordinary run writes load-repeat.json. The optional long run uses 50 users for 120 seconds. The script removes only the new index and keeps the disposable Git source and diagnostics in ignored data/. Use the Phase 9 integration environment below with coverage run --source=codeatlas -m pytest followed by coverage report. The security tests cover denied reads, size limits, rate limits, link checks and cache entry integrity.
+
 ## Phase 10 • Dashboard verification
 
 The full Python run using the Phase 9 command below passed 63 tests in 113.66 seconds, with one Starlette TestClient deprecation warning. TypeScript and Vite production build passed. The initial JavaScript bundle measured 264.77 kB (83.47 kB gzip) in the final build. Graph and code are separate lazy chunks. Vite reported ignored dependency use-client directives.

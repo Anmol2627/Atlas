@@ -1,5 +1,9 @@
 # Roadmap
 
+## Phase 11 • Production-oriented local deployment
+
+Security regressions, metrics, a separate local stack, connection reuse, scoped cache, CI definition and recovery procedures. The 50-user sustained run measured 11,638 completed requests. The main Python suite measured 82% statement coverage. Large-repository latency, browser coverage, a restore drill and hosted CI verification remain open.
+
 ## Phase 10 • Dashboard delivered for local use
 
 Seven connected pages, browser smoke test and an operator launcher are in place. Outstanding work includes testing larger graph layouts, measuring workspace polling cost and testing concurrent clients. No subsequent phase started.
@@ -16,7 +20,7 @@ Phase 6 adds scoped static graphs and fixture evaluation. Open work includes bro
 
 ## Final project acceptance targets
 
-The MCP tool count is verified. Other targets await a reproducible final campaign. Earlier fixture results are scoped experiments.
+The MCP tool count is verified. The local load and Python coverage targets have scoped measurements in BENCHMARKS.md. Repository-scale quality and latency need a separate final campaign.
 
 | Metric | Target |
 |---|---:|

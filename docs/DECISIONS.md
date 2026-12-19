@@ -1,5 +1,19 @@
 # Phase 1 decisions
 
+## Phase 11 • Review findings and trade-offs
+
+| Reviewed area | Decision and remaining risk |
+|---|---|
+| Legacy loader, parser, snapshot, chunking and graph construction | Restrict names, links, UTF-8 sources, secrets, ignore-rule count and archive size. Read Git blobs or in-memory ZIP entries. Local roots require operator-owned stable storage. File checks cannot prevent concurrent hostile filesystem replacement. Parser resource use still depends on source complexity. |
+| Embeddings, evaluation and reranking | Preserve locked revisions and Phase 1 settings. Use a CPU Torch wheel in the image. Treat local model files as trusted deployment artifacts. Only use generated local fixtures for load testing. |
+| REST, dashboard and MCP | Keep one authorization layer and a server-side source registry. Cap request bodies before dispatch and bound active reads. Protect the browser key in memory and render retrieved code as text. Single-process fixed windows can allow bursts at boundaries. |
+| Retrieval, graph and generation | Check repository and immutable version before lookup. Cache only signed, typed search results. Prompt injection is still possible. Keep generation disabled in the isolated stack. Never execute model output or let it provide Cypher, shell commands or grants. |
+| Indexing, jobs and webhooks | JSON RQ jobs use trusted worker functions. Redis is part of the trusted computing base because RQ dispatches Python functions. Keep Redis off host ports in the production profile. Webhooks authenticate raw payloads and use the configured public source. |
+| Operations | Emit low-cardinality metrics and correlated HTTP and worker events. Replace untrusted library log messages with a redaction marker in the service profile. This reduces diagnostic detail. Protect RQ job errors, private operator terminals and database logs separately. |
+| Deployment and frontend | Allowlist Docker build inputs. Use an unprivileged runtime, no Docker socket, named volumes and a separate project. Provision time-series dashboards. The UI is built from the pinned npm lock. CI does not publish or deploy. |
+
+The review was source-based with targeted regression and integration checks. It is not an external penetration test or a guarantee against undiscovered issues. Future work includes distributed trace export, shared rate limits for multiple replicas, independently isolated tenants, credential rotation drills and a tested restore.
+
 ## Phase 10 • Local React application
 
 React with Vite avoids adding another application server to FastAPI. Next.js server rendering offered little benefit for private, interactive repository data. Tailwind utilities handle layout and CSS supplies the visual theme. Prism provides line numbers and syntax highlighting without editor workers. React Flow supports interaction and an equivalent relationship selector supports keyboard users.

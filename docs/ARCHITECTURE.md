@@ -1,5 +1,21 @@
 # Phase 1 architecture
 
+## Phase 11 • Operational boundaries
+
+```text
+loopback → HTTP limits + request ID → FastAPI or MCP → repository grant
+    → bounded read pool → PostgreSQL published head FOR SHARE
+    → authenticated Redis entry or Qdrant / LangChain / Neo4j → typed result
+write grant → RQ JSON + request ID → worker → staged publish
+Prometheus → API /metrics + internal worker:9101 → Grafana
+```
+
+For the service profile, four read threads own separate PostgreSQL connections. Shared Qdrant and Neo4j clients reuse their pools. Each read starts a new transaction. Closing the application cancels queued work, waits for running work and releases handles. Up to 64 outstanding reads can be admitted, including running work. An exhausted pool returns 503. Deadlines include waiting. Request quotas apply per process to REST v1 and HTTP MCP. Stdio uses a local authenticated process and shares read deadlines and capacity.
+
+Only Search results are cached. The key covers a format version, canonical repository identity, alias, SHA, immutable publication collection, model specification including revision, chunking strategy and the entire validated search request. A new publication always gets a new collection even at the same SHA. Validate the grant and published SHA first. Compare the entry MAC against both its key and body, validate JSON and check alias and SHA on a hit. Redis failure falls back to the origin for search. The 60-second TTL limits logical retention. Entries contain source text. A MAC protects integrity and does not encrypt the contents. Deletion unpublishes immediately, while old entries may persist until expiry or longer in backups. Isolate the datastore and its snapshots.
+
+The CI workflow builds only. No automatic deployment or external repository exposure. See [local operations](OPERATIONS.md) for startup, recovery and monitoring.
+
 ## Phase 10 • Browser application
 
 ```text

@@ -1,5 +1,22 @@
 # CodeAtlas
 
+## Phase 11 • Hardened local stack
+
+Use [the operations guide](docs/OPERATIONS.md) for the isolated Docker installation, generated credentials, migrations, scrape checks, backup and recovery. It uses separate volumes and loopback ports. No public deployment is configured. Start Docker Desktop with Linux containers first.
+
+```powershell
+uv run --no-project --python 3.12 python ops/bootstrap.py
+$stack = @('compose','--env-file','.phase11.env','-f','compose.production.yaml')
+docker @stack config --quiet
+uv run --no-project --python 3.12 python ops/build.py
+docker @stack up -d --no-build
+docker @stack ps -a
+```
+
+Use a private PowerShell terminal. Save the two displayed credentials in a password manager. Run bootstrap only once. Allow time for Neo4j, migrations, the worker and API to start. Run `uv run python ops/verify.py` after startup. Open [CodeAtlas](http://127.0.0.1:8011), [Grafana](http://127.0.0.1:3011) and [Prometheus](http://127.0.0.1:9091). The production profile enables public GitHub registration and retrieval only. The older host-development workflow below remains available. Sync existing indexes again for the updated secret policy before granting access.
+
+To stop this stack without deleting volumes run `docker @stack stop`. Use [the benchmark guide](docs/BENCHMARKS.md) for isolated load tests against the Phase 8 development dependencies. GitHub Actions is configured in .github/workflows/ci.yml. Publication and deployment are manual.
+
 ## Phase 10 • Web dashboard
 
 Use a trusted project checkout and the Phase 8 Docker and .env instructions below. The dashboard was tested with Node 22.19, npm 10.9, Chrome and Python 3.12. In PowerShell, start in the CodeAtlas root.
