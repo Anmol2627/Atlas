@@ -1,5 +1,9 @@
 # Roadmap
 
+## Phase 10 • Dashboard delivered for local use
+
+Seven connected pages, browser smoke test and an operator launcher are in place. Outstanding work includes testing larger graph layouts, measuring workspace polling cost and testing concurrent clients. No subsequent phase started.
+
 ## Phase 9 • Delivered for local integration
 
 REST v1, OpenAPI, eight scoped read tools, stdio, authenticated Streamable HTTP and an SDK example. Follow-up work includes large-repository latency, concurrency and deployment testing. The eight-tool target is met. Service integration tests do not establish the 10,000-request or 50-user targets. DevAgent remains a future consumer.

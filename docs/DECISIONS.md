@@ -1,5 +1,13 @@
 # Phase 1 decisions
 
+## Phase 10 • Local React application
+
+React with Vite avoids adding another application server to FastAPI. Next.js server rendering offered little benefit for private, interactive repository data. Tailwind utilities handle layout and CSS supplies the visual theme. Prism provides line numbers and syntax highlighting without editor workers. React Flow supports interaction and an equivalent relationship selector supports keyboard users.
+
+We retained the single published head. A historical selection enqueues a real rebuild from retained Git history. Storing every vector collection would permit faster switching at a larger storage cost. Force-pushed or unreachable SHAs can fail. The current snapshot remains available until publication.
+
+An operator-controlled local URL catalog fits one trusted process. Multi-worker deployments would need transactional shared registration and revocation. A browser key is held in memory and scoped on the server. Login is required again after a full reload. Dashboard operator access is distinct from repository admin unless explicitly configured together. The built-in reports contain only selected aggregate experiment data and are visible before login.
+
 ## Phase 9 • Thin protocol adapters
 
 FastAPI supplies OpenAPI contracts. The official SDK supplies MCP discovery and invocation. Both reuse the LangChain-backed retrieval pipeline behind one checked service. A separate agent framework would duplicate the protocol and permission boundary. Only REST exposes lifecycle changes.

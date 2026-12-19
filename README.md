@@ -1,5 +1,37 @@
 # CodeAtlas
 
+## Phase 10 • Web dashboard
+
+Use a trusted project checkout and the Phase 8 Docker and .env instructions below. The dashboard was tested with Node 22.19, npm 10.9, Chrome and Python 3.12. In PowerShell, start in the CodeAtlas root.
+
+```powershell
+docker compose --profile sync --profile graph --profile metadata up -d
+uv sync --locked
+Push-Location frontend
+npm.cmd ci
+npm.cmd run build
+Pop-Location
+uv run codeatlas worker
+```
+
+Leave the worker running. In a second private PowerShell window from the same root, run the local API and built React app.
+
+```powershell
+uv run python examples/dashboard.py
+```
+
+Open [CodeAtlas](http://127.0.0.1:8000). Select **Connect workspace** and paste the temporary operator key printed in that private terminal. Keep it out of screenshots and logs. Restarting the launcher rotates this key unless you configured ATLAS_DASHBOARD_ADMIN with the SHA-256 hex digest of a dedicated high-entropy key. The key grants management of all dashboard registrations. Existing Phase 9 keys retain their own repository permissions. Browser credentials last until reload or disconnect. Keep the service on loopback, with one API process and one trusted operator.
+
+1. Under Repositories choose Add repository and enter a small public URL such as https://github.com/pallets/itsdangerous. Use Load branches if desired, then Start indexing. GitHub archive and API limits apply. The first run may need the embedding model download.
+2. Watch the RQ stage. Queued usually means the worker is unavailable or busy. Once indexed, select Search. Try an identifier from the project. The file filter expects the complete repository-relative path.
+3. In AI Assistant ask a question. Click a numbered source and expand the raw evidence. Retrieval works without an LLM. To enable generation, configure Phase 7 credentials and ATLAS_ALLOW_GENERATION=true before launch. Sending repository content to a provider requires explicit selection on the page.
+4. In Knowledge Graph use Structure with a dot for the root. Select a file, choose Dependencies, then Explore from here. Try Callers on a function or Change impact on a file. Inferred edges are dashed.
+5. Update index queues the selected revision. Only one snapshot per repository is live. Previously published SHAs can be reindexed if still available from Git. Delete removes indexed storage. It also unregisters dashboard URLs. Operator-provisioned aliases remain configured.
+
+Public GitHub registrations persist under ignored data/dashboard-repositories.json. Back it up alongside the database. Avoid manually editing it while serving. GitHub branch discovery is limited to 100 branches and the revision selector shows 20 recent distinct publications since this upgrade. For local Git roots, use the Phase 9 grant setup. The browser cannot register arbitrary filesystem paths.
+
+For frontend development run `npm.cmd run dev` from frontend with the API running. Vite proxies requests to loopback port 8000. Production builds include the experiment summaries available at build time. Rebuild after changing those files. With Chrome installed, Docker running, models cached, and frontend built, run `node verify.mjs` in frontend to exercise the real service on an ephemeral port. It creates an isolated repository and Redis queue, removes its test index and leaves diagnostics in ignored data/.
+
 ## Phase 9 • REST and Model Context Protocol
 
 Use the Phase 8 Windows instructions below to configure the four local services and .env first. Run these commands from the trusted CodeAtlas checkout. This demo makes a disposable Git repository, publishes a snapshot and grants a fresh session key read access only to demo. Keep the shell open. Never commit the key.

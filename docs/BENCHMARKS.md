@@ -1,5 +1,15 @@
 # Phase 1 retrieval baseline
 
+## Phase 10 • Dashboard verification
+
+The full Python run using the Phase 9 command below passed 63 tests in 113.66 seconds, with one Starlette TestClient deprecation warning. TypeScript and Vite production build passed. The initial JavaScript bundle measured 264.77 kB (83.47 kB gzip) in the final build. Graph and code are separate lazy chunks. Vite reported ignored dependency use-client directives.
+
+From frontend, npm run verify used installed Chrome, Uvicorn on an ephemeral port, local Docker services, an isolated RQ queue and a generated two-file Git commit. The passing run exercised all seven pages including indexing, hybrid search, retrieval-only assistant streaming, opening a citation, traversing an inferred caller, previewing code and deleting the fixture index. Captures covered a 1440-pixel desktop and a 390-pixel Overview without horizontal overflow. No live model generation, multi-user load test or frontend latency distribution was measured.
+
+A separate read-only check of pallets/itsdangerous found two listed branches. Main resolved to 672971d66a2ef9f85151e53283113f33d642dabd. Reloading that SHA produced the same 50 archive entries. The first sample URL for sindresorhus/is-positive returned HTTP 404. Registry validation tests use isolated GitHub response data. The Chrome run used a local fixture.
+
+The UI reads summaries from benchmarks/results at build time. Existing adaptive.json development results include naive Recall@5 of 59.17% and graph Recall@5 of 80.83%. The separate retrieval-test-hnsw.json test has dense Recall@10 of 62.5% and hybrid Recall@10 of 50%. incremental.json reports 1.14–1.48×. These are prior experiments. The browser reports round-trip time per search, which includes network and server overhead.
+
 ## Phase 9 • Service verification on Windows
 
 Combined Pytest run with live API and Neo4j integration enabled on 2026-12-19 passed 62 tests in 88.17 seconds with one Starlette TestClient warning about the deprecated AnyIO BlockingPortal alias. Ruff lint and formatting passed for the checked code. Mypy passed on 54 files. The elapsed time measures the complete test suite. No throughput, network p95 or load-test result was collected.

@@ -1,5 +1,21 @@
 # Phase 1 architecture
 
+## Phase 10 • Browser application
+
+```text
+React + TypeScript ── same-origin fetch ── FastAPI /v1
+    ├─ TanStack Query                      ├─ Workspace → PostgreSQL + RQ
+    ├─ Prism preview                       ├─ Scoped reads → retrieval + graph
+    ├─ React Flow                          ├─ NDJSON → evidence + checked claims
+    └─ Build-time experiment summaries     └─ Operator catalog → public GitHub
+```
+
+frontend/src/main.tsx manages navigation, credentials and snapshot selection. api.ts holds shared contracts, fetch and stream decoding. Repositories.tsx, Code.tsx, Graph.tsx and Reports.tsx own individual workflows. ui.tsx supplies native dialogs and common states. Vite loads the graph and code bundles on demand. Production FastAPI serves frontend/dist after the API and MCP routes. Hash navigation survives a page reload.
+
+api/dashboard.py registers only GitHub URLs validated by the existing ingestion module. An explicit operator digest controls registration. A local file stores public URLs, never tokens. A successful publication updates atlas_history in the same statement as the head. atlas_requests records enqueue times. Deletion clears history and requests. The dashboard counts supported files, non-import declarations and chunks in each authorized manifest. Polling occurs every three seconds while jobs are active and every thirty seconds otherwise. These projections deserialize manifests and query Redis, which warrants profiling before larger deployments.
+
+The selected commit travels with search, context, graph and assistant requests. Original LangChain-backed dense retrieval and grounded generation stay on the server. Graph search combines hybrid and structural hits with reciprocal rank fusion. A browser never receives a database credential or the provider key.
+
 ## Phase 9 • Shared repository service
 
 ```text

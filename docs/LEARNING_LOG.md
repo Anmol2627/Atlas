@@ -1,5 +1,31 @@
 # CodeAtlas learning log
 
+## Phase 10 • Building a repository dashboard
+
+React components are functions that describe what the page should look like for their current inputs. App chooses a page, Heading and Modal are reusable components, and Preview is shared by the assistant and graph. Props pass the active repository down. Selecting another SHA changes the component key and discards the old page state.
+
+TypeScript describes contracts such as Repo and Result before the app runs. A missing commit is valid for a new repository. Search requires a published one. Pydantic still validates the requests on the server. Static types alone cannot validate network data.
+
+| Page | Data flow |
+|---|---|
+| Overview | GET /v1/workspace returns authorized publication counts and recent stages. The status badge uses /health and /ready. |
+| Repositories | Register a validated public URL. POST /sync accepts a branch or indexed SHA. Refresh the server cache until publication. |
+| Code Search | The query key includes scope, SHA, filters and page. The browser times the round trip with performance.now. A score means something different in each retrieval mode. |
+| AI Assistant | Fetch returns a byte stream. TextDecoderStream handles characters split across packets. A buffer keeps incomplete JSON lines until the next newline. |
+| Knowledge Graph | React Flow maps each returned UID to a node and via to its predecessor. Incoming relationships reverse arrow direction. Dragging changes only screen coordinates. |
+| Benchmarks | Vite reads recorded JSON summaries. Switching the chart metric changes local state without a network request. |
+| MCP & API | A reference page shows all eight operations and links to the real OpenAPI document. |
+
+The selected graph depth is local UI state. The actual dependency list is server state. TanStack Query caches server results, passes cancellation signals to fetch and invalidates workspace state after mutations. The assistant emits source evidence first and complete validated claims later. Splitting raw LLM tokens into the UI before checking citations could briefly display an unsupported answer.
+
+Exercise — Open the browser Network panel, run the same query in sparse and hybrid modes and compare the payloads and elapsed times. Then choose a result, trace its symbol in the graph and verify the commit and lines against the preview.
+
+Interview practice
+
+1. What stale-data bug would appear if a query cache key omitted the commit?
+2. Why can one network chunk contain half of one JSON event or multiple events?
+3. Why should dragging a graph node never mutate a dependency in Neo4j?
+
 ## Phase 9 • Trace a tool call
 
 REST gives a client a URL, HTTP method and a contract. For example, POST to /v1/repositories/demo/graph with {"mode":"lookup","target":"cost"} requests a graph lookup. Pydantic checks the fields and produces a versioned response. The schema also powers Swagger UI. HTTP 202 for ingestion means a job was accepted. Poll its status before assuming a commit is available.

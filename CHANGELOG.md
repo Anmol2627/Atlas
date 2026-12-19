@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 10
+
+- Added a React, TypeScript and Tailwind web dashboard with seven pages, read-only source views and interactive React Flow graphs.
+- Extended REST with workspace projections, public GitHub registration, branch and revision selection, five search modes and streamed evidence and claims.
+- Added publication and request history, a local operator launcher and a Chrome smoke test against disposable Git data.
+- Existing Phase 1 experiments remain unchanged.
+
 ## Phase 9
 
 - Added REST v1, health and readiness, repository roles and bounded MCP reads via stdio and Streamable HTTP.
