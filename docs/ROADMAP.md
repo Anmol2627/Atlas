@@ -1,5 +1,7 @@
 # Roadmap
 
+Phase 7 adds routed graph retrieval, optional generation, evidence checks and a development ablation. Still open are unseen repository evaluation, claim-level faithfulness review with a live provider, concurrency and end-to-end latency tests. The final acceptance targets remain open.
+
 Phase 6 adds scoped static graphs and fixture evaluation. Open work includes broader labeled evaluation, authenticated multi-user grants, and a controlled graph-assisted retrieval comparison. Final project targets below remain open.
 
 ## Final project acceptance targets

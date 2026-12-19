@@ -1,5 +1,21 @@
 # Phase 1 architecture
 
+## Phase 7 • Adaptive RAG
+
+```text
+question -> rules / optional classification -> original query and optional variants
+         -> snapshot-filtered MiniLM + BM25 -> RRF
+         -> optional scoped Neo4j expansion -> RRF -> optional BGE
+         -> evidence assembly -> sufficiency check -> at most one wider retry
+         -> retrieval JSON or LangChain claims -> checked citations
+```
+
+The CLI binds one trusted repository and SHA. A model may select an allowlisted route. It cannot produce Cypher, set filters or override the snapshot. The existing graph store checks scope at every hop. A path or language filter restricts source evidence in the join. Graph nodes map to indexed chunks by file and declaration byte. File hits contribute at most the first two chunks. One attempt uses at most two modes, two roots per mode and 20 returned edges per traversal. A graph score equals confidence divided by hop count and one-based chunk position, using 0.75 for inferred edges and 1 for confirmed edges. These are heuristic weights. RRF combines ordered lists with constant 60, then optional BGE scores candidates against the original question. The trace reports the final link's inferred flag, not certainty of an entire path.
+
+The first pass ranks 20 candidates. Optional decomposition and synonym rewrites keep the original and cap the list at four. A retry widens to 40 and adds up to two exact symbol lookups. Empty context, missing structural evidence, absent exact symbols or insufficient lexical overlap trigger abstention after the retry. These are conservative heuristics, not an entailment model. Off-topic results remain possible. Model failures in optional routing fall back to deterministic retrieval.
+
+A LangChain prompt, ChatOpenAI adapter and string parser handle provider calls. All retrieved source and comments are untrusted. No tools are attached. The claim gate parses one strict JSON object per line with claim, one-based source and exact quote. Byte lengths delimit fragments even if comments contain fake headers. The code checks SHA format, line range, source index and quote membership, then renders the citation from trusted metadata. Invalid output is withheld. An invalid later claim cannot retract earlier output. Citation presence and lexical matching do not establish factual entailment. Review generated answers independently. CLI startup rebuilds BM25 and scans scoped documents, which the warm benchmark excludes.
+
 ## Phase 6 • Code graph
 
 Graph nodes share the Atlas label. The kind property distinguishes Repository, File, Class, Function and Method. The snapshot scope hashes the repository identity and commit. A stable UID hashes the scope, file path, declaration kind, name and starting byte. Branch changes do not alter identity at a fixed commit. The line and end properties are inclusive. A symbol at another commit has a different UID.

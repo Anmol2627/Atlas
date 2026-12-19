@@ -1,5 +1,21 @@
 # CodeAtlas learning log
 
+## Phase 7 • Ask two separate questions
+
+**Did retrieval find the right source?** Naive RAG embeds a question and finds nearby text. Advanced retrieval can route an identifier to a symbol index or follow incoming CALLS from parse. One hop finds a direct caller. A second can reach its caller. Multi-hop paths help when names differ, but inferred links introduce uncertainty and high fan-out can crowd out source evidence.
+
+**Did the answer follow from the source?** Faithfulness asks whether the evidence supports each assertion. A model could quote a real retry loop and claim it retries forever even though the loop has a limit. That is an unsupported claim with a valid citation. Evaluate file recall and rank before generation. Then judge claim support, answer correctness, citation coverage and appropriate abstentions separately.
+
+Rewriting restates a question while retaining its intent. Decomposition splits a compound question into smaller searches. Routing picks the strategy. Every extra list changes RRF votes. Two near-duplicate rewrites can overemphasize one part and suppress another.
+
+**Exercise** Query “Who calls parse?” at depths one and two with --retries 0. Compare graph_link, final file paths and token counts. Repeat with --no-graph, then investigate the rank/assemble compound question in the saved benchmark. Check whether the correct files made it through the context budget.
+
+**Interview practice**
+
+1. Why could a second graph hop reduce precision while increasing recall?
+2. How could an exact quote accompany a hallucinated claim?
+3. How would you isolate graph expansion from a change in chunking or embedding model?
+
 ## Phase 6 • Reading a graph
 
 A relational join connects rows by keys. A vector index ranks similar meanings. A property graph makes paths explicit. Starting with a semantically relevant function, follow incoming CALLS to find potential callers even if they share few words with the query. File dependencies and function calls differ because importing a module does not imply calling every exported routine.

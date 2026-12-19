@@ -1,5 +1,39 @@
 # Phase 1 retrieval baseline
 
+## Phase 7 • Matched retrieval ablation
+
+The [20 development questions](../benchmarks/adaptive.txt) have source-file labels checked against CodeAtlas commit c76ad293a7f19933e49d21697549e15160acc1b9. The pool builder reads 22 Python files from src/codeatlas as Git blobs. It creates 141 fixed and 223 AST chunks. Frozen source, exact in-memory Qdrant, CPU MiniLM and identical questions across arms. Each query has one or more relevant files. Duplicated files consume a rank slot and receive credit only once. Macro averages use the first five **chunks**. Complete means every labeled file occurred. These labels do not check whether the selected lines fully answer the question.
+
+| First-pass arm | File Recall@5 | MRR@5 | nDCG@5 | Complete | Median ms |
+|---|---:|---:|---:|---:|---:|
+| Fixed 192/32 dense | 59.17% | .5433 | .5306 | 11/20 | 16.75 |
+| AST hybrid | 67.08% | .5492 | .5515 | 12/20 | 17.91 |
+| AST hybrid + BGE 20 | 71.67% | .6750 | .6580 | 14/20 | 384.11 |
+| AST hybrid + routed graph | 80.83% | .7917 | .7495 | 14/20 | 29.39 |
+| Routed graph + query variants | 75.83% | .7042 | .6684 | 13/20 | 37.03 |
+
+The naive arm mirrors fixed dense retrieval on the same files. It is a new comparison and leaves Phase 1 measurements intact. The first two arms differ in both splitting and retrieval. Compare graph directly with hybrid to isolate expansion. Hybrid uses 30 per channel, RRF 60 and 20 candidates. Graph routes use up to two hops. The last arm enables all query variants. One warm sequential pass per query, fixed arm order, no retries or generation. Timings exclude loading, indexing, context assembly and CLI startup. The BGE column combines measured hybrid latency and separately timed scoring and sorting of its frozen candidates, using batch 4 FP16 on the RTX 2050. It is not an end-to-end percentile.
+
+**Interpretation.** On 12 structural questions, graph expansion raised mean file Recall@5 from 61.81% to 84.72%. On eight ordinary questions the router used hybrid, unchanged at 75%, while fixed dense achieved 87.5%. A query about the search command's ranking dependency recovered engines.py with expansion. The graph retrieved only two of three expected files for callers of parse. Rewriting the compound rank/assemble question lost retrieval/command.py from the top five. Depth and graph fan-out can add irrelevant context. The corrected graph-only arm had no measured Recall@5 losses against hybrid in these 20 cases.
+
+The [initial report](../benchmarks/results/adaptive-initial.json) had graph Recall@5 of 75.83%. A plural “files invoke” question was misrouted to callees. After correcting direction, [the rerun](../benchmarks/results/adaptive.json) recovered both caller files. This dataset influenced development and cannot serve as a held-out test. Neither overall answer quality nor final project targets were measured. The data does not justify universal graph expansion.
+
+### Reproduction
+
+Use a checkout with the pinned Git history, a disposable local Neo4j 5.26.20 instance, MiniLM and the verified BGE weights from Phase 5. Configure ATLAS_TEST_NEO4J_URI and ATLAS_TEST_NEO4J_PASSWORD in the process environment. The builder replaces only its benchmark scope. Start with the locked CPU environment. Use the optional isolated GPU overlay for the scoring process only.
+
+```powershell
+uv sync --locked
+uv run python benchmarks/fetch_reranker.py
+uv run python benchmarks/adaptive_pool.py
+$env:PYTHONPATH = (Resolve-Path data/torch-cu126).Path
+.venv\Scripts\python benchmarks/adaptive_score.py
+```
+
+For CPU scoring omit the PYTHONPATH line. The saved numbers are from the GPU run. The local pool in data/phase7.json includes code and stays ignored. Both checked-in reports contain paths, ranks and metrics without source bodies.
+
+Verification on Windows passed 57 tests in 43.94 seconds with PostgreSQL and Neo4j enabled. Ruff lint passed, formatting checked 49 files excluding the frozen corpus, and mypy checked 39 files. A separate retrieval-only CLI smoke test on the complete committed copy returned evidence from four files in one attempt using 1,020 of 1,024 tokens. Streaming used simulated HTTP events and fake claims. No live generative model or paid API was used.
+
 ## Phase 6 • Static relationship accuracy
 
 Run `uv run python benchmarks/graph_accuracy.py` to regenerate [the report](../benchmarks/results/graph.json). Eight short hand-written Python, JS and TS files in [the fixture](../benchmarks/graph_fixture.json) are parsed as strings. Review [the 44 directed triples](../benchmarks/graph_labels.txt) against source. Names are unique within this fixture. Each distinct source, relationship and target triple counts once, including inferred edges. No confidence calibration is measured. Unknown receiver obj.ping() has no established target. By contrast Child().execute() has a known method in the fixture, so missing it counts against recall.

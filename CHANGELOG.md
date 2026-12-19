@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 7
+
+- Added the adaptive CLI with scoped graph expansion, optional classification, decomposition, rewriting, reranking and one bounded retry.
+- Added claim-level streaming and commit-specific citations validated against exact source fragments.
+- Recorded initial and corrected development ablations across five retrieval configurations. Preserved earlier baseline commands.
+
 ## Phase 6
 
 - Added optional Neo4j Community, a repository and commit scoped graph CLI, bounded queries and inferred relationships.

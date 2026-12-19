@@ -1,0 +1,1776 @@
+{
+  "commit": "c76ad293a7f19933e49d21697549e15160acc1b9",
+  "counts": {
+    "fixed": 141,
+    "ast": 223
+  },
+  "files": 22,
+  "device": "NVIDIA GeForce RTX 2050",
+  "reranker": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "summary": {
+    "all": {
+      "naive": {
+        "recall5": 0.5916666666666667,
+        "mrr5": 0.5433333333333333,
+        "ndcg5": 0.5305927339174714,
+        "complete5": 0.55,
+        "median_ms": 21.187250000366475
+      },
+      "hybrid": {
+        "recall5": 0.6708333333333333,
+        "mrr5": 0.5491666666666667,
+        "ndcg5": 0.5514925251617991,
+        "complete5": 0.6,
+        "median_ms": 23.273999999219086
+      },
+      "reranked": {
+        "recall5": 0.7166666666666667,
+        "mrr5": 0.675,
+        "ndcg5": 0.6579502045611683,
+        "complete5": 0.7,
+        "median_ms": 374.2652000000817
+      },
+      "graph": {
+        "recall5": 0.7583333333333333,
+        "mrr5": 0.7416666666666667,
+        "ndcg5": 0.7056395109559844,
+        "complete5": 0.65,
+        "median_ms": 37.38155000246479
+      },
+      "adaptive": {
+        "recall5": 0.7083333333333334,
+        "mrr5": 0.6541666666666667,
+        "ndcg5": 0.6245635684899813,
+        "complete5": 0.6,
+        "median_ms": 51.81119999906514
+      }
+    },
+    "structural": {
+      "naive": {
+        "recall5": 0.4027777777777778,
+        "mrr5": 0.3888888888888889,
+        "ndcg5": 0.35208348925957383,
+        "complete5": 0.3333333333333333,
+        "median_ms": 23.486150003009243
+      },
+      "hybrid": {
+        "recall5": 0.6180555555555556,
+        "mrr5": 0.4986111111111111,
+        "ndcg5": 0.4806659163410891,
+        "complete5": 0.5,
+        "median_ms": 25.989550002122996
+      },
+      "reranked": {
+        "recall5": 0.6111111111111112,
+        "mrr5": 0.6666666666666666,
+        "ndcg5": 0.6055179025424161,
+        "complete5": 0.5833333333333334,
+        "median_ms": 386.06214999890653
+      },
+      "graph": {
+        "recall5": 0.7638888888888888,
+        "mrr5": 0.8194444444444444,
+        "ndcg5": 0.7375775593313978,
+        "complete5": 0.5833333333333334,
+        "median_ms": 49.487950000184355
+      },
+      "adaptive": {
+        "recall5": 0.6805555555555556,
+        "mrr5": 0.6736111111111112,
+        "ndcg5": 0.6024509885547259,
+        "complete5": 0.5,
+        "median_ms": 71.07574999827193
+      }
+    },
+    "ordinary": {
+      "naive": {
+        "recall5": 0.875,
+        "mrr5": 0.775,
+        "ndcg5": 0.7983566009043177,
+        "complete5": 0.875,
+        "median_ms": 17.546849998325342
+      },
+      "hybrid": {
+        "recall5": 0.75,
+        "mrr5": 0.625,
+        "ndcg5": 0.6577324383928644,
+        "complete5": 0.75,
+        "median_ms": 21.939499998552492
+      },
+      "reranked": {
+        "recall5": 0.875,
+        "mrr5": 0.6875,
+        "ndcg5": 0.7365986575892965,
+        "complete5": 0.875,
+        "median_ms": 357.6193999979296
+      },
+      "graph": {
+        "recall5": 0.75,
+        "mrr5": 0.625,
+        "ndcg5": 0.6577324383928644,
+        "complete5": 0.75,
+        "median_ms": 20.342000003438443
+      },
+      "adaptive": {
+        "recall5": 0.75,
+        "mrr5": 0.625,
+        "ndcg5": 0.6577324383928644,
+        "complete5": 0.75,
+        "median_ms": 21.95775000291178
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": "structural",
+      "question": "Who calls `parse` to extract declarations?",
+      "gold": [
+        "src/codeatlas/chunking/strategies.py",
+        "src/codeatlas/graph/build.py",
+        "src/codeatlas/ingestion/pipeline.py"
+      ],
+      "naive": {
+        "ms": 39.659099995333236,
+        "paths": [
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/ingestion/models.py",
+          "src/codeatlas/ingestion/parser.py"
+        ],
+        "recall5": 0.3333333333333333,
+        "mrr5": 0.3333333333333333,
+        "ndcg5": 0.23463936301137822,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 28.125199998612516,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/models.py"
+        ],
+        "recall5": 0.6666666666666666,
+        "mrr5": 1.0,
+        "ndcg5": 0.7653606369886217,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 50.51860000094166,
+        "paths": [
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 0.6666666666666666,
+        "mrr5": 1.0,
+        "ndcg5": 0.7653606369886217,
+        "complete5": 0,
+        "graph_hits": 2
+      },
+      "adaptive": {
+        "ms": 92.33630000380799,
+        "paths": [
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/ingestion/parser.py"
+        ],
+        "recall5": 0.6666666666666666,
+        "mrr5": 1.0,
+        "ndcg5": 0.7653606369886217,
+        "complete5": 0,
+        "graph_hits": 1
+      },
+      "reranked": {
+        "ms": 398.01169999554986,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 0.3333333333333333,
+        "mrr5": 1.0,
+        "ndcg5": 0.46927872602275644,
+        "complete5": 0,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Which source files invoke `snapshot` to read a repository?",
+      "gold": [
+        "src/codeatlas/ingestion/command.py",
+        "src/codeatlas/retrieval/optimized.py"
+      ],
+      "naive": {
+        "ms": 20.225100000970997,
+        "paths": [
+          "src/codeatlas/graph/__init__.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/__init__.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 38.458400005765725,
+        "paths": [
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/ingestion/command.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.25,
+        "ndcg5": 0.5012658353418871,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 322.17079999827547,
+        "paths": [
+          "src/codeatlas/ingestion/models.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/snapshot.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 3
+      },
+      "adaptive": {
+        "ms": 66.10440000076778,
+        "paths": [
+          "src/codeatlas/ingestion/models.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/snapshot.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 3
+      },
+      "reranked": {
+        "ms": 387.68569999956526,
+        "paths": [
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 0.9197207891481876,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Who calls `grammar` to choose a language parser?",
+      "gold": [
+        "src/codeatlas/ingestion/parser.py",
+        "src/codeatlas/graph/build.py"
+      ],
+      "naive": {
+        "ms": 27.339000000210945,
+        "paths": [
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/ingestion/parser.py"
+        ],
+        "recall5": 0.5,
+        "mrr5": 1.0,
+        "ndcg5": 0.6131471927654584,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 28.30050000193296,
+        "paths": [
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 0.8503449055347546,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 63.509800005704165,
+        "paths": [
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 3
+      },
+      "adaptive": {
+        "ms": 104.99459999846295,
+        "paths": [
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 0.8772153153380493,
+        "complete5": 1,
+        "graph_hits": 1
+      },
+      "reranked": {
+        "ms": 388.9733999967575,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Which module calls `expand` when indexing parent context?",
+      "gold": [
+        "src/codeatlas/retrieval/optimized.py"
+      ],
+      "naive": {
+        "ms": 30.981099997006822,
+        "paths": [
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 34.0684999973746,
+        "paths": [
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.3333333333333333,
+        "ndcg5": 0.5,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 54.662299997289665,
+        "paths": [
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 2
+      },
+      "adaptive": {
+        "ms": 46.45239999808837,
+        "paths": [
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 2
+      },
+      "reranked": {
+        "ms": 410.0800000014715,
+        "paths": [
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Which file calls `analyze` during ingestion?",
+      "gold": [
+        "src/codeatlas/ingestion/command.py"
+      ],
+      "naive": {
+        "ms": 20.351700004539452,
+        "paths": [
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/graph/__init__.py",
+          "src/codeatlas/ingestion/models.py",
+          "src/codeatlas/__init__.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 24.147500000253785,
+        "paths": [
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 35.18060000351397,
+        "paths": [
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 59.50459999439772,
+        "paths": [
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 367.1306000032928,
+        "paths": [
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Which files call `open_store` to access optimized vectors?",
+      "gold": [
+        "src/codeatlas/retrieval/command.py",
+        "src/codeatlas/retrieval/optimized.py"
+      ],
+      "naive": {
+        "ms": 23.397600001771934,
+        "paths": [
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/embeddings/providers.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 0.8772153153380493,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 27.831600003992207,
+        "paths": [
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/retrieval/__init__.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 46.37949999596458,
+        "paths": [
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/retrieval/__init__.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 39.32830000121612,
+        "paths": [
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/retrieval/__init__.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 395.63220000854926,
+        "paths": [
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Who calls `rank` and who calls `assemble` in search?",
+      "gold": [
+        "src/codeatlas/retrieval/command.py"
+      ],
+      "naive": {
+        "ms": 20.980500004952773,
+        "paths": [
+          "src/codeatlas/evaluation/ranking.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/rerank.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.3333333333333333,
+        "ndcg5": 0.5,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 19.60269999835873,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/command.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.2,
+        "ndcg5": 0.38685280723454163,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 71.14500000170665,
+        "paths": [
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/engines.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 2
+      },
+      "adaptive": {
+        "ms": 111.42519999702927,
+        "paths": [
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/engines.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 386.3474999961909,
+        "paths": [
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/command.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Which files implement the snapshot, analysis and save callees of `ingest`?",
+      "gold": [
+        "src/codeatlas/ingestion/snapshot.py",
+        "src/codeatlas/ingestion/pipeline.py"
+      ],
+      "naive": {
+        "ms": 34.77190000558039,
+        "paths": [
+          "src/codeatlas/graph/__init__.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/__init__.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 22.020300006261095,
+        "paths": [
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/graph/__init__.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 38.27910000109114,
+        "paths": [
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/graph/__init__.py"
+        ],
+        "recall5": 0.5,
+        "mrr5": 1.0,
+        "ndcg5": 0.6131471927654584,
+        "complete5": 0,
+        "graph_hits": 2
+      },
+      "adaptive": {
+        "ms": 79.82269999774871,
+        "paths": [
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 0.5,
+        "mrr5": 0.25,
+        "ndcg5": 0.2640681225725909,
+        "complete5": 0,
+        "graph_hits": 1
+      },
+      "reranked": {
+        "ms": 372.1579000048223,
+        "paths": [
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/ingestion/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Which local files does `src/codeatlas/ingestion/command.py` import?",
+      "gold": [
+        "src/codeatlas/ingestion/pipeline.py",
+        "src/codeatlas/ingestion/snapshot.py"
+      ],
+      "naive": {
+        "ms": 24.789299997792114,
+        "paths": [
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/__init__.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 20.999699998355936,
+        "paths": [
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/evaluation/__init__.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/ingestion/__init__.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 158.01939999801107,
+        "paths": [
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/ingestion/snapshot.py"
+        ],
+        "recall5": 0.5,
+        "mrr5": 0.5,
+        "ndcg5": 0.38685280723454163,
+        "complete5": 0,
+        "graph_hits": 4
+      },
+      "adaptive": {
+        "ms": 44.71929999999702,
+        "paths": [
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/ingestion/snapshot.py"
+        ],
+        "recall5": 0.5,
+        "mrr5": 0.5,
+        "ndcg5": 0.38685280723454163,
+        "complete5": 0,
+        "graph_hits": 4
+      },
+      "reranked": {
+        "ms": 364.39729999983683,
+        "paths": [
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Which local dependencies does `src/codeatlas/graph/build.py` import?",
+      "gold": [
+        "src/codeatlas/ingestion/models.py",
+        "src/codeatlas/ingestion/parser.py",
+        "src/codeatlas/ingestion/pipeline.py",
+        "src/codeatlas/ingestion/snapshot.py"
+      ],
+      "naive": {
+        "ms": 21.072299998195376,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 22.978900000452995,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/ingestion/parser.py"
+        ],
+        "recall5": 0.25,
+        "mrr5": 0.2,
+        "ndcg5": 0.15101961822780524,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 48.45729999942705,
+        "paths": [
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 0.5,
+        "mrr5": 1.0,
+        "ndcg5": 0.5855700749881525,
+        "complete5": 0,
+        "graph_hits": 4
+      },
+      "adaptive": {
+        "ms": 41.31500000221422,
+        "paths": [
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 0.5,
+        "mrr5": 1.0,
+        "ndcg5": 0.5855700749881525,
+        "complete5": 0,
+        "graph_hits": 4
+      },
+      "reranked": {
+        "ms": 369.0593000064837,
+        "paths": [
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Which file defines the retrieval helpers that `src/codeatlas/retrieval/command.py` imports for dense and hybrid ranking?",
+      "gold": [
+        "src/codeatlas/retrieval/engines.py"
+      ],
+      "naive": {
+        "ms": 21.302200002537575,
+        "paths": [
+          "src/codeatlas/__init__.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/evaluation/__init__.py",
+          "src/codeatlas/retrieval/command.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 21.646000001055654,
+        "paths": [
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/__init__.py",
+          "src/codeatlas/evaluation/__init__.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 44.70920000312617,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/retrieval/command.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.3333333333333333,
+        "ndcg5": 0.5,
+        "complete5": 1,
+        "graph_hits": 4
+      },
+      "adaptive": {
+        "ms": 94.3905000021914,
+        "paths": [
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.3333333333333333,
+        "ndcg5": 0.5,
+        "complete5": 1,
+        "graph_hits": 3
+      },
+      "reranked": {
+        "ms": 372.3616999996011,
+        "paths": [
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "structural",
+      "question": "Which file calls `parse` for chunk splitting and which one does so for graph construction?",
+      "gold": [
+        "src/codeatlas/chunking/strategies.py",
+        "src/codeatlas/graph/build.py"
+      ],
+      "naive": {
+        "ms": 23.57470000424655,
+        "paths": [
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/chunking/__init__.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 30.19539999513654,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 0.5,
+        "mrr5": 1.0,
+        "ndcg5": 0.6131471927654584,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 36.484000003838446,
+        "paths": [
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 2
+      },
+      "adaptive": {
+        "ms": 76.04709999577608,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/chunking/__init__.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 0.8503449055347546,
+        "complete5": 1,
+        "graph_hits": 1
+      },
+      "reranked": {
+        "ms": 385.7768000016222,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 0.8772153153380493,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "ordinary",
+      "question": "Where are Reciprocal Rank Fusion scores calculated?",
+      "gold": [
+        "src/codeatlas/retrieval/engines.py"
+      ],
+      "naive": {
+        "ms": 17.256899998756126,
+        "paths": [
+          "src/codeatlas/evaluation/ranking.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/evaluation/__init__.py",
+          "src/codeatlas/retrieval/engines.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.2,
+        "ndcg5": 0.38685280723454163,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 23.569099997985177,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.5,
+        "ndcg5": 0.6309297535714575,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 19.011300006241072,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.5,
+        "ndcg5": 0.6309297535714575,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 18.588199993246235,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.5,
+        "ndcg5": 0.6309297535714575,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 376.16870000056224,
+        "paths": [
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/evaluation/__init__.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "ordinary",
+      "question": "How are secret files and binaries excluded before indexing?",
+      "gold": [
+        "src/codeatlas/ingestion/pipeline.py"
+      ],
+      "naive": {
+        "ms": 18.17250000021886,
+        "paths": [
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/ingestion/models.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/embeddings/providers.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 21.094499999890104,
+        "paths": [
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/__init__.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 18.7895999988541,
+        "paths": [
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/__init__.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 57.17000000004191,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/retrieval/__init__.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 339.32820000336505,
+        "paths": [
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/graph/build.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "ordinary",
+      "question": "Where is the SQLite embedding cache implemented?",
+      "gold": [
+        "src/codeatlas/embeddings/providers.py"
+      ],
+      "naive": {
+        "ms": 17.016899997543078,
+        "paths": [
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/embeddings/providers.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 25.761699995200615,
+        "paths": [
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 35.31309999380028,
+        "paths": [
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 26.05349999794271,
+        "paths": [
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/retrieval/__init__.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 327.36119999026414,
+        "paths": [
+          "src/codeatlas/retrieval/optimized.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.5,
+        "ndcg5": 0.6309297535714575,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "ordinary",
+      "question": "How does the code count evidence tokens and remove overlapping byte ranges?",
+      "gold": [
+        "src/codeatlas/retrieval/context.py"
+      ],
+      "naive": {
+        "ms": 17.83679999789456,
+        "paths": [
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/chunking/__init__.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 19.814399995084386,
+        "paths": [
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 20.741400003316812,
+        "paths": [
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 58.414699997229036,
+        "paths": [
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/chunking/__init__.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 382.8475999907823,
+        "paths": [
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/chunking/__init__.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "ordinary",
+      "question": "Where is an invalid reranker output handled?",
+      "gold": [
+        "src/codeatlas/retrieval/rerank.py"
+      ],
+      "naive": {
+        "ms": 22.223799998755567,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/rerank.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 25.168599997414276,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 23.64790000137873,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 18.60879999730969,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 384.9270999999135,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/command.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/command.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "ordinary",
+      "question": "How does the parser extract Python docstrings?",
+      "gold": [
+        "src/codeatlas/ingestion/parser.py"
+      ],
+      "naive": {
+        "ms": 17.256699997233227,
+        "paths": [
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/__init__.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/retrieval/context.py",
+          "src/codeatlas/chunking/strategies.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 22.78449999721488,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.5,
+        "ndcg5": 0.6309297535714575,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 19.942600003560074,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.5,
+        "ndcg5": 0.6309297535714575,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 23.258600005647168,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/cli.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.5,
+        "ndcg5": 0.6309297535714575,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 348.3236999963992,
+        "paths": [
+          "src/codeatlas/graph/build.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/ingestion/parser.py",
+          "src/codeatlas/chunking/strategies.py",
+          "src/codeatlas/cli.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.5,
+        "ndcg5": 0.6309297535714575,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "ordinary",
+      "question": "Where is the local Git commit SHA resolved?",
+      "gold": [
+        "src/codeatlas/ingestion/snapshot.py"
+      ],
+      "naive": {
+        "ms": 21.399400000518654,
+        "paths": [
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 18.783500003337394,
+        "paths": [
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 29.028699995251372,
+        "paths": [
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 20.656900000176392,
+        "paths": [
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 342.1583000017563,
+        "paths": [
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/snapshot.py",
+          "src/codeatlas/ingestion/__init__.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    },
+    {
+      "group": "ordinary",
+      "question": "How is normalized discounted cumulative gain computed?",
+      "gold": [
+        "src/codeatlas/evaluation/ranking.py"
+      ],
+      "naive": {
+        "ms": 16.259399999398738,
+        "paths": [
+          "src/codeatlas/evaluation/ranking.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/evaluation/__init__.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "complete5": 1,
+        "graph_hits": 0
+      },
+      "hybrid": {
+        "ms": 17.152799999166746,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "graph": {
+        "ms": 18.468900001607835,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "adaptive": {
+        "ms": 18.55259999865666,
+        "paths": [
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/retrieval/rerank.py",
+          "src/codeatlas/retrieval/engines.py",
+          "src/codeatlas/retrieval/optimized.py"
+        ],
+        "recall5": 0.0,
+        "mrr5": 0.0,
+        "ndcg5": 0.0,
+        "complete5": 0,
+        "graph_hits": 0
+      },
+      "reranked": {
+        "ms": 366.9150999994599,
+        "paths": [
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/evaluation/ranking.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py",
+          "src/codeatlas/embeddings/providers.py"
+        ],
+        "recall5": 1.0,
+        "mrr5": 0.5,
+        "ndcg5": 0.6309297535714575,
+        "complete5": 1,
+        "graph_hits": 0
+      }
+    }
+  ]
+}

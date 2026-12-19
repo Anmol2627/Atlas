@@ -1,0 +1,20 @@
+structural|Who calls `parse` to extract declarations?|chunking/strategies.py graph/build.py ingestion/pipeline.py
+structural|Which source files invoke `snapshot` to read a repository?|ingestion/command.py retrieval/optimized.py
+structural|Who calls `grammar` to choose a language parser?|ingestion/parser.py graph/build.py
+structural|Which module calls `expand` when indexing parent context?|retrieval/optimized.py
+structural|Which file calls `analyze` during ingestion?|ingestion/command.py
+structural|Which files call `open_store` to access optimized vectors?|retrieval/command.py retrieval/optimized.py
+structural|Who calls `rank` and who calls `assemble` in search?|retrieval/command.py
+structural|Which files implement the snapshot, analysis and save callees of `ingest`?|ingestion/snapshot.py ingestion/pipeline.py
+structural|Which local files does `src/codeatlas/ingestion/command.py` import?|ingestion/pipeline.py ingestion/snapshot.py
+structural|Which local dependencies does `src/codeatlas/graph/build.py` import?|ingestion/models.py ingestion/parser.py ingestion/pipeline.py ingestion/snapshot.py
+structural|Which file defines the retrieval helpers that `src/codeatlas/retrieval/command.py` imports for dense and hybrid ranking?|retrieval/engines.py
+structural|Which file calls `parse` for chunk splitting and which one does so for graph construction?|chunking/strategies.py graph/build.py
+ordinary|Where are Reciprocal Rank Fusion scores calculated?|retrieval/engines.py
+ordinary|How are secret files and binaries excluded before indexing?|ingestion/pipeline.py
+ordinary|Where is the SQLite embedding cache implemented?|embeddings/providers.py
+ordinary|How does the code count evidence tokens and remove overlapping byte ranges?|retrieval/context.py
+ordinary|Where is an invalid reranker output handled?|retrieval/rerank.py
+ordinary|How does the parser extract Python docstrings?|ingestion/parser.py
+ordinary|Where is the local Git commit SHA resolved?|ingestion/snapshot.py
+ordinary|How is normalized discounted cumulative gain computed?|evaluation/ranking.py

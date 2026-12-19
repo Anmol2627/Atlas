@@ -1,5 +1,11 @@
 # Phase 1 decisions
 
+## Phase 7 • Expand on structural intent
+
+The adaptive command defaults to scoped hybrid with deterministic graph routing. The matched graph arm improved file recall by 13.75 percentage points over hybrid for about 11.47 ms more median warm retrieval time. The small sample favors this option for structural questions. Keep unconditional query variants and BGE opt-in. The default permits one evidence-driven retry. Validate these choices again on unseen repositories before a service rollout.
+
+Retain LangChain for documents, Qdrant, prompt composition and model streaming. Use explicit Neo4j traversal through the existing scoped store and custom RRF, retry and citation checks to keep access limits and provenance inspectable. Buffer one complete claim before emitting it. This adds first-output latency and prevents an unvalidated partial citation from reaching the user.
+
 ## Phase 6 • Scoped static graph
 
 Reuse LangChain documents and the existing Tree-sitter parser. Use the [official Neo4j driver](https://neo4j.com/docs/python-manual/current/query-advanced/) for explicit transactions, typed fixed query modes and timeout control. Free-form model-generated Cypher could omit scope predicates. The host authorizes a repository and immutable commit before building or querying. Snapshot replacement is atomic and reproducible, but needs enough transaction memory for a full rebuild. Stable application IDs avoid depending on Neo4j internal IDs. Separate the graph from ranking until its retrieval value can be evaluated. Keep [Neo4j in an optional Docker profile](https://neo4j.com/docs/operations-manual/current/docker/introduction/) to preserve baseline workflows.

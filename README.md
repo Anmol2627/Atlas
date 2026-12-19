@@ -1,5 +1,26 @@
 # CodeAtlas
 
+## Phase 7 • Adaptive retrieval
+
+Use a trusted checkout and follow the Phase 6 setup below. Build both indexes from the same committed snapshot. In PowerShell set the trusted grant before running these commands. Use the same ATLAS_MODEL for build and search. The example assumes local Qdrant and the optional Neo4j profile.
+
+```powershell
+uv sync --locked
+$env:ATLAS_GRAPH_REPOSITORY = uv run python -c "from pathlib import Path;print(Path.cwd().as_uri())"
+$env:ATLAS_GRAPH_COMMIT = git rev-parse HEAD
+uv run codeatlas graph build .
+$collection = uv run codeatlas build .
+uv run codeatlas adaptive $collection 'Who calls `parse`?' --depth 2 --budget 1024
+uv run codeatlas adaptive $collection 'Where are embeddings cached?' --no-graph
+uv run codeatlas adaptive $collection 'Who calls `parse` and which files import it?' --rewrite
+```
+
+Use --path or --language to narrow returned evidence. Quote exact symbols or paths with backticks in PowerShell single quotes. Choose -k 1–20, --depth 1–4 and --retries 0 or 1. Retrieval requires no chat model or API key. Without graph credentials the command still returns hybrid candidates and flags insufficient structural evidence. Missing snapshot grants fail closed. --rerank requires the Phase 5 local weights. Old ask and search commands retain their legacy generation behavior. The claim checks below apply to adaptive.
+
+Only activate --classify, --generate or --stream if your configured LLM_URL is authorized to receive the data. Set LLM_MODEL and optional LLM_API_KEY in the ignored .env. --classify sends ambiguous questions. --generate sends the question and assembled code if the evidence gate passes. --stream enables generation and writes JSON lines with the evidence first, followed by complete validated claims. Set LLM_STREAMING=false for a server supporting only non-streamed responses. Operators must reserve prompt and output space separately and choose a matching ATLAS_CONTEXT_ENCODING.
+
+Read [measurements](docs/BENCHMARKS.md), [trust boundaries](docs/ARCHITECTURE.md) and [practice exercises](docs/LEARNING_LOG.md).
+
 ## Phase 6 • Code knowledge graph
 
 The graph is optional. PostgreSQL holds ingestion records, Qdrant finds semantically similar chunks, and Neo4j traces source relationships from a name or UID. Graph queries are separate from the existing retrieval benchmarks.
