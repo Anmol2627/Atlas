@@ -1,0 +1,112 @@
+name: codeatlas-local
+x-env: &env
+  CODEATLAS_DATABASE_URL: postgresql://codeatlas:${POSTGRES_PASSWORD:?set_hex_password}@postgres:5432/codeatlas
+  QDRANT_MODE: server
+  QDRANT_URL: http://qdrant:6333
+  REDIS_URL: redis://redis:6379/0
+  NEO4J_URI: bolt://neo4j:7687
+  NEO4J_PASSWORD: ${NEO4J_PASSWORD:?required}
+  ATLAS_LOG_JSON: "true"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+x-runtime: &runtime
+  image: codeatlas:0.11.0
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=128m,nosuid,nodev"]
+  volumes: ["runtime:/app/data"]
+  pids_limit: 180
+  mem_limit: 1800m
+  networks: [backend, outbound]
+  stop_grace_period: 65s
+x-deps: &deps
+  migrate: {condition: service_completed_successfully}
+  redis: {condition: service_healthy}
+  neo4j: {condition: service_healthy}
+  qdrant: {condition: service_healthy}
+services:
+  postgres:
+    image: postgres:16.11
+    environment:
+      POSTGRES_USER: codeatlas
+      POSTGRES_DB: codeatlas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    networks: [backend]
+    volumes: ["metadata:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD","pg_isready","-U","codeatlas"], interval: 5s, retries: 20}
+  neo4j:
+    image: neo4j:5.26.20-community
+    stop_grace_period: 90s
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?required}
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 128m
+    volumes: ["graph:/data"]
+    networks: [backend]
+    healthcheck: {test: ["CMD-SHELL","bash -c 'echo > /dev/tcp/127.0.0.1/7687'"], interval: 8s, retries: 24}
+  redis:
+    image: redis:7.4.7-alpine
+    command: ["redis-server","--appendonly","yes","--maxmemory","256mb","--maxmemory-policy","noeviction"]
+    volumes: ["queue:/data"]
+    networks: [backend]
+    healthcheck: {test: ["CMD","redis-cli","ping"], interval: 5s, retries: 20}
+  qdrant:
+    image: qdrant/qdrant:v1.15.1
+    stop_grace_period: 45s
+    volumes: ["vectors:/qdrant/storage"]
+    networks: [backend]
+    healthcheck: {test: ["CMD-SHELL","bash -c 'echo > /dev/tcp/127.0.0.1/6333'"], interval: 5s, retries: 20}
+  migrate:
+    <<: *runtime
+    environment: *env
+    command: ["python","-m","codeatlas.migrate"]
+    depends_on: {postgres: {condition: service_healthy}}
+  api:
+    <<: *runtime
+    build: .
+    depends_on: *deps
+    environment:
+      <<: *env
+      ATLAS_DASHBOARD_ADMIN: ${ATLAS_DASHBOARD_ADMIN:?use_sha256_hex_digest}
+      ATLAS_CACHE_SECRET: ${ATLAS_CACHE_SECRET:?required}
+      ATLAS_RATE_PER_MINUTE: ${ATLAS_RATE_PER_MINUTE:-180}
+    ports: ["127.0.0.1:8011:8000"]
+    healthcheck: {test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/ready',timeout=12)"], interval: 20s, timeout: 15s, retries: 8}
+  worker:
+    <<: *runtime
+    depends_on: *deps
+    environment:
+      <<: *env
+      ATLAS_WORKER_METRICS_PORT: "9101"
+      ATLAS_METRICS_HOST: "0.0.0.0"
+    command: ["python","-c","from codeatlas.cli import main; main()","worker"]
+    healthcheck: {test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:9101/metrics',timeout=5)"], interval: 20s, retries: 8}
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro","metrics:/prometheus"]
+    ports: ["127.0.0.1:9091:9090"]
+    networks: [backend,monitor]
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.retention.time=7d"]
+  grafana:
+    image: grafana/grafana:12.3.2
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?required}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes: ["./ops/grafana:/etc/grafana/provisioning:ro","./ops/dashboards:/etc/atlas:ro","grafana:/var/lib/grafana"]
+    networks: [monitor]
+    ports: ["127.0.0.1:3011:3000"]
+networks:
+  backend: {internal: true}
+  outbound: {}
+  monitor: {}
+volumes:
+  metadata: {}
+  graph: {}
+  vectors: {}
+  queue: {}
+  runtime: {}
+  metrics: {}
+  grafana: {}

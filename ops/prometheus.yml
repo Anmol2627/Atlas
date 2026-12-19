@@ -1,0 +1,6 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: codeatlas
+    static_configs:
+      - targets: ['api:8000', 'worker:9101']

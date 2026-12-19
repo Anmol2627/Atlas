@@ -44,6 +44,7 @@ const env = {
   ATLAS_DASHBOARD_ADMIN: "",
   ATLAS_ALLOW_GENERATION: "false",
   HF_HUB_OFFLINE: "1",
+  ATLAS_CACHE_SECRET: randomBytes(32).toString("hex"),
   ATLAS_QUEUE: "dashboard-" + randomBytes(16).toString("hex"),
 };
 const server = createServer();
@@ -124,6 +125,26 @@ try {
     { cwd, env, windowsHide: true, timeout: 180000 },
   );
   await expect(button("Update index")).toBeEnabled({ timeout: 20000 });
+  const headers = { "X-API-Key": key };
+  const data = { query: "cost", mode: "exact" };
+  const search = base + "/v1/repositories/fixture/search";
+  const first = await page.request.post(search, { headers, data });
+  const repeat = await page.request.post(search, { headers, data });
+  expect(first.status()).toBe(200);
+  expect(repeat.status()).toBe(200);
+  expect(await repeat.json()).toEqual(await first.json());
+  expect(first.headers()["x-request-id"]).toMatch(/^[a-f0-9]{32}$/);
+  expect(first.headers()["x-request-id"]).not.toBe(
+    repeat.headers()["x-request-id"],
+  );
+  const denied = await page.request.post(search.replace("fixture", "private"), {
+    headers,
+    data,
+  });
+  expect(denied.status()).toBe(403);
+  const metrics = await (await page.request.get(base + "/metrics")).text();
+  expect(metrics).toContain('atlas_cache_total{outcome="hit"}');
+  expect(metrics).not.toContain(key);
   await go("Overview");
   await photo("atlas-connected");
   await go("Code Search");
@@ -161,6 +182,8 @@ try {
   await page.getByLabel("Type fixture to confirm").fill("fixture");
   await button("Delete index permanently").click();
   await expect(button("Start indexing")).toBeVisible({ timeout: 20000 });
+  const removed = await page.request.post(search, { headers, data });
+  expect(removed.status()).toBe(404);
   expect(errors).toEqual([]);
   console.log(
     "Verified all seven pages, index, search, query, graph, deletion and mobile width",
