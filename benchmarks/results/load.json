@@ -1,0 +1,93 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "logical_cpus": 12,
+  "ram_bytes": 16802910208,
+  "python": "3.12.10",
+  "locust": "2.43.3",
+  "files": 30,
+  "stages": [
+    {
+      "requests": 447,
+      "seconds": 23.845,
+      "rps": 18.75,
+      "errors": {},
+      "error_pct": 0.0,
+      "modes": {
+        "hybrid": 92,
+        "sparse": 92,
+        "exact": 90,
+        "dense": 89,
+        "graph": 84
+      },
+      "p50_ms": 61.69,
+      "p95_ms": 177.08,
+      "p99_ms": 324.54,
+      "users": 10,
+      "cached": false,
+      "peak_rss_mib": 542.0
+    },
+    {
+      "requests": 510,
+      "seconds": 24.268,
+      "rps": 21.02,
+      "errors": {},
+      "error_pct": 0.0,
+      "modes": {
+        "hybrid": 106,
+        "sparse": 104,
+        "exact": 101,
+        "dense": 101,
+        "graph": 98
+      },
+      "p50_ms": 22.2,
+      "p95_ms": 40.75,
+      "p99_ms": 63.71,
+      "users": 10,
+      "cached": true,
+      "peak_rss_mib": 498.6
+    },
+    {
+      "requests": 1140,
+      "seconds": 22.065,
+      "rps": 51.67,
+      "errors": {},
+      "error_pct": 0.0,
+      "modes": {
+        "exact": 232,
+        "graph": 227,
+        "hybrid": 230,
+        "dense": 226,
+        "sparse": 225
+      },
+      "p50_ms": 26.6,
+      "p95_ms": 55.8,
+      "p99_ms": 77.02,
+      "users": 25,
+      "cached": true,
+      "peak_rss_mib": 500.3
+    },
+    {
+      "requests": 1996,
+      "seconds": 20.133,
+      "rps": 99.14,
+      "errors": {},
+      "error_pct": 0.0,
+      "modes": {
+        "dense": 401,
+        "graph": 399,
+        "sparse": 398,
+        "exact": 397,
+        "hybrid": 401
+      },
+      "p50_ms": 35.81,
+      "p95_ms": 101.17,
+      "p99_ms": 421.08,
+      "users": 50,
+      "cached": true,
+      "peak_rss_mib": 504.7
+    }
+  ],
+  "chunks": 60,
+  "commit": "db071dfe1acd8b71a9c35b68a9c66fc6f68796c0"
+}

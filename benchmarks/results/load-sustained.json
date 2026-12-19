@@ -1,0 +1,34 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "logical_cpus": 12,
+  "ram_bytes": 16802910208,
+  "python": "3.12.10",
+  "locust": "2.43.3",
+  "files": 30,
+  "stages": [
+    {
+      "requests": 11638,
+      "seconds": 115.017,
+      "rps": 101.18,
+      "errors": {},
+      "error_pct": 0.0,
+      "modes": {
+        "hybrid": 2332,
+        "graph": 2329,
+        "exact": 2326,
+        "sparse": 2326,
+        "dense": 2325
+      },
+      "p50_ms": 33.31,
+      "p95_ms": 83.9,
+      "p99_ms": 123.61,
+      "users": 50,
+      "cached": true,
+      "peak_rss_mib": 543.2
+    }
+  ],
+  "stage_duration_s": 120,
+  "chunks": 60,
+  "commit": "c1e264260a8dc8a04a428989371fd5be41b6a948"
+}

@@ -1,0 +1,101 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "logical_cpus": 12,
+  "ram_bytes": 16802910208,
+  "python": "3.12.10",
+  "locust": "2.43.3",
+  "files": 30,
+  "stages": [
+    {
+      "requests": 106,
+      "seconds": 18.25,
+      "rps": 5.81,
+      "errors": {
+        "503": 62
+      },
+      "error_pct": 58.491,
+      "modes": {
+        "hybrid": 27,
+        "sparse": 22,
+        "exact": 20,
+        "dense": 19,
+        "graph": 18
+      },
+      "p50_ms": 2530.41,
+      "p95_ms": 5024.8,
+      "p99_ms": 5127.21,
+      "users": 10,
+      "cached": false,
+      "peak_rss_mib": 592.1
+    },
+    {
+      "requests": 483,
+      "seconds": 24.267,
+      "rps": 19.9,
+      "errors": {
+        "503": 2
+      },
+      "error_pct": 0.414,
+      "modes": {
+        "hybrid": 102,
+        "sparse": 99,
+        "exact": 95,
+        "dense": 94,
+        "graph": 93
+      },
+      "p50_ms": 45.82,
+      "p95_ms": 92.38,
+      "p99_ms": 121.09,
+      "users": 10,
+      "cached": true,
+      "peak_rss_mib": 546.7
+    },
+    {
+      "requests": 952,
+      "seconds": 21.602,
+      "rps": 44.07,
+      "errors": {
+        "503": 92
+      },
+      "error_pct": 9.664,
+      "modes": {
+        "exact": 192,
+        "dense": 189,
+        "hybrid": 194,
+        "graph": 189,
+        "sparse": 188
+      },
+      "p50_ms": 58.24,
+      "p95_ms": 315.66,
+      "p99_ms": 876.81,
+      "users": 25,
+      "cached": true,
+      "peak_rss_mib": 546.6
+    },
+    {
+      "requests": 1955,
+      "seconds": 20.053,
+      "rps": 97.49,
+      "errors": {
+        "503": 217
+      },
+      "error_pct": 11.1,
+      "modes": {
+        "exact": 392,
+        "hybrid": 395,
+        "graph": 388,
+        "dense": 392,
+        "sparse": 388
+      },
+      "p50_ms": 63.04,
+      "p95_ms": 103.76,
+      "p99_ms": 122.15,
+      "users": 50,
+      "cached": true,
+      "peak_rss_mib": 550.9
+    }
+  ],
+  "chunks": 60,
+  "commit": "acf823e0a5c94537bed2dd9006fc3f6341491c65"
+}
