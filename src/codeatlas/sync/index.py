@@ -38,6 +38,12 @@ def setup(db: DB) -> None:
     db.execute("""CREATE TABLE IF NOT EXISTS atlas_jobs(
         id text PRIMARY KEY,repo text NOT NULL,delivery text NOT NULL,
         submitted boolean NOT NULL DEFAULT false, UNIQUE(repo,delivery))""")
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS atlas_history(repo text, sha text, branch text, published timestamptz DEFAULT now(), PRIMARY KEY(repo,sha))"
+    )
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS atlas_requests(id text PRIMARY KEY REFERENCES atlas_jobs(id) ON DELETE CASCADE, queued timestamptz DEFAULT now())"
+    )
 
 
 @contextmanager
@@ -101,6 +107,8 @@ class Index:
         full: bool = False,
         progress: Callable[[str], None] = lambda _: None,
         job_id: str | None = None,
+        branch: str | None = None,
+        revision: str | None = None,
     ) -> dict[str, Any]:
         key = identity(source)
         with writer(self.dsn, key) as db:
@@ -113,7 +121,11 @@ class Index:
                 return {"status": "revoked"}
             self.collect(db, key)
             progress("snapshot")
-            repo, entries = snapshot(source)
+            repo, entries = (
+                snapshot(source, branch, revision)
+                if branch or revision
+                else snapshot(source)
+            )
             if repo.identity != key:
                 raise PermissionError("snapshot identity mismatch")
             head = db.execute(
@@ -174,9 +186,20 @@ class Index:
             Store(self.driver, repo).save(stage.graph)
             progress("publish")
             db.execute(
-                """INSERT INTO atlas_heads VALUES (%s,%s,%s,%s)
+                """WITH published AS (
+                  INSERT INTO atlas_history(repo,sha,branch) VALUES (%s,%s,%s)
+                  ON CONFLICT(repo,sha) DO UPDATE SET published=now(),branch=EXCLUDED.branch
+                ) INSERT INTO atlas_heads VALUES (%s,%s,%s,%s)
              ON CONFLICT(repo) DO UPDATE SET sha=excluded.sha,collection=excluded.collection,manifest=excluded.manifest""",
-                (key, repo.commit, name, stage.manifest.model_dump_json().encode()),
+                (
+                    key,
+                    repo.commit,
+                    repo.branch,
+                    key,
+                    repo.commit,
+                    name,
+                    stage.manifest.model_dump_json().encode(),
+                ),
             )
             self.collect(db, key)
             return dict(
@@ -199,6 +222,7 @@ class Index:
                 "SELECT pg_advisory_lock(hashtextextended(%s,0))", ("delivery:" + key,)
             )
             db.execute("DELETE FROM atlas_heads WHERE repo=%s", (key,))
+            db.execute("DELETE FROM atlas_history WHERE repo=%s", (key,))
             self.collect(db, key)
             table = db.execute("SELECT to_regclass('codeatlas_snapshots')").fetchone()
             if table and table[0]:

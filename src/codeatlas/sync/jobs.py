@@ -54,6 +54,8 @@ def execute(
     full: bool = False,
     progress: Callable[[str], None] = lambda _: None,
     job_id: str | None = None,
+    branch: str | None = None,
+    revision: str | None = None,
 ) -> dict[str, Any]:
     from transformers import AutoTokenizer
 
@@ -64,7 +66,14 @@ def execute(
     splitter = CodeChunker(os.getenv("ATLAS_STRATEGY", "ast"), tokenizer)
     with service() as index:
         return index.sync(
-            source, provider, splitter, full=full, progress=progress, job_id=job_id
+            source,
+            provider,
+            splitter,
+            full=full,
+            progress=progress,
+            job_id=job_id,
+            branch=branch,
+            revision=revision,
         )
 
 
@@ -72,7 +81,9 @@ class Cancelled(Exception):
     pass
 
 
-def run_job(source: str, full: bool) -> dict[str, Any]:
+def run_job(
+    source: str, full: bool, branch: str | None = None, revision: str | None = None
+) -> dict[str, Any]:
     job = get_current_job()
     if job is None:
         raise RuntimeError("expected RQ worker")
@@ -85,7 +96,11 @@ def run_job(source: str, full: bool) -> dict[str, Any]:
 
     try:
         progress("loading")
-        result = execute(source, full, progress, job.id)
+        result = (
+            execute(source, full, progress, job.id, branch, revision)
+            if branch or revision
+            else execute(source, full, progress, job.id)
+        )
     except Cancelled:
         result = {"status": "cancelled"}
     job.meta["stage"] = result["status"]
@@ -93,7 +108,14 @@ def run_job(source: str, full: bool) -> dict[str, Any]:
     return result
 
 
-def submit(source: str, delivery: str | None = None, full: bool = False) -> str:
+def submit(
+    source: str,
+    delivery: str | None = None,
+    full: bool = False,
+    *,
+    branch: str | None = None,
+    revision: str | None = None,
+) -> str:
     if "://" not in source:
         source = str(Path(source).resolve())
     key = identity(source)
@@ -113,10 +135,13 @@ def submit(source: str, delivery: str | None = None, full: bool = False) -> str:
                 "INSERT INTO atlas_jobs(id,repo,delivery) VALUES (%s,%s,%s)",
                 (jid, key, delivery),
             )
+        db.execute(
+            "INSERT INTO atlas_requests(id) VALUES (%s) ON CONFLICT DO NOTHING", (jid,)
+        )
         if not q.fetch_job(jid):
             q.enqueue_call(
                 run_job,
-                args=(source, full),
+                args=(source, full, branch, revision),
                 job_id=jid,
                 timeout=1800,
                 retry=Retry(max=2),

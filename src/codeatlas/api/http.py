@@ -3,16 +3,19 @@
 import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
+from fastapi.staticfiles import StaticFiles
 from starlette.datastructures import Headers
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Receive, Scope, Send
 
+from . import dashboard
 from .access import settings
 from .contracts import (
     Alias,
@@ -71,6 +74,8 @@ BASE = "/v1/repositories/{repository}"
 
 def create_app(service: Service | None = None) -> FastAPI:
     core = service or Service(settings())
+    if service is None:
+        dashboard.restore(core.registry)
     server = tools(core)
     transport = server.streamable_http_app()
 
@@ -149,7 +154,9 @@ def create_app(service: Service | None = None) -> FastAPI:
     ) -> Status:
         if confirm != repository:
             raise Failure(400, "confirmation_required")
-        return manage(token, repository, "delete")
+        result = manage(token, repository, "delete")
+        dashboard.remove(core.registry, repository)
+        return result
 
     @app.post(BASE + "/search")
     async def search(repository: Alias, payload: Search, token: Key) -> Result:
@@ -167,4 +174,9 @@ def create_app(service: Service | None = None) -> FastAPI:
     async def context(repository: Alias, payload: FileQuery, token: Key) -> Result:
         return await core.read(token, repository, payload)
 
+    dashboard.mount(app, core)
+    if Path("frontend/dist/index.html").exists():
+        app.mount(
+            "/", StaticFiles(directory="frontend/dist", html=True), name="dashboard"
+        )
     return app

@@ -59,13 +59,21 @@ def fetch(host: str, path: str) -> bytes:
         conn.close()
 
 
-def remote(url: str) -> tuple[Repository, Entries]:
+def remote(
+    url: str, branch: str | None = None, revision: str | None = None
+) -> tuple[Repository, Entries]:
     slug = github(url)
     base = "/repos/" + slug
-    branch = json.loads(fetch("api.github.com", base))["default_branch"]
-    sha = json.loads(
-        fetch("api.github.com", base + "/commits/" + quote(branch, safe=""))
-    )["sha"]
+    if not branch and not revision:
+        branch = str(json.loads(fetch("api.github.com", base))["default_branch"])
+    if branch and any(p in ("", ".", "..") for p in branch.split("/")):
+        raise ValueError("invalid_branch")
+    sha = (
+        revision
+        or json.loads(
+            fetch("api.github.com", base + "/branches/" + quote(branch or "", safe=""))
+        )["commit"]["sha"]
+    )
     repo = Repository(
         identity="https://github.com/" + slug.lower(), branch=branch, commit=sha
     )
@@ -120,7 +128,7 @@ def git_command(root: Path) -> tuple[list[str], dict[str, str]]:
     return cmd, env
 
 
-def local(root: Path) -> tuple[Repository, Entries]:
+def local(root: Path, revision: str | None = None) -> tuple[Repository, Entries]:
     cmd, env = git_command(root)
 
     def run(*args: str, stdin: bytes = b"") -> bytes:
@@ -134,7 +142,13 @@ def local(root: Path) -> tuple[Repository, Entries]:
         ).stdout
 
     ref = run("rev-parse", "--abbrev-ref", "HEAD").decode().strip()
-    sha = run("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    sha = (
+        run("rev-parse", "--verify", (revision or "HEAD") + "^{commit}")
+        .decode()
+        .strip()
+    )
+    if revision:
+        ref = "HEAD"
     repo = Repository(
         identity=root.resolve().as_uri(),
         branch=None if ref == "HEAD" else ref,
@@ -171,11 +185,15 @@ def local(root: Path) -> tuple[Repository, Entries]:
     return repo, entries
 
 
-def snapshot(source: str) -> tuple[Repository, Entries]:
+def snapshot(
+    source: str, branch: str | None = None, revision: str | None = None
+) -> tuple[Repository, Entries]:
+    if revision and not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision):
+        raise ValueError("invalid_revision")
     if "://" in source:
-        return remote(source)
+        return remote(source, branch, revision)
     if source.startswith(("\\", "//", "git@")) or (
         ":" in source and not re.match(r"^[A-Za-z]:[\\/]", source)
     ):
         raise ValueError("invalid_source")
-    return local(Path(source))
+    return local(Path(source), revision)

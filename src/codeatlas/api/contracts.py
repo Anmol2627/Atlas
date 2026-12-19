@@ -37,6 +37,8 @@ class Snapshot(Contract):
 
 
 class Search(Snapshot):
+    mode: Literal["dense", "sparse", "hybrid", "graph", "exact"] = "hybrid"
+    language: Literal["python", "javascript", "typescript", "tsx"] | None = None
     query: Text
     limit: Limit = 5
     offset: Offset = 0

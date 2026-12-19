@@ -210,6 +210,42 @@ def test_live(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
             assert api.post(BASE + "/query", json={"query": "Who calls cost?"}).json()[
                 "evidence"
             ]["citations"]
+            workspace = api.get("/v1/workspace").json()
+            (row,) = workspace["repositories"]
+            assert (
+                row["files"] == 3
+                and row["symbols"] == 4
+                and row["history"][0]["commit"] == sha
+            )
+            assert row["activity"][0]["status"] == "finished"
+            assert (
+                api.post(
+                    "/v1/repositories", json={"url": "https://github.com/example/demo"}
+                ).status_code
+                == 403
+            )
+            assert (
+                api.post(BASE + "/sync", json={"commit": "1" * 40}).status_code == 422
+            )
+            for mode in ["exact", "sparse", "dense", "hybrid", "graph"]:
+                res = api.post(
+                    BASE + "/search",
+                    json={
+                        "query": "cost",
+                        "mode": mode,
+                        "language": "python",
+                        "path": "core.py",
+                    },
+                )
+                assert res.status_code == 200 and res.json()["items"], mode
+                assert all(hit["path"] == "core.py" for hit in res.json()["items"])
+            events = [
+                json.loads(line)
+                for line in api.post(
+                    BASE + "/stream", json={"query": "Who calls cost?"}
+                ).iter_lines()
+            ]
+            assert events[0]["result"]["evidence"]["citations"] and events[-1]["done"]
             asyncio.run(stdio(sha))
             asyncio.run(http(sha, token))
         finally:

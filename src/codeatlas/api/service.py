@@ -11,8 +11,8 @@ import tiktoken
 
 from codeatlas.graph.store import Store
 from codeatlas.ingestion.models import Repository
-from codeatlas.retrieval.adaptive import Adaptive, GraphRetriever
-from codeatlas.retrieval.engines import Dense, Filters, Hybrid, Lexical, scroll
+from codeatlas.retrieval.adaptive import RULES, Adaptive, GraphRetriever, Plan, route
+from codeatlas.retrieval.engines import Dense, Filters, Hybrid, Lexical, fuse, scroll
 from codeatlas.retrieval.optimized import configured, open_store
 from codeatlas.sync import jobs
 from codeatlas.sync.index import identity
@@ -147,7 +147,7 @@ class Service:
             )
 
     def ready(self) -> bool:
-        if not self.registry.grants or not self.registry.repositories:
+        if not self.registry.grants:
             return False
         with jobs.service() as index:
             index.driver.verify_connectivity()
@@ -232,13 +232,47 @@ class Service:
                 repository=key,
                 commit=sha,
                 path=query.path if isinstance(query, Search) else None,
+                language=query.language if isinstance(query, Search) else None,
             )
             with jobs.service() as index:
                 docs = list(scroll(index.vectors, name, filters))
-                dense = Dense(open_store(index.vectors, model(), name))
-                hybrid = Hybrid(dense, Lexical(docs), 100, 100)
+                mode = query.mode if isinstance(query, Search) else "hybrid"
+                if mode in ("sparse", "exact"):
+                    hits = Lexical(
+                        docs, "symbol" if mode == "exact" else "bm25"
+                    ).search(query.query, 100, filters)
+                else:
+                    dense = Dense(open_store(index.vectors, model(), name))
+                    hybrid = Hybrid(dense, Lexical(docs), 100, 100)
+                    if isinstance(query, Search):
+                        hits = (dense if mode == "dense" else hybrid).search(
+                            query.query, 100, filters
+                        )
+                        if mode == "graph":
+                            plan = route(query.query)
+                            if plan.modes[0] not in RULES:
+                                plan = Plan(
+                                    query.query,
+                                    ("callers", "callees", "dependencies"),
+                                    (query.query,),
+                                )
+                            graph = GraphRetriever(
+                                Store(
+                                    index.driver,
+                                    Repository(identity=key, commit=sha, branch=None),
+                                ),
+                                docs,
+                                filters,
+                            )
+                            hits = fuse(
+                                {
+                                    "hybrid": hits,
+                                    "graph": graph.expand(plan, hits, 100),
+                                },
+                                100,
+                                filters=filters,
+                            )
                 if isinstance(query, Search):
-                    hits = hybrid.search(query.query, 101, filters)
                     items = [
                         Item(
                             path=h.document.metadata["path"],
