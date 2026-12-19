@@ -50,8 +50,22 @@ def output(result: Outcome, chat: LangChainChat, generate: bool, stream: bool) -
 
 
 def run(args: argparse.Namespace) -> None:
+    if args.collection == "current":
+        from codeatlas.sync.index import published
+        from codeatlas.sync.jobs import required
+
+        identity = required("ATLAS_SYNC_REPOSITORY")
+        with published(required("CODEATLAS_DATABASE_URL"), identity) as (sha, name):
+            resolved = argparse.Namespace(**vars(args))
+            resolved.collection = name
+            search(resolved, identity, sha)
+        return
     identity = os.getenv("ATLAS_GRAPH_REPOSITORY", "")
     revision = os.getenv("ATLAS_GRAPH_COMMIT", "")
+    search(args, identity, revision)
+
+
+def search(args: argparse.Namespace, identity: str, revision: str) -> None:
     if not identity or not revision:
         raise ValueError(
             "Set ATLAS_GRAPH_REPOSITORY and ATLAS_GRAPH_COMMIT to the authorized snapshot"

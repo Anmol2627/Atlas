@@ -11,6 +11,17 @@ def main() -> None:
     from codeatlas.graph.command import options
 
     options(commands.add_parser("graph"))
+    sync = commands.add_parser("sync")
+    sync.add_argument("source")
+    sync.add_argument("--full", action="store_true")
+    sync.add_argument("--enqueue", action="store_true")
+    job = commands.add_parser("job")
+    job.add_argument("job_id")
+    job.add_argument("--cancel", action="store_true")
+    commands.add_parser("worker")
+    delete = commands.add_parser("delete-index")
+    delete.add_argument("source")
+    delete.add_argument("--confirm-repository", required=True)
     adaptive = commands.add_parser("adaptive")
     adaptive.add_argument("collection")
     adaptive.add_argument("question")
@@ -65,6 +76,14 @@ def main() -> None:
     ingest_parser.add_argument("source")
     ingest_parser.add_argument("--dry-run", action="store_true", help="Skip PostgreSQL")
     args = parser.parse_args()
+    if args.cmd in {"sync", "worker", "job", "delete-index"}:
+        from codeatlas.sync.command import dispatch
+
+        try:
+            dispatch(args)
+        except ValueError as exc:
+            parser.error(str(exc))
+        return
     if args.cmd == "adaptive":
         from codeatlas.retrieval.adaptive_command import run as run_adaptive
 

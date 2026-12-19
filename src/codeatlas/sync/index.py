@@ -36,7 +36,8 @@ def setup(db: DB) -> None:
     db.execute("""CREATE TABLE IF NOT EXISTS atlas_versions(
         collection text PRIMARY KEY, repo text NOT NULL, sha text NOT NULL)""")
     db.execute("""CREATE TABLE IF NOT EXISTS atlas_jobs(
-        id text PRIMARY KEY,repo text NOT NULL,delivery text NOT NULL, UNIQUE(repo,delivery))""")
+        id text PRIMARY KEY,repo text NOT NULL,delivery text NOT NULL,
+        submitted boolean NOT NULL DEFAULT false, UNIQUE(repo,delivery))""")
 
 
 @contextmanager
@@ -44,7 +45,9 @@ def writer(dsn: str, key: str) -> Iterator[DB]:
     with psycopg.connect(dsn, autocommit=True, connect_timeout=5) as db:
         db.execute("SET lock_timeout='30s'")
         db.execute("SELECT pg_advisory_lock(hashtextextended(%s,0))", (key,))
-        setup(db)
+        with db.transaction():
+            db.execute("SELECT pg_advisory_xact_lock(588070846)")
+            setup(db)
         yield db
 
 
@@ -192,6 +195,9 @@ class Index:
     def delete(self, source: str, remove_job: Callable[[str], None]) -> None:
         key = identity(source)
         with writer(self.dsn, key) as db:
+            db.execute(
+                "SELECT pg_advisory_lock(hashtextextended(%s,0))", ("delivery:" + key,)
+            )
             db.execute("DELETE FROM atlas_heads WHERE repo=%s", (key,))
             self.collect(db, key)
             table = db.execute("SELECT to_regclass('codeatlas_snapshots')").fetchone()

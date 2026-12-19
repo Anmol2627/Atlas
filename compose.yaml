@@ -1,4 +1,12 @@
 services:
+  redis:
+    profiles: ["sync"]
+    image: redis:7.4.7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - queue:/data
   neo4j:
     image: neo4j:5.26.20-community
     profiles: ["graph"]
@@ -30,6 +38,7 @@ services:
     volumes:
       - qdrant:/qdrant/storage
 volumes:
+  queue: {}
   graph: {}
   metadata: {}
   qdrant: {}

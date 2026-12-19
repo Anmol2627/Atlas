@@ -60,7 +60,7 @@ def test_relink_and_cache() -> None:
 @pytest.mark.skipif(
     not os.getenv("ATLAS_TEST_NEO4J_URI"), reason="requires isolated Neo4j"
 )
-def test_live_recovery(tmp_path: Path) -> None:
+def test_live_recovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     import subprocess
     from contextlib import closing
 
@@ -141,6 +141,26 @@ def test_live_recovery(tmp_path: Path) -> None:
             ]
             assert result["reused"] == 1
             assert index.sync(source, provider, splitter)["status"] == "unchanged"
+            import argparse
+
+            from codeatlas.retrieval import adaptive_command
+
+            observed = []
+            monkeypatch.setenv("ATLAS_SYNC_REPOSITORY", key)
+            monkeypatch.setenv("CODEATLAS_DATABASE_URL", dsn)
+            monkeypatch.setattr(
+                adaptive_command,
+                "search",
+                lambda args, identity, commit: observed.append(
+                    (args.collection, identity, commit)
+                ),
+            )
+            adaptive_command.run(argparse.Namespace(collection="current"))
+            assert observed == [(result["collection"], key, result["commit"])]
+            assert (
+                index.sync(source, provider, splitter, job_id="revoked")["status"]
+                == "revoked"
+            )
             with published(dsn, key) as (sha, name):
                 scope = Filters(repository=key, commit=sha)
                 docs = list(scroll(db, name, scope))
