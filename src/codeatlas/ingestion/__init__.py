@@ -6,15 +6,21 @@ from pathlib import Path
 from langchain_core.document_loaders import BaseLoader
 from langchain_core.documents import Document
 
+from codeatlas.safety import NAMES, linked, member, sensitive
+
 SKIP = {"node_modules", "dist", "build", "venv", "vendor", "__pycache__"}
 LIMIT = 512_000
 
 
 def sources(root: Path) -> Iterator[tuple[str, str]]:
-    if not root.is_dir() or root.is_symlink() or root.is_junction():
+    if not root.is_dir() or linked(root):
         raise ValueError("Expected a local directory without links")
     root = root.resolve()
+    count = total = 0
     for folder, dirs, files in root.walk():
+        count += len(files) + len(dirs)
+        if count > 10000:
+            raise ValueError("file_limit")
         dirs[:] = sorted(
             d
             for d in dirs
@@ -25,6 +31,9 @@ def sources(root: Path) -> Iterator[tuple[str, str]]:
         )
         for name in sorted(files):
             path = folder / name
+            relative = path.relative_to(root).as_posix()
+            if not member(relative) or NAMES.search(relative):
+                continue
             if name.startswith(".") or path.suffix not in {
                 ".py",
                 ".js",
@@ -42,7 +51,10 @@ def sources(root: Path) -> Iterator[tuple[str, str]]:
                     continue
                 with path.open("rb") as stream:
                     raw = stream.read(LIMIT + 1)
-                if len(raw) > LIMIT or b"\x00" in raw:
+                total += len(raw)
+                if total > 32 * 1024 * 1024:
+                    raise ValueError("snapshot_limit")
+                if len(raw) > LIMIT or b"\x00" in raw or sensitive(raw):
                     continue
                 yield (
                     path.relative_to(root).as_posix(),

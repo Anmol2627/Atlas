@@ -30,6 +30,27 @@ def identity(source: str) -> str:
 
 
 def setup(db: DB) -> None:
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS atlas_migrations(version integer PRIMARY KEY,applied timestamptz NOT NULL DEFAULT now())"
+    )
+    versions = {r[0] for r in db.execute("SELECT version FROM atlas_migrations")}
+    if versions - {1, 2}:
+        raise RuntimeError("unsupported schema")
+    if 1 not in versions:
+        initial(db)
+        db.execute("INSERT INTO atlas_migrations(version) VALUES (1)")
+    if 2 not in versions:
+        db.execute("CREATE INDEX IF NOT EXISTS atlas_jobs_repo ON atlas_jobs(repo)")
+        db.execute(
+            "CREATE INDEX IF NOT EXISTS atlas_versions_repo ON atlas_versions(repo)"
+        )
+        db.execute(
+            "CREATE INDEX IF NOT EXISTS atlas_history_recent ON atlas_history(repo,published DESC)"
+        )
+        db.execute("INSERT INTO atlas_migrations(version) VALUES (2)")
+
+
+def initial(db: DB) -> None:
     db.execute("""CREATE TABLE IF NOT EXISTS atlas_heads(
         repo text PRIMARY KEY, sha text NOT NULL, collection text UNIQUE NOT NULL,
         manifest bytea NOT NULL)""")

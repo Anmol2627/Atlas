@@ -203,7 +203,10 @@ def main() -> None:
     service = Service(settings())
     token = os.getenv("ATLAS_CLIENT_KEY", "")
     service.registry.authenticate(token)
-    tools(service, token).run(transport="stdio")
+    try:
+        tools(service, token).run(transport="stdio")
+    finally:
+        service.close()
 
 
 if __name__ == "__main__":

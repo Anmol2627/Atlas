@@ -14,6 +14,8 @@ import zipfile
 from pathlib import Path
 from urllib.parse import quote
 
+from codeatlas.safety import linked, member
+
 from . import LIMIT
 from .models import Repository
 
@@ -28,7 +30,10 @@ def github(url: str) -> str:
     )
     if not match or match[2].removesuffix(".git") in {"", ".", ".."}:
         raise ValueError("invalid_github_url")
-    return match[1] + "/" + match[2].removesuffix(".git")
+    slug = match[2].removesuffix(".git")
+    if len(slug) > 100 or slug.endswith(".") or match[1].endswith("-"):
+        raise ValueError("invalid_github_url")
+    return match[1] + "/" + slug
 
 
 def fetch(host: str, path: str) -> bytes:
@@ -37,7 +42,13 @@ def fetch(host: str, path: str) -> bytes:
     # Connect to the validated IPv4 address, retaining TLS hostname verification.
     ip = socket.gethostbyname(host)
     address = ipaddress.IPv4Address(ip)
-    if not address.is_global or address.is_multicast:
+    if (
+        not address.is_global
+        or address.is_multicast
+        or address.is_reserved
+        or address.is_loopback
+        or address.is_link_local
+    ):
         raise ValueError("unsafe_address")
     conn = http.client.HTTPSConnection(host, timeout=25)
     try:
@@ -90,7 +101,9 @@ def remote(
                 continue
             path = info.filename.partition("/")[2]
             if (
-                "\\" in path
+                not member(info.filename)
+                or not member(path)
+                or info.flag_bits & 1
                 or any(p in {"", ".", ".."} for p in path.split("/"))
                 or path in entries
             ):
@@ -99,15 +112,31 @@ def remote(
     return repo, entries
 
 
+def raise_io(exc: OSError) -> None:
+    raise exc
+
+
 def git_command(root: Path) -> tuple[list[str], dict[str, str]]:
-    if (
-        not root.is_dir()
-        or not (root / ".git").is_dir()
-        or root.is_symlink()
-        or root.is_junction()
-    ):
+    if not root.is_dir() or not (root / ".git").is_dir() or linked(root / ".git"):
         raise ValueError("expected_local_git_root")
-    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+    metadata = root / ".git"
+    if (metadata / "objects/info/alternates").exists() or (
+        metadata / "commondir"
+    ).exists():
+        raise ValueError("external_git_storage")
+    count = 0
+    for folder, dirs, files in metadata.walk(on_error=raise_io):
+        count += len(dirs) + len(files)
+        if count > 100000 or any(
+            (folder / n).is_symlink() or (folder / n).is_junction()
+            for n in dirs + files
+        ):
+            raise ValueError("unsafe_git_storage")
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if k.upper() in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LANG"}
+    }
     env.update(
         GIT_CONFIG_NOSYSTEM="1",
         GIT_CONFIG_GLOBAL=os.devnull,
@@ -121,6 +150,10 @@ def git_command(root: Path) -> tuple[list[str], dict[str, str]]:
         "--no-lazy-fetch",
         "-c",
         "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=" + os.devnull,
+        "-c",
+        "protocol.allow=never",
         "-C",
         str(root.resolve()),
     ]
@@ -166,6 +199,8 @@ def local(root: Path, revision: str | None = None) -> tuple[Repository, Entries]
         if kind != b"blob" or mode == b"120000":
             continue
         path = raw_path.decode()
+        if not member(path):
+            raise ValueError("unsafe_path")
         if int(size) > LIMIT:
             entries[path] = None
             continue

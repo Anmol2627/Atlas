@@ -10,3 +10,6 @@ __pycache__/
 dist/
 .uv-cache/
 node_modules/
+.coverage*
+htmlcov/
+.phase11.env

@@ -2,22 +2,26 @@
 
 import asyncio
 import os
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack, contextmanager
 from functools import lru_cache
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock, local
 
 import psycopg
 import tiktoken
 
 from codeatlas.graph.store import Store
 from codeatlas.ingestion.models import Repository
+from codeatlas.ops import READ
 from codeatlas.retrieval.adaptive import RULES, Adaptive, GraphRetriever, Plan, route
 from codeatlas.retrieval.engines import Dense, Filters, Hybrid, Lexical, fuse, scroll
 from codeatlas.retrieval.optimized import configured, open_store
 from codeatlas.sync import jobs
-from codeatlas.sync.index import identity
+from codeatlas.sync.index import DB, Index, identity
 from codeatlas.sync.plan import Manifest
 
+from . import cache
 from .access import Registry
 from .contracts import (
     Failure,
@@ -31,8 +35,7 @@ from .contracts import (
 )
 
 MAX_RESULT = 32768
-POOL = ThreadPoolExecutor(max_workers=4)
-SLOTS = BoundedSemaphore(8)
+
 model = lru_cache(maxsize=1)(configured)
 
 
@@ -91,6 +94,41 @@ type Read = Search | FileQuery | GraphQuery | Question
 class Service:
     def __init__(self, registry: Registry, timeout: float = 45):
         self.registry, self.timeout = registry, timeout
+        self.pool = ThreadPoolExecutor(max_workers=4)
+        self.slots = BoundedSemaphore(64)
+        self.resources = ExitStack()
+        self.lock = Lock()
+        self.clients: Index | None = None
+        self.local = local()
+
+    def close(self) -> None:
+        self.pool.shutdown(wait=True, cancel_futures=True)
+        self.resources.close()
+
+    @contextmanager
+    def storage(self) -> Iterator[Index]:
+        # Qdrant HTTP and the Neo4j driver own thread-safe connection pools.
+        with self.lock:
+            if self.clients is None:
+                self.clients = self.resources.enter_context(jobs.service())
+            index = self.clients
+        yield index
+
+    @contextmanager
+    def connection(self, dsn: str) -> Iterator[DB]:
+        # A read worker owns its connection. Never share a transaction across callers.
+        db: DB | None = getattr(self.local, "connection", None)
+        if db is None or db.closed:
+            db = psycopg.connect(dsn, connect_timeout=5, autocommit=True)
+            self.local.connection = db
+            with self.lock:
+                self.resources.callback(db.close)
+        try:
+            with db.transaction():
+                yield db
+        except psycopg.OperationalError:
+            db.close()
+            raise
 
     def manage(
         self, token: str, alias: str, action: str, job_id: str | None = None
@@ -158,10 +196,17 @@ class Service:
 
     async def read(self, token: str, alias: str, query: Read) -> Result:
         source = self.registry.authorize(token, alias)
-        if not SLOTS.acquire(blocking=False):
+        if not self.slots.acquire(blocking=False):
             raise Failure(503, "busy")
-        future = POOL.submit(self._read, identity(source), alias, query)
-        future.add_done_callback(lambda _: SLOTS.release())
+
+        def measured() -> Result:
+            with READ.labels(
+                query.mode if isinstance(query, Search) else type(query).__name__
+            ).time():
+                return self._read(identity(source), alias, query)
+
+        future = self.pool.submit(measured)
+        future.add_done_callback(lambda _: self.slots.release())
         try:
             result = await asyncio.wait_for(
                 asyncio.wrap_future(future), timeout=self.timeout
@@ -178,7 +223,7 @@ class Service:
 
     def _read(self, key: str, alias: str, query: Read) -> Result:
         dsn = jobs.required("CODEATLAS_DATABASE_URL")
-        with psycopg.connect(dsn, connect_timeout=5) as db:
+        with self.connection(dsn) as db:
             db.execute("SET LOCAL statement_timeout='10s'")
             tables = db.execute("SELECT to_regclass('atlas_heads')").fetchone()
             if not tables or not tables[0]:
@@ -224,18 +269,28 @@ class Service:
                             )
                         ],
                     )
-                with jobs.service() as index:
+                with self.storage() as index:
                     return graph_page(
                         Store(index.driver, manifest.repo), query, alias, sha, manifest
                     )
+            address = ""
+            if isinstance(query, Search):
+                address = cache.address(key, alias, sha, name, query)
+                cached = cache.get(address, alias, sha)
+                if cached is not None:
+                    return cached
             filters = Filters(
                 repository=key,
                 commit=sha,
                 path=query.path if isinstance(query, Search) else None,
                 language=query.language if isinstance(query, Search) else None,
             )
-            with jobs.service() as index:
-                docs = list(scroll(index.vectors, name, filters))
+            with self.storage() as index:
+                docs = (
+                    []
+                    if isinstance(query, Search) and query.mode == "dense"
+                    else list(scroll(index.vectors, name, filters))
+                )
                 mode = query.mode if isinstance(query, Search) else "hybrid"
                 if mode in ("sparse", "exact"):
                     hits = Lexical(
@@ -284,7 +339,9 @@ class Service:
                         )
                         for h in hits
                     ]
-                    return safe_page(alias, sha, items[:100], query.offset, query.limit)
+                    page = safe_page(alias, sha, items[:100], query.offset, query.limit)
+                    cache.put(address, page)
+                    return page
                 repo = Repository(identity=key, commit=sha, branch=None)
                 graph = GraphRetriever(Store(index.driver, repo), docs, filters)
                 outcome = Adaptive(hybrid, docs, filters, graph).run(

@@ -4,6 +4,7 @@ import os
 from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
+from time import monotonic
 from typing import Any
 from uuid import uuid4
 
@@ -15,6 +16,7 @@ from rq.serializers import JSONSerializer
 from codeatlas.chunking.strategies import CodeChunker
 from codeatlas.embeddings import MODEL, REVISION
 from codeatlas.embeddings.providers import Provider
+from codeatlas.ops import INDEX, REQUEST, event
 from codeatlas.retrieval import connect
 
 from .index import Index, identity, writer
@@ -94,6 +96,9 @@ def run_job(
         job.meta["stage"] = stage
         job.save_meta()  # type: ignore[no-untyped-call]
 
+    start = monotonic()
+    ctx = REQUEST.set(job.meta.get("request_id") or job.id)
+    outcome = "failed"
     try:
         progress("loading")
         result = (
@@ -101,8 +106,15 @@ def run_job(
             if branch or revision
             else execute(source, full, progress, job.id)
         )
+        outcome = "success"
     except Cancelled:
         result = {"status": "cancelled"}
+        outcome = "cancelled"
+    finally:
+        elapsed = monotonic() - start
+        INDEX.labels(outcome).observe(elapsed)
+        event("index", outcome, elapsed)
+        REQUEST.reset(ctx)
     job.meta["stage"] = result["status"]
     job.save_meta()  # type: ignore[no-untyped-call]
     return result
@@ -147,7 +159,7 @@ def submit(
                 retry=Retry(max=2),
                 result_ttl=86400,
                 failure_ttl=86400,
-                meta={"stage": "queued"},
+                meta={"stage": "queued", "request_id": REQUEST.get()},
             )
         db.execute("UPDATE atlas_jobs SET submitted=true WHERE id=%s", (jid,))
         return str(jid)

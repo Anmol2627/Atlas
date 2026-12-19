@@ -1,6 +1,7 @@
 """Loopback REST and stateless authenticated Streamable HTTP."""
 
 import asyncio
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -8,12 +9,16 @@ from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.security import APIKeyHeader
 from fastapi.staticfiles import StaticFiles
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from starlette.datastructures import Headers
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Receive, Scope, Send
+
+from codeatlas.ops import DEPTH, Boundary, configure_logs
+from codeatlas.sync import jobs
 
 from . import dashboard
 from .access import settings
@@ -73,6 +78,8 @@ BASE = "/v1/repositories/{repository}"
 
 
 def create_app(service: Service | None = None) -> FastAPI:
+    if os.getenv("ATLAS_LOG_JSON", "true") == "true" and service is None:
+        configure_logs()
     core = service or Service(settings())
     if service is None:
         dashboard.restore(core.registry)
@@ -81,18 +88,34 @@ def create_app(service: Service | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        async with server.session_manager.run():
-            yield
+        try:
+            async with server.session_manager.run():
+                yield
+        finally:
+            await asyncio.to_thread(core.close)
 
     app = FastAPI(
         title="CodeAtlas",
         version="1.0.0",
         lifespan=lifespan,
         responses={
-            n: {"model": Error} for n in (400, 401, 403, 404, 409, 413, 422, 503, 504)
+            n: {"model": Error}
+            for n in (400, 401, 403, 404, 409, 413, 422, 429, 503, 504)
         },
     )
     app.state.service = core
+    app.add_middleware(Boundary, core=core)
+
+    @app.get("/metrics", include_in_schema=False)
+    def metrics() -> Response:
+        try:
+            DEPTH.set(jobs.queue().count)
+        except Exception:
+            DEPTH.set(-1)
+        return Response(
+            generate_latest(), headers={"Content-Type": CONTENT_TYPE_LATEST}
+        )
+
     app.mount("/mcp", Protected(transport, core))
 
     @app.exception_handler(Failure)

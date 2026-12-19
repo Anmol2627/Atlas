@@ -8,6 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from codeatlas.safety import linked
 from codeatlas.sync.index import identity
 
 from .contracts import Alias, Failure
@@ -36,7 +37,10 @@ class Registry(BaseModel):
             or levels[roles[alias]] < levels[role]
         ):
             raise Failure(403, "repository_forbidden")
-        return self.repositories[alias]
+        source = self.repositories[alias]
+        if not source.startswith("https://") and linked(Path(source)):
+            raise Failure(403, "unsafe_repository")
+        return source
 
 
 def settings() -> Registry:
@@ -50,6 +54,10 @@ def settings() -> Registry:
         seen = set()
         for source in registry.repositories.values():
             if not (source.startswith("https://") or Path(source).is_absolute()):
+                raise ValueError
+            if not source.startswith("https://") and (
+                source.startswith(("//", "\\")) or linked(Path(source))
+            ):
                 raise ValueError
             key = identity(source)
             if key in seen:

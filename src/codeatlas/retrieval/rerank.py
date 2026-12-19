@@ -11,6 +11,8 @@ from typing import Any, Protocol
 from langchain_core.documents import Document
 from pydantic import BaseModel
 
+from codeatlas.ops import RANK
+
 from .engines import SearchResult
 
 MODEL = "BAAI/bge-reranker-v2-m3"
@@ -113,7 +115,8 @@ def rank(
     if not original or reranker is None:
         return Ranking(items=original)
     try:
-        scores = reranker.score(query, [h.document for h in candidates])
+        with RANK.time():
+            scores = reranker.score(query, [h.document for h in candidates])
         if len(scores) != len(original) or not all(isfinite(s) for s in scores):
             raise ValueError("invalid reranker output")
         order = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)

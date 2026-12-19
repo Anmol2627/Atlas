@@ -10,7 +10,9 @@ from langchain_core.documents import Document
 from pathspec import GitIgnoreSpec
 from psycopg.types.json import Jsonb
 
-from . import SKIP
+from codeatlas.safety import member, sensitive
+
+from . import LIMIT, SKIP
 from .models import Issue, LanguageName, Report, Repository, SourceFile
 from .parser import parse
 from .snapshot import Entries
@@ -55,10 +57,23 @@ class SnapshotLoader(BaseLoader):
 
     def lazy_load(self) -> Iterator[Document]:
         rules = {}
+        if (
+            len(self.entries) > 10000
+            or sum(len(raw or b"") for raw in self.entries.values()) > 32 * 1024 * 1024
+        ):
+            raise ValueError("snapshot_limit")
+        patterns = 0
         for path, raw in self.entries.items():
+            if not member(path):
+                raise ValueError("unsafe_path")
             if path.split("/")[-1] == ".gitignore":
                 if raw is None:
                     raise ValueError("ignore_file_too_large")
+                patterns += raw.count(b"\n") + 1
+                if patterns > 4096 or any(
+                    len(line) > 1024 for line in raw.splitlines()
+                ):
+                    raise ValueError("ignore_limit")
                 rules[path.rpartition("/")[0]] = GitIgnoreSpec.from_lines(
                     raw.decode("utf-8-sig").splitlines()
                 )
@@ -92,7 +107,7 @@ class SnapshotLoader(BaseLoader):
                 "env.js",
             }:
                 reason = "sensitive"
-            elif raw is None:
+            elif raw is None or len(raw) > LIMIT:
                 reason = "large"
             elif ignored(path, rules):
                 reason = "ignored"
@@ -102,9 +117,7 @@ class SnapshotLoader(BaseLoader):
                 (".min.js", ".bundle.js", ".generated.ts", ".generated.js", "_pb2.py")
             ) or GENERATED.search(raw[:512]):
                 reason = "generated"
-            elif b"PRIVATE KEY-----" in raw or re.search(
-                rb"(?:ghp_|github_pat_|AKIA)[A-Za-z0-9_]{16,}", raw
-            ):
+            elif sensitive(raw):
                 reason = "sensitive"
             else:
                 try:

@@ -108,7 +108,11 @@ def changes(
 
 def configuration(provider: Provider, chunker: CodeChunker) -> str:
     return digest(
-        "sync-v2", provider.namespace, chunker.strategy, chunker.size, chunker.stride
+        "sync-v3-secret-policy",
+        provider.namespace,
+        chunker.strategy,
+        chunker.size,
+        chunker.stride,
     )
 
 
