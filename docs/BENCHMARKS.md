@@ -1,5 +1,23 @@
 # Phase 1 retrieval baseline
 
+## Phase 8 • Controlled synchronization
+
+[Raw results](../benchmarks/results/incremental.json) and [workload generator](../benchmarks/incremental.py). Windows, CPU MiniLM batch 16, 100 generated Python files in a separate local Git history, 300 AST chunks, temporary PostgreSQL via pgserver, persistent embedded Qdrant and an isolated local Neo4j 5.26.20 server. No generated source was executed. Each file imports another file and contains two functions. Each edit changes one numeric constant in one function. Rates refer to changed files, not changed chunks.
+
+| Changed files | Full seconds | Incremental seconds | Speedup | Parsed | Newly embedded | Reused | Equivalent |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1% | 7.906 | 6.301 | 1.25× | 1 | 1 | 299/300 (99.67%) | yes |
+| 5% | 8.257 | 7.220 | 1.14× | 5 | 5 | 295/300 (98.33%) | yes |
+| 10% | 8.592 | 5.807 | 1.48× | 10 | 10 | 290/300 (96.67%) | yes |
+
+One initial full build warmed the process. For each successive commit, run incremental first, read back persisted data and force a fresh full computation at that SHA. No persistent provider cache participates. Timings cover sync including snapshot, manifest, graph resolution, database writes, publication and collection of retired versions. Model loading, queue delay, Git commit creation and equivalence assertions are excluded. The full arm reuses a graph scope at the same SHA. The incremental arm transitions between different scopes. This is one ordered pair per rate with warm services. System activity and differing cleanup costs can affect timing. No monotonic latency trend or production percentile can be inferred.
+
+The check compares the full ordered Qdrant payloads including text, terms, commit and citations, Neo4j node properties plus directed edge types, targets and confidence, and numerical vectors with absolute and relative tolerance 1e-5. The maximum absolute vector difference was below 8.2e-8. The workload verifies stored index equivalence for these edits. The test suite separately covers adds, renames, deletions, failed publication, config changes, relinking and idempotence. There is no evidence of 5× overall acceleration. This project target remains open.
+
+To reproduce use the locked dev environment and point ATLAS_TEST_NEO4J_URI and ATLAS_TEST_NEO4J_PASSWORD at a disposable Neo4j instance in the process environment. Ensure pinned MiniLM is available. Run `uv run python benchmarks/incremental.py` from the project root. The script creates a unique generated repository under ignored data/ and only removes the managed index it created. Repeated runs leave temporary workspace files. Reproduce the tests with `uv run pytest -q` using the same Neo4j settings.
+
+**Verification** — 60 passed in 70.21 s with one Starlette test-client AnyIO deprecation warning. Ruff lint passed, 58 files passed formatting excluding the frozen corpus and mypy checked 46 files. The real PostgreSQL, Neo4j and embedded Qdrant tests ran. FastAPI requests used TestClient. RQ ran against fakeredis with a simulated indexing failure followed by success. Live Redis, Docker Compose, public GitHub delivery and server-mode Qdrant synchronization were not tested on this host.
+
 ## Phase 7 • Matched retrieval ablation
 
 The [20 development questions](../benchmarks/adaptive.txt) have source-file labels checked against CodeAtlas commit c76ad293a7f19933e49d21697549e15160acc1b9. The pool builder reads 22 Python files from src/codeatlas as Git blobs. It creates 141 fixed and 223 AST chunks. Frozen source, exact in-memory Qdrant, CPU MiniLM and identical questions across arms. Each query has one or more relevant files. Duplicated files consume a rank slot and receive credit only once. Macro averages use the first five **chunks**. Complete means every labeled file occurred. These labels do not check whether the selected lines fully answer the question.

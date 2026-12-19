@@ -1,5 +1,21 @@
 # CodeAtlas learning log
 
+## Phase 8 • Keeping a coding agent on one revision
+
+A full index repeats every parse and embedding. An incremental index compares two snapshots and reuses matching content. Git tracks content, so rename detection uses similarity. CodeAtlas hashes file bytes with language for parsing and hashes exact chunk text with configuration for embeddings. A model or chunking change invalidates the corresponding reuse. A pure rename changes the citation even if the vector is identical.
+
+An idempotent job can run again without publishing duplicate results. A webhook may be delivered twice or a worker can fail after committing a write. A durable job ID and a commit/configuration check serve different purposes. The first deduplicates a delivery. The second handles repeated requests to index the same revision.
+
+Eventual consistency means readers can see commit A while B is being prepared. Atomic publication means each managed read sees one complete version. This matters when DevAgent plans a change. A stale function signature could lead it to add a broken call or edit a line that now belongs to a different class. The agent should compare its working HEAD against the cited SHA before acting.
+
+**Exercise** In a disposable Git project index three small files. Rename one, remove a second, change the third and commit. Predict the change list and cache counts, then compare sync output. Run it again without another commit. Find the failure injection in tests/test_sync.py and explain why the old head remains readable.
+
+**Interview practice**
+
+1. How can 99% embedding reuse produce less than 2× total speedup?
+2. If an imported function is deleted, why reconsider an unchanged caller?
+3. What should a worker do when it crashes after publication but before recording success?
+
 ## Phase 7 • Ask two separate questions
 
 **Did retrieval find the right source?** Naive RAG embeds a question and finds nearby text. Advanced retrieval can route an identifier to a symbol index or follow incoming CALLS from parse. One hop finds a direct caller. A second can reach its caller. Multi-hop paths help when names differ, but inferred links introduce uncertainty and high fan-out can crowd out source evidence.

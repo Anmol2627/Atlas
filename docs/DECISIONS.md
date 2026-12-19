@@ -1,5 +1,13 @@
 # Phase 1 decisions
 
+## Phase 8 • Reuse computation, publish complete versions
+
+Store scoped manifests and one authoritative head in PostgreSQL. Staged immutable vector collections simplify deleted-file handling and rollback. In-place mutation has lower possible write cost but could mix citations from different commits during an update. Per-file cached syntax facts avoid executing source or reparsing unchanged content. Re-resolving graph targets covers callers affected by changes to other files. Keep LangChain SnapshotLoader, Document, embeddings, Qdrant reads and generation. Direct Qdrant upserts accept previously computed vectors without re-embedding unchanged code.
+
+Use [RQ workers](https://python-rq.org/docs/workers/) with JSON serialization and a dedicated trusted Redis instance. The single-process worker supports Windows development and serial execution. It does not provide process isolation for a blocked job. [GitHub signature validation](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) protects incoming push bodies. Treat pushes as invalidations and refresh the latest authorized public default branch. Local Git diffs and remote archive comparisons have different rename capabilities.
+
+The initial benchmark favors keeping the correctness-first implementation while profiling full graph replacement, manifest serialization and vector uploads separately. Do not mark the final 5× acceptance target complete.
+
 ## Phase 7 • Expand on structural intent
 
 The adaptive command defaults to scoped hybrid with deterministic graph routing. The matched graph arm improved file recall by 13.75 percentage points over hybrid for about 11.47 ms more median warm retrieval time. The small sample favors this option for structural questions. Keep unconditional query variants and BGE opt-in. The default permits one evidence-driven retry. Validate these choices again on unseen repositories before a service rollout.

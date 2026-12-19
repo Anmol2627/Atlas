@@ -1,5 +1,25 @@
 # Phase 1 architecture
 
+## Phase 8 • Publication and recovery
+
+```text
+CLI or signed GitHub push -> Redis/RQ -> repository writer lock
+    -> committed snapshot + filtering -> cache lookup -> parse changed content
+    -> resolve graph against current symbols -> embed missing chunks
+    -> durable stage record -> Qdrant collection + Neo4j snapshot
+    -> PostgreSQL head switch -> collect obsolete versions
+```
+
+Local snapshots use read-only Git plumbing and a NUL-delimited rename-aware diff. The filtered manifest is authoritative when .gitignore changes membership or history is missing. Public GitHub sources use pinned archives of the current default branch and manifest comparison. Exact-content rename inference is possible there. A rename with edits may appear as deletion plus addition. Neither path executes indexed code. Snapshot loading and hashing still inspect all files.
+
+File artifacts use SHA-256 and language, scoped by model namespace, strategy, token size, stride and sync schema revision. A schema or tokenizer behavior change requires bumping that revision or forcing --full. The model namespace includes the pinned revision. Only the prior published manifest is cached. Identical content can move to another path with fresh citation metadata. Syntax facts carry unresolved expressions. Every cycle re-resolves them against current declarations, even for unchanged callers. BM25 terms are retained per chunk and postings are rebuilt on read from the selected collection. Empty snapshots remove all source chunks.
+
+The PostgreSQL tables atlas_heads, atlas_versions and atlas_jobs track one current version per identity, durable staging intents and delivery IDs. Advisory locks serialize writers per repository. A current reader holds a shared head row lock across retrieval. A head switch waits for earlier readers. Readers may observe the previous complete commit during a job. Raw database access or direct collection names bypass this application contract. Each graph is commit-scoped. Rebuilding the same SHA replaces its deterministic graph in a Neo4j transaction. The head is atomic in PostgreSQL. No cross-database distributed transaction is assumed.
+
+A failure before the switch leaves the old head readable. The next sync collects abandoned stages. A post-switch cleanup failure leaves the new version current and cleanup retryable. A long reader can cause a writer lock timeout. Host or service loss after successful publication may require --full. For latency-sensitive deployments avoid holding current reads through slow generation. The current implementation favors a simple lease. Full manifests include source and vectors in PostgreSQL, so plan for sensitive data, memory, temporary double storage and backups. Existing snapshot size bounds still apply.
+
+Delivery handling verifies the raw body with HMAC-SHA256 before JSON parsing, accepts up to 2 MB and filters for configured public default-branch pushes. The payload never selects a checkout path. A separate delivery lock, persistent unique delivery row and RQ job ID deduplicate repeated delivery IDs. The worker reads the current HEAD after obtaining its writer lock. Active jobs check cancellation at stage and embedding-batch boundaries. Queued jobs can be cancelled. Publication already in progress may finish. Two retries and a 1,800-second RQ timeout are configured. The local SimpleWorker uses a timer on Windows. A blocked native call may delay interruption. Redis loss may require a fresh manual enqueue. A revoked job cannot publish after deletion. Disable webhook ingestion to prevent a new authorized push from indexing again.
+
 ## Phase 7 • Adaptive RAG
 
 ```text

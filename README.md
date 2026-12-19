@@ -1,5 +1,55 @@
 # CodeAtlas
 
+## Phase 8 • Synchronization on Windows
+
+Use [Docker Desktop with Linux containers](https://docs.docker.com/desktop/setup/install/windows-install/) and its WSL 2 backend for the four services. Check free space first. If WSL is missing, install it from an Administrator PowerShell with `wsl --install --no-distribution` and restart if prompted. Otherwise use `wsl --update`. Install Docker Desktop and launch it. A separate Ubuntu distro is optional. Run the remaining commands in PowerShell from a trusted project checkout.
+
+```powershell
+docker version
+docker compose version
+uv sync --locked
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+Choose separate strong passwords for POSTGRES_PASSWORD and NEO4J_PASSWORD. Generate each independently with `uv run python -c "import secrets; print(secrets.token_hex(24))"`. Set CODEATLAS_DATABASE_URL to `postgresql://codeatlas:YOUR_POSTGRES_PASSWORD@127.0.0.1:5432/codeatlas` using the same PostgreSQL password. Set QDRANT_MODE=server, QDRANT_URL=http://127.0.0.1:6333, NEO4J_URI=bolt://127.0.0.1:7687 and REDIS_URL=redis://127.0.0.1:6379/0. Reuse existing volume credentials. Never publish .env or run compose config without --quiet in shared logs. Keep the services on loopback on a trusted machine. The Redis instance holds trusted executable job references and must be isolated from untrusted clients.
+
+```powershell
+docker compose --profile sync --profile graph --profile metadata config --quiet
+docker compose --profile sync --profile graph --profile metadata up -d
+docker compose --profile sync --profile graph --profile metadata ps
+docker compose exec redis redis-cli ping
+docker compose exec postgres pg_isready -U codeatlas
+Invoke-RestMethod http://127.0.0.1:6333/readyz
+```
+
+Wait for PONG, an accepting PostgreSQL server, a ready Qdrant endpoint and Neo4j startup at http://localhost:7474. Use the same settings for reader, worker and webhook. Embedded Qdrant is suitable for one process at a time. Server mode is needed for concurrent use. Run the following against a Git checkout whose root and .git are owned by the current user. If Git rejects ownership, use a fresh owned checkout. Only committed source is indexed.
+
+```powershell
+$source = (Resolve-Path .).Path
+$env:ATLAS_SYNC_REPOSITORY = uv run python -c "from pathlib import Path;print(Path.cwd().as_uri())"
+uv run codeatlas sync $source
+uv run codeatlas adaptive current 'Who calls `parse`?'
+uv run codeatlas sync $source
+```
+
+The second sync should return unchanged unless the snapshot or configuration changed. For a public GitHub repository, use its canonical https://github.com/owner/repo URL as the source and its lowercase canonical URL as ATLAS_SYNC_REPOSITORY. This setting grants the currently published version of exactly that repository. Fixed commit grants remain separate. To repair a manually altered index, run sync with --full.
+
+### Background jobs and webhooks
+
+Run `uv run codeatlas worker` in one terminal. In the first terminal run
+
+```powershell
+$job = uv run codeatlas sync $source --enqueue | ConvertFrom-Json
+uv run codeatlas job $job.job
+```
+
+Use `uv run codeatlas job $job.job --cancel` to request cancellation. Jobs report a stage, status and result. Terminal results expire after 24 hours. Retry an exhausted job with a new manual enqueue. Set ATLAS_WEBHOOK_REPOSITORY to one public repository URL and GITHUB_WEBHOOK_SECRET to a separate random secret for optional GitHub pushes. Run `uv run uvicorn codeatlas.sync.webhook:app --env-file .env --host 127.0.0.1 --port 8000`. Configure GitHub push events as application/json with the matching secret at /webhooks/github through a separately secured HTTPS ingress. GitHub cannot reach localhost directly. Do not publish your database ports. No remote webhook is registered automatically.
+
+### Removing a managed index
+
+Disable pushes for that repository first. The explicit destructive operation is `uv run codeatlas delete-index $source --confirm-repository $env:ATLAS_SYNC_REPOSITORY`. Verify the identity before running it. This removes the managed head, per-repository manifest, registered vector versions, their graph scopes, repository snapshot metadata and registered job records. It does not delete the source checkout, models, unregistered historical baseline collections or shared legacy caches. It is safe to retry interrupted cleanup. See [consistency limits](docs/ARCHITECTURE.md) and [measured speedup](docs/BENCHMARKS.md).
+
 ## Phase 7 • Adaptive retrieval
 
 Use a trusted checkout and follow the Phase 6 setup below. Build both indexes from the same committed snapshot. In PowerShell set the trusted grant before running these commands. Use the same ATLAS_MODEL for build and search. The example assumes local Qdrant and the optional Neo4j profile.

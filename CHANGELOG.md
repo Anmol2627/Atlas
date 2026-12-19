@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 8
+
+- Added sync, worker, job, delete-index and adaptive current commands with PostgreSQL publication and recoverable version staging.
+- Added content-addressed artifacts, Git rename detection, sparse terms, graph relinking and a Redis Compose profile.
+- Added signed default-branch push handling, job deduplication and controlled equivalence benchmarks for 1%, 5% and 10% changes.
+
 ## Phase 7
 
 - Added the adaptive CLI with scoped graph expansion, optional classification, decomposition, rewriting, reranking and one bounded retry.
