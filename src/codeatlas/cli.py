@@ -11,6 +11,17 @@ def main() -> None:
     from codeatlas.graph.command import options
 
     options(commands.add_parser("graph"))
+    adaptive = commands.add_parser("adaptive")
+    adaptive.add_argument("collection")
+    adaptive.add_argument("question")
+    adaptive.add_argument("--path")
+    adaptive.add_argument("--language")
+    adaptive.add_argument("--depth", type=int, choices=range(1, 5), default=2)
+    adaptive.add_argument("--budget", type=int, default=1024)
+    adaptive.add_argument("-k", "--top-k", type=int, default=5)
+    adaptive.add_argument("--retries", type=int, choices=(0, 1), default=1)
+    for flag in ("no-graph", "rerank", "rewrite", "classify", "generate", "stream"):
+        adaptive.add_argument("--" + flag, action="store_true")
     build = commands.add_parser("index")
     build.add_argument("root", type=Path)
     build.add_argument("--size", type=int, default=192)
@@ -54,6 +65,14 @@ def main() -> None:
     ingest_parser.add_argument("source")
     ingest_parser.add_argument("--dry-run", action="store_true", help="Skip PostgreSQL")
     args = parser.parse_args()
+    if args.cmd == "adaptive":
+        from codeatlas.retrieval.adaptive_command import run as run_adaptive
+
+        try:
+            run_adaptive(args)
+        except ValueError as exc:
+            parser.error(str(exc))
+        return
     if args.cmd == "graph":
         from codeatlas.graph.command import run
 
