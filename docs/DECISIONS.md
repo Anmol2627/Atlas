@@ -1,5 +1,13 @@
 # Phase 1 decisions
 
+## Phase 9 • Thin protocol adapters
+
+FastAPI supplies OpenAPI contracts. The official SDK supplies MCP discovery and invocation. Both reuse the LangChain-backed retrieval pipeline behind one checked service. A separate agent framework would duplicate the protocol and permission boundary. Only REST exposes lifecycle changes.
+
+We chose server-registered aliases and high-entropy key digests for local deployment. This limits path selection and makes revocation a configuration change plus restart. It assumes a trusted host, protected environment and secured data stores. Public deployment needs a separate authentication and deployment review.
+
+Keep filtered source in sync-v2 artifacts to support exact excerpts even when the working tree changes. This increases storage and requires a sync after upgrade. Reading live paths risks returning uncommitted text under a published SHA. Overlapping chunks alone cannot guarantee reconstruction. Phase 1 collections stay unchanged.
+
 ## Phase 8 • Reuse computation, publish complete versions
 
 Store scoped manifests and one authoritative head in PostgreSQL. Staged immutable vector collections simplify deleted-file handling and rollback. In-place mutation has lower possible write cost but could mix citations from different commits during an update. Per-file cached syntax facts avoid executing source or reparsing unchanged content. Re-resolving graph targets covers callers affected by changes to other files. Keep LangChain SnapshotLoader, Document, embeddings, Qdrant reads and generation. Direct Qdrant upserts accept previously computed vectors without re-embedding unchanged code.

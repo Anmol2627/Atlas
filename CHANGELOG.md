@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 9
+
+- Added REST v1, health and readiness, repository roles and bounded MCP reads via stdio and Streamable HTTP.
+- Added the Python client, disposable integration fixture and configurable RQ queue name.
+- Upgraded synchronization artifacts to sync-v2. Run sync once on each existing repository for commit-pinned source context.
+
 ## Phase 8
 
 - Added sync, worker, job, delete-index and adaptive current commands with PostgreSQL publication and recoverable version staging.

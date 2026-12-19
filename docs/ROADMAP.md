@@ -1,5 +1,9 @@
 # Roadmap
 
+## Phase 9 • Delivered for local integration
+
+REST v1, OpenAPI, eight scoped read tools, stdio, authenticated Streamable HTTP and an SDK example. Follow-up work includes large-repository latency, concurrency and deployment testing. The eight-tool target is met. Service integration tests do not establish the 10,000-request or 50-user targets. DevAgent remains a future consumer.
+
 Phase 8 adds staged repository synchronization, content reuse, Redis/RQ jobs, signed pushes and explicit managed cleanup. Controlled runs reached 1.14–1.48×. The 5× target is open. Profile full-version writes, repeat on larger repositories, validate real Redis and run the Docker deployment before claiming production readiness.
 
 Phase 7 adds routed graph retrieval, optional generation, evidence checks and a development ablation. Still open are unseen repository evaluation, claim-level faithfulness review with a live provider, concurrency and end-to-end latency tests. The final acceptance targets remain open.
@@ -8,7 +12,7 @@ Phase 6 adds scoped static graphs and fixture evaluation. Open work includes bro
 
 ## Final project acceptance targets
 
-Keep these open until a reproducible final campaign supplies evidence. Earlier fixture results are scoped experiments. Every row below is unmeasured for the final campaign.
+The MCP tool count is verified. Other targets await a reproducible final campaign. Earlier fixture results are scoped experiments.
 
 | Metric | Target |
 |---|---:|
@@ -25,7 +29,7 @@ Keep these open until a reproducible final campaign supplies evidence. Earlier f
 | Load-test requests | ≥10,000 |
 | Concurrent simulated users | 50 |
 | Test coverage | ≥80% |
-| MCP tools implemented | 8 |
+| MCP tools implemented | 8 of 8 verified |
 
 Freeze repository SHAs and query labels, keep validation and held-out repositories separate, compare the same queries against the preserved baseline and report hardware, latency boundaries, cache state and failures. Compare incremental and full indexing on identical changes. Measure context against the same generator tokenizer and evidence coverage. Publish raw runs, coverage and callable tool checks before marking any target achieved.
 

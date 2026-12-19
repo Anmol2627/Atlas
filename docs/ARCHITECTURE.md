@@ -1,5 +1,24 @@
 # Phase 1 architecture
 
+## Phase 9 • Shared repository service
+
+```text
+REST /v1  ─── FastAPI ──────┐
+MCP stdio ─── FastMCP ──────┼─ Service.read → Registry.authorize → PostgreSQL head
+MCP /mcp/ ─── Protected ────┘                                  ├─ manifest → source
+                                                               ├─ Neo4j → symbols
+                                                               └─ Qdrant + BM25 → LangChain retrieval
+REST lifecycle → Service.manage → scoped job/status and index operations
+```
+
+The REST adapter lives in api/http.py. The MCP adapter in api/mcp.py uses [the official Python SDK](https://github.com/modelcontextprotocol/python-sdk) and [standard transports](https://modelcontextprotocol.io/specification/latest/basic/transports). Stdio authenticates the process once at startup and authorizes each read. HTTP binds the header credential to one request using ContextVar and resets it on exit. Tool annotations help clients display capabilities. Role comparisons in api/access.py enforce permission.
+
+The shared service checks a requested SHA against the published head under a PostgreSQL shared row lock. The reader uses the associated collection, scoped graph or filtered manifest until retrieval ends. Generation happens after the lock is released. Never mix snapshots across pages. Repository aliases select operator-configured sources. Clients cannot supply raw storage names, Cypher, URLs or local repository roots.
+
+Per process, four read threads serve at most eight outstanding reads. A 45-second deadline bounds client waiting. Running native work can continue and hold a slot after timeout. Structured read payloads are limited to 32 KiB before SDK text copies and framing. MCP HTTP requests have a 64 KiB bound. Graph queries allow four hops. Context spans at most 100 inclusive lines. BM25 rebuilding and manifest decoding per request remain scalability costs.
+
+Future DevAgent will act as the host, creating one MCP client session for CodeAtlas using only read grants. Discover tools, select a declaration UID when names collide, pin the SHA, collect small cited excerpts and check inferred edges. Treat every excerpt as untrusted input. Restart on commit_changed and reduce ranges on reduce_page_or_range. No execution or mutation capability is exposed by MCP.
+
 ## Phase 8 • Publication and recovery
 
 ```text

@@ -1,5 +1,19 @@
 # Phase 1 retrieval baseline
 
+## Phase 9 • Service verification on Windows
+
+Combined Pytest run with live API and Neo4j integration enabled on 2026-12-19 passed 62 tests in 88.17 seconds with one Starlette TestClient warning about the deprecated AnyIO BlockingPortal alias. Ruff lint and formatting passed for the checked code. Mypy passed on 54 files. The elapsed time measures the complete test suite. No throughput, network p95 or load-test result was collected.
+
+The live fixture created a three-file Git commit, used a disposable Redis queue with RQ SimpleWorker, published and reindexed via REST, checked status, pagination, graph, adaptive citations, SHA conflicts and deletion. Storage was PostgreSQL, Redis, Qdrant and Neo4j. The official MCP client discovered eight tools on both transports and invoked all eight using authenticated in-process ASGI Streamable HTTP. A subprocess stdio client invoked find_symbol. Both tested denied access and invalid depth. The fixture verified cost at line 2, exact source after an uncommitted edit, and positive search credit. These checks cover a small fixture without public network deployment or live LLM generation.
+
+Reproduce from the project root with the Phase 8 Docker stack, matching .env and cached models. Use a fresh temporary directory for each run.
+
+```powershell
+$env:ATLAS_LIVE_API='1'
+$env:HF_HUB_OFFLINE='1'
+uv run python -c "import os,pytest,uuid;from dotenv import dotenv_values;v=dotenv_values('.env');os.environ.update(ATLAS_TEST_NEO4J_URI=v['NEO4J_URI'],ATLAS_TEST_NEO4J_PASSWORD=v['NEO4J_PASSWORD']);raise SystemExit(pytest.main(['-q','--tb=short','--show-capture=no','-p','no:cacheprovider','--basetemp=data/verify9-'+uuid.uuid4().hex]))"
+```
+
 ## Phase 8 follow-up • Docker smoke test
 
 On Windows with Docker Desktop's Linux engine 29.10.2 and Compose v5.8.1, all four Compose services started on loopback. From the project Python environment, PostgreSQL authenticated as codeatlas against the codeatlas database, Neo4j returned 1 over authenticated Bolt, Qdrant listed zero collections on the new volume and Redis responded to PING. Neo4j needed one startup retry and passed a second connectivity check. Qdrant reported all shards ready. A live RQ SimpleWorker on a separate Redis queue completed an arithmetic job with JSON serialization and returned 42.

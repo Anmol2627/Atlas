@@ -1,5 +1,53 @@
 # CodeAtlas
 
+## Phase 9 • REST and Model Context Protocol
+
+Use the Phase 8 Windows instructions below to configure the four local services and .env first. Run these commands from the trusted CodeAtlas checkout. This demo makes a disposable Git repository, publishes a snapshot and grants a fresh session key read access only to demo. Keep the shell open. Never commit the key.
+
+```powershell
+uv sync --locked
+$root = Join-Path $env:TEMP ("atlas-" + [guid]::NewGuid().ToString("N"))
+git init $root
+Set-Content -Encoding Ascii -Path (Join-Path $root "core.py") -Value "def cost(price):","    return price * 2"
+git -C $root add core.py
+git -C $root commit -m "Add example price function"
+uv run codeatlas sync $root
+$env:ATLAS_REPOS = @{demo=$root} | ConvertTo-Json -Compress
+$env:ATLAS_CLIENT_KEY = uv run python -c "import secrets; print(secrets.token_hex(32))"
+$hash = uv run python -c "import hashlib,os;print(hashlib.sha256(os.environ['ATLAS_CLIENT_KEY'].encode()).hexdigest())"
+$grants = @{}
+$grants[$hash] = @{demo='read'}
+$env:ATLAS_GRANTS = $grants | ConvertTo-Json -Compress
+uv run python examples/mcp_client.py demo cost
+```
+
+The example launches `python -m codeatlas.api.mcp` via stdio. Expect eight names, a declaration in core.py and its original lines. For HTTP, start a child PowerShell that inherits the two JSON settings. Keep the raw key in the client shell only.
+
+```powershell
+Start-Process powershell.exe -ArgumentList '-NoExit','-Command','Remove-Item Env:ATLAS_CLIENT_KEY; uv run uvicorn codeatlas.api.http:create_app --factory --env-file .env --host 127.0.0.1 --port 8000'
+# Wait for startup, then use the original shell
+Invoke-RestMethod http://127.0.0.1:8000/ready
+$base = 'http://127.0.0.1:8000/v1/repositories/demo'
+$headers = @{'X-API-Key'=$env:ATLAS_CLIENT_KEY}
+Invoke-RestMethod "$base/status" -Headers $headers
+Invoke-RestMethod "$base/graph" -Method Post -Headers $headers -ContentType application/json -Body '{"mode":"lookup","target":"cost"}'
+uv run python examples/mcp_client.py demo cost --http
+```
+
+Open [Swagger UI](http://127.0.0.1:8000/docs) or [OpenAPI JSON](http://127.0.0.1:8000/openapi.json). GET /health checks the process. GET /ready checks configuration presence and storage connectivity. Keep the HTTP service on loopback. The custom X-API-Key transport requires clients with header support and does not implement OAuth. Restart after changing grants. See [the walkthrough](docs/LEARNING_LOG.md) for client tracing.
+
+| Under /v1/repositories/{repository} | Minimum role | Purpose |
+|---|---|---|
+| GET /status | read | Published SHA and optional ?job_id= for a scoped RQ job |
+| POST /search, /query | read | Hybrid hits or adaptive evidence for a JSON query string field |
+| POST /graph, /context | read | Mode and target, or path with inclusive start and end |
+| POST /ingest, /reindex | write | Queue incremental sync or full rebuild, returning 202 and job_id |
+| DELETE repository itself | admin | Remove indexed state with matching X-Confirm-Repository header |
+
+For writes run `uv run codeatlas worker` separately with matching .env and queue. Configure distinct operator keys by adding digest entries to ATLAS_GRANTS before launch. Only operators register sources via ATLAS_REPOS using absolute Git roots or approved public GitHub URLs. Sync existing Phase 8 indexes once to populate source text. Generation requires explicit server opt-in via ATLAS_ALLOW_GENERATION=true, LLM configuration and generate=true. This can transmit evidence to the provider. Default retrieval works without an LLM.
+
+Send the last returned commit with follow-ups. A 409 commit_changed means restart from current results. Search and graph paginate with limit 1–20 and next_offset within the first 100 candidates. Reduce page or line ranges on 413. Errors include version and error code. See [architecture](docs/ARCHITECTURE.md) for operational limits.
+
 ## Phase 8 • Synchronization on Windows
 
 Use [Docker Desktop with Linux containers](https://docs.docker.com/desktop/setup/install/windows-install/) and its WSL 2 backend for the four services. Check free space first. If WSL is missing, install it from an Administrator PowerShell with `wsl --install --no-distribution` and restart if prompted. Otherwise use `wsl --update`. Install Docker Desktop and launch it. A separate Ubuntu distro is optional. Run the remaining commands in PowerShell from a trusted project checkout.

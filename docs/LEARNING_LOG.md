@@ -1,5 +1,48 @@
 # CodeAtlas learning log
 
+## Phase 9 • Trace a tool call
+
+REST gives a client a URL, HTTP method and a contract. For example, POST to /v1/repositories/demo/graph with {"mode":"lookup","target":"cost"} requests a graph lookup. Pydantic checks the fields and produces a versioned response. The schema also powers Swagger UI. HTTP 202 for ingestion means a job was accepted. Poll its status before assuming a commit is available.
+
+MCP is a protocol for connecting AI applications to external capabilities. A host such as a future DevAgent manages permissions and decides when to act. Its client opens a session with the CodeAtlas server. A tool is an operation with an input schema. A resource exposes data by URI. CodeAtlas uses tools for scoped, parameterized reads and exposes no separate resources. Ordinary model function calling proposes a name and arguments for application code to dispatch. MCP standardizes how that application discovers, invokes and receives results from an independent server. Discovery works without an LLM.
+
+### Manual walkthrough
+
+Use the PowerShell demo in README. Inside the initialized session in examples/mcp_client.py, inspect a tool and invoke it with the official client.
+
+```python
+tools = (await session.list_tools()).tools
+print(next(t.inputSchema for t in tools if t.name == "find_symbol"))
+reply = await session.call_tool("find_symbol", {"repository": "demo", "symbol": "cost"})
+if not reply.isError:
+    print(reply.structuredContent)
+```
+
+1. initialize negotiates capabilities. tools/list returns schemas. tools/call carries the name and arguments. The key stays outside the model-visible arguments.
+2. FastMCP validates the arguments and find_symbol builds GraphQuery with mode lookup. REST constructs the same model from its JSON body.
+3. Service.read resolves the alias and checks the role. Service._read locks the published head, checks the SHA and loads the matching manifest.
+4. graph_page calls Store.query in the repository and commit scope. It checks each returned path, scope and SHA. A declaration has a one-based inclusive range. A hybrid search result also has a ranking score. Graph inference is not a probability.
+5. Result becomes structuredContent. The example sends the returned path, range and SHA to get_file_context. The service slices the stored source without opening a working-tree path.
+
+| Tool | Use |
+|---|---|
+| search_code | Find conceptual and identifier matches |
+| find_symbol | Locate a declaration by name or UID |
+| get_file_context | Inspect exact lines |
+| find_references | Find owners of static references |
+| get_call_graph | Follow callers or callees |
+| analyze_impact | Trace potential dependents |
+| get_related_tests | Identify likely tests |
+| get_repo_structure | List files or members |
+
+Exercise — In the disposable demo, edit core.py without committing. Repeat the lookup and compare its text with the working file. Then commit the edit, sync again and pass the old SHA explicitly. Record the result of each step.
+
+Interview practice
+
+1. Why check a repository grant even after the HTTP key is authenticated?
+2. What could go wrong if a second tool call omitted the first result’s SHA?
+3. When would an agent prefer MCP discovery over a fixed list of application functions?
+
 ## Phase 8 • Keeping a coding agent on one revision
 
 A full index repeats every parse and embedding. An incremental index compares two snapshots and reuses matching content. Git tracks content, so rename detection uses similarity. CodeAtlas hashes file bytes with language for parsing and hashes exact chunk text with configuration for embeddings. A model or chunking change invalidates the corresponding reuse. A pure rename changes the citation even if the vector is identical.
