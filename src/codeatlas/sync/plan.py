@@ -18,6 +18,7 @@ from codeatlas.retrieval.engines import tokens
 
 
 class Artifact(BaseModel):
+    source: str | None = None
     facts: Facts
     chunks: list[Document]
 
@@ -107,7 +108,7 @@ def changes(
 
 def configuration(provider: Provider, chunker: CodeChunker) -> str:
     return digest(
-        "sync-v1", provider.namespace, chunker.strategy, chunker.size, chunker.stride
+        "sync-v2", provider.namespace, chunker.strategy, chunker.size, chunker.stride
     )
 
 
@@ -151,7 +152,7 @@ def prepare(
                     else:
                         meta["oversized_parent"] = True
                 meta.pop("path", None)
-            artifact = Artifact(facts=syntax, chunks=chunks)
+            artifact = Artifact(source=doc.page_content, facts=syntax, chunks=chunks)
         state.artifacts[key] = artifact
         facts[path] = artifact.facts
         for chunk in artifact.chunks:

@@ -29,7 +29,7 @@ def required(name: str) -> str:
 
 def queue() -> Queue:
     return Queue(
-        "codeatlas",
+        os.getenv("ATLAS_QUEUE", "codeatlas"),
         connection=Redis.from_url(os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")),
         serializer=JSONSerializer,
     )
