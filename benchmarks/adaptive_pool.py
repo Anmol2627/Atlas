@@ -9,17 +9,17 @@ from time import perf_counter
 from neo4j import GraphDatabase
 from qdrant_client import QdrantClient
 
-from codeatlas.chunking.strategies import CodeChunker
-from codeatlas.embeddings import Encoder
-from codeatlas.embeddings.providers import Provider
-from codeatlas.graph.build import build
-from codeatlas.graph.store import Store
-from codeatlas.ingestion.models import Report, Repository
-from codeatlas.ingestion.pipeline import SnapshotLoader
-from codeatlas.ingestion.snapshot import Entries
-from codeatlas.retrieval.adaptive import Adaptive, GraphRetriever, Plan, route
-from codeatlas.retrieval.engines import Dense, Filters, Hybrid, Lexical
-from codeatlas.retrieval.optimized import open_store
+from atlas.chunking.strategies import CodeChunker
+from atlas.embeddings import Encoder
+from atlas.embeddings.providers import Provider
+from atlas.graph.build import build
+from atlas.graph.store import Store
+from atlas.ingestion.models import Report, Repository
+from atlas.ingestion.pipeline import SnapshotLoader
+from atlas.ingestion.snapshot import Entries
+from atlas.retrieval.adaptive import Adaptive, GraphRetriever, Plan, route
+from atlas.retrieval.engines import Dense, Filters, Hybrid, Lexical
+from atlas.retrieval.optimized import open_store
 
 SHA = "c76ad293a7f19933e49d21697549e15160acc1b9"
 

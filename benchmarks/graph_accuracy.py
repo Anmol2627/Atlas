@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 
-from codeatlas.graph.build import Vertex, build
-from codeatlas.ingestion.models import Repository
+from atlas.graph.build import Vertex, build
+from atlas.ingestion.models import Repository
 
 ROOT = Path(__file__).parent
 

@@ -1,4 +1,4 @@
-# CodeAtlas learning log
+# Atlas learning log
 
 ## Phase 11 • Production engineering
 
@@ -8,11 +8,11 @@ CI rebuilds and tests changes on a clean runner. CD would deliver a tested artif
 
 Authentication determines which key was presented. Authorization determines which repository and operation it permits. Always check grants before accessing a cache. Rate limiting controls calls over time. Backpressure limits simultaneous work. A queue that is too short rejects useful work, while a queue that is too long increases waiting time and memory use.
 
-A log describes an event. A metric summarizes many events. A distributed trace records linked spans across processes. CodeAtlas propagates a request ID from HTTP into RQ for correlation. It has no distributed span collector. Prometheus scrapes time series. Grafana queries them.
+A log describes an event. A metric summarizes many events. A distributed trace records linked spans across processes. Atlas propagates a request ID from HTTP into RQ for correlation. It has no distributed span collector. Prometheus scrapes time series. Grafana queries them.
 
 With 100 sorted successful observations, the nearest-rank p50, p95 and p99 are the 50th, 95th and 99th values. The slow tail matters to an agent making multiple calls. A low p95 can coexist with an unusable failure rate when rejected calls are excluded. Inspect errors and throughput first. Simulated users pause between requests, so 50 users need not mean 50 simultaneous database queries.
 
-A malicious source comment may try to instruct an LLM. Treat it as evidence only, validate citations and keep tool permission decisions outside generation. SSRF occurs when an attacker directs a server to an unintended network destination. CodeAtlas constructs GitHub URLs, validates addresses and does not follow redirects. Path traversal uses a name to escape a source boundary. Reject unsafe names and links and use the committed manifest for source previews.
+A malicious source comment may try to instruct an LLM. Treat it as evidence only, validate citations and keep tool permission decisions outside generation. SSRF occurs when an attacker directs a server to an unintended network destination. Atlas constructs GitHub URLs, validates addresses and does not follow redirects. Path traversal uses a name to escape a source boundary. Reject unsafe names and links and use the committed manifest for source previews.
 
 Exercise — Run a known search twice with caching enabled. Capture X-Request-ID and compare atlas_cache_total by outcome. Publish a new commit and repeat. Verify that a key without access receives 403 even when the result was cached.
 
@@ -52,7 +52,7 @@ Interview practice
 
 REST gives a client a URL, HTTP method and a contract. For example, POST to /v1/repositories/demo/graph with {"mode":"lookup","target":"cost"} requests a graph lookup. Pydantic checks the fields and produces a versioned response. The schema also powers Swagger UI. HTTP 202 for ingestion means a job was accepted. Poll its status before assuming a commit is available.
 
-MCP is a protocol for connecting AI applications to external capabilities. A host such as a future DevAgent manages permissions and decides when to act. Its client opens a session with the CodeAtlas server. A tool is an operation with an input schema. A resource exposes data by URI. CodeAtlas uses tools for scoped, parameterized reads and exposes no separate resources. Ordinary model function calling proposes a name and arguments for application code to dispatch. MCP standardizes how that application discovers, invokes and receives results from an independent server. Discovery works without an LLM.
+MCP is a protocol for connecting AI applications to external capabilities. A host such as a future DevAgent manages permissions and decides when to act. Its client opens a session with the Atlas server. A tool is an operation with an input schema. A resource exposes data by URI. Atlas uses tools for scoped, parameterized reads and exposes no separate resources. Ordinary model function calling proposes a name and arguments for application code to dispatch. MCP standardizes how that application discovers, invokes and receives results from an independent server. Discovery works without an LLM.
 
 ### Manual walkthrough
 
@@ -93,7 +93,7 @@ Interview practice
 
 ## Phase 8 • Keeping a coding agent on one revision
 
-A full index repeats every parse and embedding. An incremental index compares two snapshots and reuses matching content. Git tracks content, so rename detection uses similarity. CodeAtlas hashes file bytes with language for parsing and hashes exact chunk text with configuration for embeddings. A model or chunking change invalidates the corresponding reuse. A pure rename changes the citation even if the vector is identical.
+A full index repeats every parse and embedding. An incremental index compares two snapshots and reuses matching content. Git tracks content, so rename detection uses similarity. Atlas hashes file bytes with language for parsing and hashes exact chunk text with configuration for embeddings. A model or chunking change invalidates the corresponding reuse. A pure rename changes the citation even if the vector is identical.
 
 An idempotent job can run again without publishing duplicate results. A webhook may be delivered twice or a worker can fail after committing a write. A durable job ID and a commit/configuration check serve different purposes. The first deduplicates a delivery. The second handles repeated requests to index the same revision.
 

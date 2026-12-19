@@ -4,7 +4,7 @@ import hashlib
 
 from huggingface_hub import snapshot_download
 
-from codeatlas.retrieval.rerank import MODEL, REVISION, ROOT
+from atlas.retrieval.rerank import MODEL, REVISION, ROOT
 
 if __name__ == "__main__":
     snapshot_download(

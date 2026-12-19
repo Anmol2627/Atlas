@@ -14,11 +14,11 @@ from neo4j import GraphDatabase
 from pgserver.postgres_server import get_server
 from qdrant_client import QdrantClient
 
-from codeatlas.chunking.strategies import CodeChunker
-from codeatlas.embeddings import Encoder
-from codeatlas.embeddings.providers import Provider
-from codeatlas.graph.build import digest
-from codeatlas.sync.index import Index, identity
+from atlas.chunking.strategies import CodeChunker
+from atlas.embeddings import Encoder
+from atlas.embeddings.providers import Provider
+from atlas.graph.build import digest
+from atlas.sync.index import Index, identity
 
 
 def git(root: Path, *args: str) -> None:
@@ -122,7 +122,7 @@ def main() -> None:
             print(row, flush=True)
             results.append(row)
         index.delete(source, lambda _: None)
-    Path("benchmarks/results/incremental.json").write_text(
+    (Path(os.getenv("ATLAS_RESULTS", "benchmarks/results")) / "incremental.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf8"
     )
 

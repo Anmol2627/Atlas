@@ -1,4 +1,4 @@
-# CodeAtlas
+# Atlas
 
 ## Phase 11 • Hardened local stack
 
@@ -13,22 +13,22 @@ docker @stack up -d --no-build
 docker @stack ps -a
 ```
 
-Use a private PowerShell terminal. Save the two displayed credentials in a password manager. Run bootstrap only once. Allow time for Neo4j, migrations, the worker and API to start. Run `uv run python ops/verify.py` after startup. Open [CodeAtlas](http://127.0.0.1:8011), [Grafana](http://127.0.0.1:3011) and [Prometheus](http://127.0.0.1:9091). The production profile enables public GitHub registration and retrieval only. The older host-development workflow below remains available. Sync existing indexes again for the updated secret policy before granting access.
+Use a private PowerShell terminal. Save the two displayed credentials in a password manager. Run bootstrap only once. Allow time for Neo4j, migrations, the worker and API to start. Run `uv run python ops/verify.py` after startup. Open [Atlas](http://127.0.0.1:8011), [Grafana](http://127.0.0.1:3011) and [Prometheus](http://127.0.0.1:9091). The production profile enables public GitHub registration and retrieval only. The older host-development workflow below remains available. Sync existing indexes again for the updated secret policy before granting access.
 
 To stop this stack without deleting volumes run `docker @stack stop`. Use [the benchmark guide](docs/BENCHMARKS.md) for isolated load tests against the Phase 8 development dependencies. GitHub Actions is configured in .github/workflows/ci.yml. Publication and deployment are manual.
 
 ## Phase 10 • Web dashboard
 
-Use a trusted project checkout and the Phase 8 Docker and .env instructions below. The dashboard was tested with Node 22.19, npm 10.9, Chrome and Python 3.12. In PowerShell, start in the CodeAtlas root.
+Use a trusted project checkout and the Phase 8 Docker and .env instructions below. The dashboard was tested with Node 22.19, npm 10.9, Chrome and Python 3.12. In PowerShell, start in the Atlas root.
 
 ```powershell
 docker compose --profile sync --profile graph --profile metadata up -d
 uv sync --locked
-Push-Location frontend
+Push-Location apps/web
 npm.cmd ci
 npm.cmd run build
 Pop-Location
-uv run codeatlas worker
+uv run atlas worker
 ```
 
 Leave the worker running. In a second private PowerShell window from the same root, run the local API and built React app.
@@ -37,7 +37,7 @@ Leave the worker running. In a second private PowerShell window from the same ro
 uv run python examples/dashboard.py
 ```
 
-Open [CodeAtlas](http://127.0.0.1:8000). Select **Connect workspace** and paste the temporary operator key printed in that private terminal. Keep it out of screenshots and logs. Restarting the launcher rotates this key unless you configured ATLAS_DASHBOARD_ADMIN with the SHA-256 hex digest of a dedicated high-entropy key. The key grants management of all dashboard registrations. Existing Phase 9 keys retain their own repository permissions. Browser credentials last until reload or disconnect. Keep the service on loopback, with one API process and one trusted operator.
+Open [Atlas](http://127.0.0.1:8000). Select **Connect workspace** and paste the temporary operator key printed in that private terminal. Keep it out of screenshots and logs. Restarting the launcher rotates this key unless you configured ATLAS_DASHBOARD_ADMIN with the SHA-256 hex digest of a dedicated high-entropy key. The key grants management of all dashboard registrations. Existing Phase 9 keys retain their own repository permissions. Browser credentials last until reload or disconnect. Keep the service on loopback, with one API process and one trusted operator.
 
 1. Under Repositories choose Add repository and enter a small public URL such as https://github.com/pallets/itsdangerous. Use Load branches if desired, then Start indexing. GitHub archive and API limits apply. The first run may need the embedding model download.
 2. Watch the RQ stage. Queued usually means the worker is unavailable or busy. Once indexed, select Search. Try an identifier from the project. The file filter expects the complete repository-relative path.
@@ -47,11 +47,11 @@ Open [CodeAtlas](http://127.0.0.1:8000). Select **Connect workspace** and paste 
 
 Public GitHub registrations persist under ignored data/dashboard-repositories.json. Back it up alongside the database. Avoid manually editing it while serving. GitHub branch discovery is limited to 100 branches and the revision selector shows 20 recent distinct publications since this upgrade. For local Git roots, use the Phase 9 grant setup. The browser cannot register arbitrary filesystem paths.
 
-For frontend development run `npm.cmd run dev` from frontend with the API running. Vite proxies requests to loopback port 8000. Production builds include the experiment summaries available at build time. Rebuild after changing those files. With Chrome installed, Docker running, models cached, and frontend built, run `node verify.mjs` in frontend to exercise the real service on an ephemeral port. It creates an isolated repository and Redis queue, removes its test index and leaves diagnostics in ignored data/.
+For frontend development run `npm.cmd run dev` from apps/web with the API running. Vite proxies requests to loopback port 8000. Production builds include the experiment summaries available at build time. Rebuild after changing those files. With Chrome installed, Docker running, models cached, and frontend built, run `node verify.mjs` in apps/web to exercise the real service on an ephemeral port. It creates an isolated repository and Redis queue, removes its test index and leaves diagnostics in ignored data/.
 
 ## Phase 9 • REST and Model Context Protocol
 
-Use the Phase 8 Windows instructions below to configure the four local services and .env first. Run these commands from the trusted CodeAtlas checkout. This demo makes a disposable Git repository, publishes a snapshot and grants a fresh session key read access only to demo. Keep the shell open. Never commit the key.
+Use the Phase 8 Windows instructions below to configure the four local services and .env first. Run these commands from the trusted Atlas checkout. This demo makes a disposable Git repository, publishes a snapshot and grants a fresh session key read access only to demo. Keep the shell open. Never commit the key.
 
 ```powershell
 uv sync --locked
@@ -60,7 +60,7 @@ git init $root
 Set-Content -Encoding Ascii -Path (Join-Path $root "core.py") -Value "def cost(price):","    return price * 2"
 git -C $root add core.py
 git -C $root commit -m "Add example price function"
-uv run codeatlas sync $root
+uv run atlas sync $root
 $env:ATLAS_REPOS = @{demo=$root} | ConvertTo-Json -Compress
 $env:ATLAS_CLIENT_KEY = uv run python -c "import secrets; print(secrets.token_hex(32))"
 $hash = uv run python -c "import hashlib,os;print(hashlib.sha256(os.environ['ATLAS_CLIENT_KEY'].encode()).hexdigest())"
@@ -70,10 +70,10 @@ $env:ATLAS_GRANTS = $grants | ConvertTo-Json -Compress
 uv run python examples/mcp_client.py demo cost
 ```
 
-The example launches `python -m codeatlas.api.mcp` via stdio. Expect eight names, a declaration in core.py and its original lines. For HTTP, start a child PowerShell that inherits the two JSON settings. Keep the raw key in the client shell only.
+The example launches `python -m atlas.api.mcp` via stdio. Expect eight names, a declaration in core.py and its original lines. For HTTP, start a child PowerShell that inherits the two JSON settings. Keep the raw key in the client shell only.
 
 ```powershell
-Start-Process powershell.exe -ArgumentList '-NoExit','-Command','Remove-Item Env:ATLAS_CLIENT_KEY; uv run uvicorn codeatlas.api.http:create_app --factory --env-file .env --host 127.0.0.1 --port 8000'
+Start-Process powershell.exe -ArgumentList '-NoExit','-Command','Remove-Item Env:ATLAS_CLIENT_KEY; uv run uvicorn atlas.api.http:create_app --factory --env-file .env --host 127.0.0.1 --port 8000'
 # Wait for startup, then use the original shell
 Invoke-RestMethod http://127.0.0.1:8000/ready
 $base = 'http://127.0.0.1:8000/v1/repositories/demo'
@@ -93,7 +93,7 @@ Open [Swagger UI](http://127.0.0.1:8000/docs) or [OpenAPI JSON](http://127.0.0.1
 | POST /ingest, /reindex | write | Queue incremental sync or full rebuild, returning 202 and job_id |
 | DELETE repository itself | admin | Remove indexed state with matching X-Confirm-Repository header |
 
-For writes run `uv run codeatlas worker` separately with matching .env and queue. Configure distinct operator keys by adding digest entries to ATLAS_GRANTS before launch. Only operators register sources via ATLAS_REPOS using absolute Git roots or approved public GitHub URLs. Sync existing Phase 8 indexes once to populate source text. Generation requires explicit server opt-in via ATLAS_ALLOW_GENERATION=true, LLM configuration and generate=true. This can transmit evidence to the provider. Default retrieval works without an LLM.
+For writes run `uv run atlas worker` separately with matching .env and queue. Configure distinct operator keys by adding digest entries to ATLAS_GRANTS before launch. Only operators register sources via ATLAS_REPOS using absolute Git roots or approved public GitHub URLs. Sync existing Phase 8 indexes once to populate source text. Generation requires explicit server opt-in via ATLAS_ALLOW_GENERATION=true, LLM configuration and generate=true. This can transmit evidence to the provider. Default retrieval works without an LLM.
 
 Send the last returned commit with follow-ups. A 409 commit_changed means restart from current results. Search and graph paginate with limit 1–20 and next_offset within the first 100 candidates. Reduce page or line ranges on 413. Errors include version and error code. See [architecture](docs/ARCHITECTURE.md) for operational limits.
 
@@ -125,27 +125,27 @@ Wait for PONG, an accepting PostgreSQL server, a ready Qdrant endpoint and Neo4j
 ```powershell
 $source = (Resolve-Path .).Path
 $env:ATLAS_SYNC_REPOSITORY = uv run python -c "from pathlib import Path;print(Path.cwd().as_uri())"
-uv run codeatlas sync $source
-uv run codeatlas adaptive current 'Who calls `parse`?'
-uv run codeatlas sync $source
+uv run atlas sync $source
+uv run atlas adaptive current 'Who calls `parse`?'
+uv run atlas sync $source
 ```
 
 The second sync should return unchanged unless the snapshot or configuration changed. For a public GitHub repository, use its canonical https://github.com/owner/repo URL as the source and its lowercase canonical URL as ATLAS_SYNC_REPOSITORY. This setting grants the currently published version of exactly that repository. Fixed commit grants remain separate. To repair a manually altered index, run sync with --full.
 
 ### Background jobs and webhooks
 
-Run `uv run codeatlas worker` in one terminal. In the first terminal run
+Run `uv run atlas worker` in one terminal. In the first terminal run
 
 ```powershell
-$job = uv run codeatlas sync $source --enqueue | ConvertFrom-Json
-uv run codeatlas job $job.job
+$job = uv run atlas sync $source --enqueue | ConvertFrom-Json
+uv run atlas job $job.job
 ```
 
-Use `uv run codeatlas job $job.job --cancel` to request cancellation. Jobs report a stage, status and result. Terminal results expire after 24 hours. Retry an exhausted job with a new manual enqueue. Set ATLAS_WEBHOOK_REPOSITORY to one public repository URL and GITHUB_WEBHOOK_SECRET to a separate random secret for optional GitHub pushes. Run `uv run uvicorn codeatlas.sync.webhook:app --env-file .env --host 127.0.0.1 --port 8000`. Configure GitHub push events as application/json with the matching secret at /webhooks/github through a separately secured HTTPS ingress. GitHub cannot reach localhost directly. Do not publish your database ports. No remote webhook is registered automatically.
+Use `uv run atlas job $job.job --cancel` to request cancellation. Jobs report a stage, status and result. Terminal results expire after 24 hours. Retry an exhausted job with a new manual enqueue. Set ATLAS_WEBHOOK_REPOSITORY to one public repository URL and GITHUB_WEBHOOK_SECRET to a separate random secret for optional GitHub pushes. Run `uv run uvicorn atlas.sync.webhook:app --env-file .env --host 127.0.0.1 --port 8000`. Configure GitHub push events as application/json with the matching secret at /webhooks/github through a separately secured HTTPS ingress. GitHub cannot reach localhost directly. Do not publish your database ports. No remote webhook is registered automatically.
 
 ### Removing a managed index
 
-Disable pushes for that repository first. The explicit destructive operation is `uv run codeatlas delete-index $source --confirm-repository $env:ATLAS_SYNC_REPOSITORY`. Verify the identity before running it. This removes the managed head, per-repository manifest, registered vector versions, their graph scopes, repository snapshot metadata and registered job records. It does not delete the source checkout, models, unregistered historical baseline collections or shared legacy caches. It is safe to retry interrupted cleanup. See [consistency limits](docs/ARCHITECTURE.md) and [measured speedup](docs/BENCHMARKS.md).
+Disable pushes for that repository first. The explicit destructive operation is `uv run atlas delete-index $source --confirm-repository $env:ATLAS_SYNC_REPOSITORY`. Verify the identity before running it. This removes the managed head, per-repository manifest, registered vector versions, their graph scopes, repository snapshot metadata and registered job records. It does not delete the source checkout, models, unregistered historical baseline collections or shared legacy caches. It is safe to retry interrupted cleanup. See [consistency limits](docs/ARCHITECTURE.md) and [measured speedup](docs/BENCHMARKS.md).
 
 ## Phase 7 • Adaptive retrieval
 
@@ -155,11 +155,11 @@ Use a trusted checkout and follow the Phase 6 setup below. Build both indexes fr
 uv sync --locked
 $env:ATLAS_GRAPH_REPOSITORY = uv run python -c "from pathlib import Path;print(Path.cwd().as_uri())"
 $env:ATLAS_GRAPH_COMMIT = git rev-parse HEAD
-uv run codeatlas graph build .
-$collection = uv run codeatlas build .
-uv run codeatlas adaptive $collection 'Who calls `parse`?' --depth 2 --budget 1024
-uv run codeatlas adaptive $collection 'Where are embeddings cached?' --no-graph
-uv run codeatlas adaptive $collection 'Who calls `parse` and which files import it?' --rewrite
+uv run atlas graph build .
+$collection = uv run atlas build .
+uv run atlas adaptive $collection 'Who calls `parse`?' --depth 2 --budget 1024
+uv run atlas adaptive $collection 'Where are embeddings cached?' --no-graph
+uv run atlas adaptive $collection 'Who calls `parse` and which files import it?' --rewrite
 ```
 
 Use --path or --language to narrow returned evidence. Quote exact symbols or paths with backticks in PowerShell single quotes. Choose -k 1–20, --depth 1–4 and --retries 0 or 1. Retrieval requires no chat model or API key. Without graph credentials the command still returns hybrid candidates and flags insufficient structural evidence. Missing snapshot grants fail closed. --rerank requires the Phase 5 local weights. Old ask and search commands retain their legacy generation behavior. The claim checks below apply to adaptive.
@@ -179,13 +179,13 @@ uv sync --locked
 docker compose --profile graph up -d neo4j
 $env:ATLAS_GRAPH_REPOSITORY = uv run python -c "from pathlib import Path;print(Path.cwd().as_uri())"
 $env:ATLAS_GRAPH_COMMIT = git rev-parse HEAD
-uv run codeatlas graph build .
-uv run codeatlas graph lookup parse
-uv run codeatlas graph callers parse --limit 10
-uv run codeatlas graph callees analyze
-uv run codeatlas graph dependencies src/codeatlas/ingestion/pipeline.py --depth 2
-uv run codeatlas graph impact parse --depth 3 --limit 30
-uv run codeatlas graph tests parse
+uv run atlas graph build .
+uv run atlas graph lookup parse
+uv run atlas graph callers parse --limit 10
+uv run atlas graph callees analyze
+uv run atlas graph dependencies atlas/ingestion/pipeline.py --depth 2
+uv run atlas graph impact parse --depth 3 --limit 30
+uv run atlas graph tests parse
 uv run python benchmarks/graph_accuracy.py
 ```
 
@@ -193,15 +193,15 @@ Wait for Neo4j to accept connections before building. Use the canonical lowercas
 
 ## Phase 5 • Optional reranking and bounded source context
 
-From the project root, use a collection produced by `codeatlas build` with the same embedding configuration. PowerShell example for a local Git repository with an existing commit
+From the project root, use a collection produced by `atlas build` with the same embedding configuration. PowerShell example for a local Git repository with an existing commit
 
 ```powershell
 uv sync --locked
-uv run codeatlas build .
+uv run atlas build .
 $collection = Read-Host "Collection name printed by build"
-uv run codeatlas search $collection "Where is reciprocal rank fusion implemented?" --no-rerank --context --budget 1024
+uv run atlas search $collection "Where is reciprocal rank fusion implemented?" --no-rerank --context --budget 1024
 uv run python benchmarks/fetch_reranker.py
-uv run codeatlas search $collection "Where is reciprocal rank fusion implemented?" --rerank --candidates 20 --dense-k 50 --sparse-k 50 -k 5 --context --budget 1024
+uv run atlas search $collection "Where is reciprocal rank fusion implemented?" --rerank --candidates 20 --dense-k 50 --sparse-k 50 -k 5 --context --budget 1024
 ```
 
 BGE is opt-in. The download needs about 2.3 GB plus runtime space. Search reads local weights only. The first use of a tiktoken encoding can download its vocabulary. See [.env.example](.env.example) for defaults. CLI flags override the environment. The candidate cap must cover top-k and cannot create hits beyond those returned by the retriever. Symbol lookup always bypasses scoring.
@@ -216,11 +216,11 @@ Run in the trusted project directory. A fresh build adds declaration keys for sy
 
 ```powershell
 uv sync --locked
-$index = uv run codeatlas build https://github.com/sindresorhus/ts-extras
-uv run codeatlas search $index isTruthy --mode symbol --path source/is-truthy.ts
-uv run codeatlas search $index "Use truthiness to narrow a value" --mode dense -k 10
-uv run codeatlas search $index "Use truthiness to narrow a value" --mode bm25 -k 10
-uv run codeatlas search $index "Use truthiness to narrow a value" --mode hybrid --dense-k 30 --sparse-k 30 --rrf-k 60 -k 10
+$index = uv run atlas build https://github.com/sindresorhus/ts-extras
+uv run atlas search $index isTruthy --mode symbol --path source/is-truthy.ts
+uv run atlas search $index "Use truthiness to narrow a value" --mode dense -k 10
+uv run atlas search $index "Use truthiness to narrow a value" --mode bm25 -k 10
+uv run atlas search $index "Use truthiness to narrow a value" --mode hybrid --dense-k 30 --sparse-k 30 --rrf-k 60 -k 10
 ```
 
 Each line is JSON with the child document, metadata, score and channel trace. The new search command defaults to hybrid. Existing lookup stays dense and expands parents. For definition finding on the measured TypeScript subset prefer dense. Set --repository, --commit, --language and --path to exact metadata values. The repository string is a canonical GitHub URL or local file URI for build, a slug for the benchmark. Filters combine with AND. Use --exact for a reference search or --ef 128 for a server search. Sparse and symbol modes need a built collection but never initialize the embedding provider. Rebuild older collections for symbol lookup.
@@ -236,8 +236,8 @@ uv sync --locked
 $env:ATLAS_MODEL = "mini"
 $env:ATLAS_STRATEGY = "ast"
 $env:ATLAS_BATCH = "4"
-$index = uv run --locked codeatlas build https://github.com/sindresorhus/is-stream
-uv run --locked codeatlas lookup $index "How can I identify a readable stream?" -k 3
+$index = uv run --locked atlas build https://github.com/sindresorhus/is-stream
+uv run --locked atlas lookup $index "How can I identify a readable stream?" -k 3
 ```
 
 Use a local Git root with committed sources in place of the HTTPS URL if preferred. The new build/lookup pair works independently of index/ask. Choose fixed, recursive or ast. Model aliases are mini, code and bge. Before using code or bge, run `uv run python benchmarks/fetch_weights.py code` or `uv run python benchmarks/fetch_weights.py bge`. All modes need the pinned MiniLM tokenizer for consistent splitting. Larger models use additional local storage. Keep the model setting the same for lookup. Build a fresh collection after changing models.
@@ -246,12 +246,12 @@ lookup emits JSON lines with the child similarity score and cited source. AST mo
 
 ## Phase 2 • Git snapshot ingestion
 
-From the trusted CodeAtlas root, install Git and Python 3.12, then run the following in PowerShell. Never run these commands from the target repository. The CLI reads .env from its current directory.
+From the trusted Atlas root, install Git and Python 3.12, then run the following in PowerShell. Never run these commands from the target repository. The CLI reads .env from its current directory.
 
 ```powershell
 uv sync --locked
-uv run codeatlas ingest https://github.com/sindresorhus/is-stream --dry-run
-uv run codeatlas ingest C:\path\to\local-git-root --dry-run
+uv run atlas ingest https://github.com/sindresorhus/is-stream --dry-run
+uv run atlas ingest C:\path\to\local-git-root --dry-run
 uv run python benchmarks/parse_speed.py
 uv run pytest -q
 ```
@@ -272,16 +272,16 @@ Install Git, uv and Python 3.12. From the project root in PowerShell run the fol
 
 ```powershell
 uv sync --locked
-$collection = uv run --locked codeatlas index benchmarks/corpus
-uv run --locked codeatlas ask $collection "Convert Fahrenheit to Celsius" -k 3
-uv run --locked codeatlas benchmark
+$collection = uv run --locked atlas index benchmarks/corpus
+uv run --locked atlas ask $collection "Convert Fahrenheit to Celsius" -k 3
+uv run --locked atlas benchmark
 uv run --locked pytest -q
-uv run --locked ruff check src tests
-uv run --locked ruff format --check src tests
-uv run --locked mypy src tests
+uv run --locked ruff check atlas tests
+uv run --locked ruff format --check atlas tests
+uv run --locked mypy atlas tests
 ```
 
-For a fully cached model set `$env:HF_HUB_OFFLINE = "1"` before running. Keep the collection name for future queries. Each index creates another collection in data/qdrant. For a different reviewed directory use `uv run codeatlas index ./src --size 192 --overlap 32`. Use the same working directory to ask questions. Never run setup scripts from indexed repositories.
+For a fully cached model set `$env:HF_HUB_OFFLINE = "1"` before running. Keep the collection name for future queries. Each index creates another collection in data/qdrant. For a different reviewed directory use `uv run atlas index ./src --size 192 --overlap 32`. Use the same working directory to ask questions. Never run setup scripts from indexed repositories.
 
 ## Optional settings
 

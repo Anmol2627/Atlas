@@ -6,10 +6,10 @@ from unittest.mock import Mock
 
 from fastapi.testclient import TestClient
 
-from codeatlas.api.access import Registry
-from codeatlas.api.contracts import Item, Result
-from codeatlas.api.http import create_app
-from codeatlas.api.service import Service
+from atlas.api.access import Registry
+from atlas.api.contracts import Item, Result
+from atlas.api.http import create_app
+from atlas.api.service import Service
 
 BASE = "/v1/repositories/demo"
 

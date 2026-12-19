@@ -5,10 +5,10 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from codeatlas.chunking import windows
-from codeatlas.evaluation import metrics
-from codeatlas.generation import answer
-from codeatlas.ingestion import sources
+from atlas.chunking import windows
+from atlas.evaluation import metrics
+from atlas.generation import answer
+from atlas.ingestion import sources
 
 
 def test_windows() -> None:

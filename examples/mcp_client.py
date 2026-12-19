@@ -68,7 +68,7 @@ async def main() -> None:
             in ("ATLAS_CLIENT_KEY", "ATLAS_REPOS", "ATLAS_GRANTS", "HF_HUB_OFFLINE")
         }
         config = StdioServerParameters(
-            command=sys.executable, args=["-m", "codeatlas.api.mcp"], env=env
+            command=sys.executable, args=["-m", "atlas.api.mcp"], env=env
         )
         async with (
             stdio_client(config) as (read, write),

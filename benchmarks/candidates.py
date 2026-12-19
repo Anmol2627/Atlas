@@ -7,11 +7,11 @@ from time import perf_counter
 from qdrant_client import QdrantClient
 from run import dataset
 
-from codeatlas.chunking.strategies import CodeChunker, expand
-from codeatlas.embeddings import Encoder
-from codeatlas.embeddings.providers import Provider
-from codeatlas.retrieval.engines import Dense, Hybrid, Lexical
-from codeatlas.retrieval.optimized import open_store
+from atlas.chunking.strategies import CodeChunker, expand
+from atlas.embeddings import Encoder
+from atlas.embeddings.providers import Provider
+from atlas.retrieval.engines import Dense, Hybrid, Lexical
+from atlas.retrieval.optimized import open_store
 
 
 def main() -> None:

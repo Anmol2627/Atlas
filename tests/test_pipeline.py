@@ -2,10 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from codeatlas.chunking import SourceSplitter
-from codeatlas.embeddings import Encoder
-from codeatlas.ingestion import SourceLoader
-from codeatlas.retrieval import connect, index, search
+from atlas.chunking import SourceSplitter
+from atlas.embeddings import Encoder
+from atlas.ingestion import SourceLoader
+from atlas.retrieval import connect, index, search
 
 
 def test_round_trip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

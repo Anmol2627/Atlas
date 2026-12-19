@@ -1,6 +1,6 @@
 {
   "uid": "codeatlas-service",
-  "title": "CodeAtlas service",
+  "title": "Atlas service",
   "schemaVersion": 39,
   "refresh": "15s",
   "time": {

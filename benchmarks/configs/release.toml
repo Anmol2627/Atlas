@@ -1,0 +1,8 @@
+seed = 42
+candidates = 20
+budget = 2048
+model = "mini"
+validation = ["fixed mini","recursive mini","ast mini","ast code","ast bge"]
+test = ["psf/requests","encode/httpx","pypa/packaging","pallets/flask","pallets/click","python-attrs/attrs","python-hyper/h11","tqdm/tqdm"]
+per_category = 12
+bootstrap = 2000

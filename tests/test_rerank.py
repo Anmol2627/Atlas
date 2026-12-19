@@ -6,10 +6,10 @@ from unittest.mock import Mock
 import pytest
 from langchain_core.documents import Document
 
-from codeatlas.retrieval.command import present
-from codeatlas.retrieval.context import assemble
-from codeatlas.retrieval.engines import ALL, SearchResult
-from codeatlas.retrieval.rerank import BGE, rank
+from atlas.retrieval.command import present
+from atlas.retrieval.context import assemble
+from atlas.retrieval.engines import ALL, SearchResult
+from atlas.retrieval.rerank import BGE, rank
 
 
 class Bytes:

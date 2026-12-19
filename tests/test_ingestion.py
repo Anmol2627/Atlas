@@ -6,10 +6,10 @@ from unittest.mock import patch
 import psycopg
 import pytest
 
-from codeatlas.ingestion.models import LanguageName, Repository
-from codeatlas.ingestion.parser import parse
-from codeatlas.ingestion.pipeline import analyze, save
-from codeatlas.ingestion.snapshot import fetch, github, local
+from atlas.ingestion.models import LanguageName, Repository
+from atlas.ingestion.parser import parse
+from atlas.ingestion.pipeline import analyze, save
+from atlas.ingestion.snapshot import fetch, github, local
 
 REPO = Repository(identity="fixture", branch="main", commit="a" * 40)
 FIX = Path(__file__).parent / "fixtures"
@@ -150,10 +150,10 @@ def test_database(tmp_path: Path) -> None:
 def test_partial_cli(capsys: pytest.CaptureFixture[str]) -> None:
     import json
 
-    from codeatlas.ingestion.command import ingest
+    from atlas.ingestion.command import ingest
 
     entries = {"a.py": b"def broken(:", "b.py": b"def good(): pass"}
-    with patch("codeatlas.ingestion.command.snapshot", return_value=(REPO, entries)):
+    with patch("atlas.ingestion.command.snapshot", return_value=(REPO, entries)):
         assert ingest("fixture", True) == 2
     output = capsys.readouterr()
     data = json.loads(output.out)

@@ -9,17 +9,17 @@ import pytest
 from fastapi.testclient import TestClient
 from redis.exceptions import RedisError
 
-from codeatlas.api import cache
-from codeatlas.api.access import Registry
-from codeatlas.api.contracts import Result, Search
-from codeatlas.api.http import create_app
-from codeatlas.api.service import Service
-from codeatlas.ingestion import sources
-from codeatlas.ingestion.models import Repository
-from codeatlas.ingestion.pipeline import analyze
-from codeatlas.ingestion.snapshot import git_command, github
-from codeatlas.ops import SafeLog, redact
-from codeatlas.safety import member, sensitive
+from atlas.api import cache
+from atlas.api.access import Registry
+from atlas.api.contracts import Result, Search
+from atlas.api.http import create_app
+from atlas.api.service import Service
+from atlas.ingestion import sources
+from atlas.ingestion.models import Repository
+from atlas.ingestion.pipeline import analyze
+from atlas.ingestion.snapshot import git_command, github
+from atlas.ops import SafeLog, redact
+from atlas.safety import member, sensitive
 
 SHA = "a" * 40
 REPO = Repository(identity="test", branch=None, commit=SHA)

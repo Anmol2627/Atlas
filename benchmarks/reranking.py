@@ -11,10 +11,10 @@ import tiktoken
 import torch
 from langchain_core.documents import Document
 
-from codeatlas.evaluation.ranking import ranking_metrics
-from codeatlas.retrieval.context import Evidence, assemble
-from codeatlas.retrieval.engines import SearchResult
-from codeatlas.retrieval.rerank import BGE, REVISION, rank
+from atlas.evaluation.ranking import ranking_metrics
+from atlas.retrieval.context import Evidence, assemble
+from atlas.retrieval.engines import SearchResult
+from atlas.retrieval.rerank import BGE, REVISION, rank
 
 
 class Timed:

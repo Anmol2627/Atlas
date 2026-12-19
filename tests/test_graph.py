@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-from codeatlas.graph.build import build, scope
-from codeatlas.ingestion.models import Repository
-from codeatlas.ingestion.snapshot import Entries
+from atlas.graph.build import build, scope
+from atlas.ingestion.models import Repository
+from atlas.ingestion.snapshot import Entries
 
 REPO = Repository(identity="repo", branch=None, commit="1" * 40)
 ROOT = Path(__file__).parents[1] / "benchmarks"

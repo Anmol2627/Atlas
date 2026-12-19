@@ -12,8 +12,8 @@ from pgserver.postgres_server import get_server
 from rq import Queue, SimpleWorker
 from rq.serializers import JSONSerializer
 
-from codeatlas.sync import jobs
-from codeatlas.sync.webhook import app
+from atlas.sync import jobs
+from atlas.sync.webhook import app
 
 
 def test_push_and_worker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

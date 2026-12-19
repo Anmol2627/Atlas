@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from math import ceil
 from pathlib import Path
 from statistics import mean, median
@@ -13,12 +14,12 @@ from langchain_core.documents import Document
 from qdrant_client import QdrantClient
 from transformers import AutoTokenizer
 
-from codeatlas.chunking.strategies import CodeChunker, expand
-from codeatlas.embeddings import MODEL, REVISION
-from codeatlas.embeddings.providers import SPECS, Provider
-from codeatlas.ingestion.models import LanguageName
-from codeatlas.ingestion.parser import parse
-from codeatlas.retrieval.optimized import hits, open_store
+from atlas.chunking.strategies import CodeChunker, expand
+from atlas.embeddings import MODEL, REVISION
+from atlas.embeddings.providers import SPECS, Provider
+from atlas.ingestion.models import LanguageName
+from atlas.ingestion.parser import parse
+from atlas.retrieval.optimized import hits, open_store
 
 
 def dataset(split: str) -> tuple[dict[str, Document], list[tuple[str, str, int]]]:
@@ -132,7 +133,7 @@ def run(split: str, strategy: str, name: str) -> None:
         mrr5=mean(1 / r["rank"] if r["rank"] else 0 for r in results),
     )
     print(summary)
-    root = Path("benchmarks/results")
+    root = Path(os.getenv("ATLAS_RESULTS", "benchmarks/results"))
     root.mkdir(exist_ok=True)
     (root / f"{split}-{strategy}-{name}.json").write_text(
         json.dumps({"summary": summary, "results": results}, indent=2), encoding="utf8"

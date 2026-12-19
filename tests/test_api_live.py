@@ -1,4 +1,4 @@
-"""Opt in to ephemeral end-to-end checks on a trusted local CodeAtlas stack."""
+"""Opt in to ephemeral end-to-end checks on a trusted local Atlas stack."""
 
 import asyncio
 import hashlib
@@ -20,8 +20,8 @@ from mcp.client.streamable_http import streamable_http_client
 from rq import SimpleWorker
 from rq.serializers import JSONSerializer
 
-from codeatlas.api.http import create_app
-from codeatlas.sync.jobs import queue
+from atlas.api.http import create_app
+from atlas.sync.jobs import queue
 
 BASE = "/v1/repositories/demo"
 TOOLS: dict[str, dict[str, str | int]] = {
@@ -87,7 +87,7 @@ async def check(session: ClientSession, sha: str, all_tools: bool) -> None:
 async def stdio(sha: str) -> None:
     cfg = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "codeatlas.api.mcp"],
+        args=["-m", "atlas.api.mcp"],
         env={
             k: v
             for k, v in os.environ.items()

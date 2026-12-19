@@ -8,9 +8,9 @@ from typing import Any
 
 import torch
 
-from codeatlas.evaluation.ranking import ranking_metrics
-from codeatlas.retrieval.engines import SearchResult
-from codeatlas.retrieval.rerank import BGE, REVISION, rank
+from atlas.evaluation.ranking import ranking_metrics
+from atlas.retrieval.engines import SearchResult
+from atlas.retrieval.rerank import BGE, REVISION, rank
 
 
 def main() -> None:

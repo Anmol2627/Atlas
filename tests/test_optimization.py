@@ -6,9 +6,9 @@ from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from qdrant_client import QdrantClient
 
-from codeatlas.chunking.strategies import CodeChunker, expand
-from codeatlas.embeddings.providers import SPECS, Provider
-from codeatlas.retrieval.optimized import hits, open_store
+from atlas.chunking.strategies import CodeChunker, expand
+from atlas.embeddings.providers import SPECS, Provider
+from atlas.retrieval.optimized import hits, open_store
 
 
 def tokens(text: str, **kwargs: Any) -> dict[str, Any]:
@@ -90,8 +90,8 @@ def test_cache_and_isolation(tmp_path: Path) -> None:
 def test_snapshot_build() -> None:
     from unittest.mock import patch
 
-    from codeatlas.ingestion.models import Repository
-    from codeatlas.retrieval.optimized import build
+    from atlas.ingestion.models import Repository
+    from atlas.retrieval.optimized import build
 
     repo = Repository(identity="fixture", branch="main", commit="a" * 40)
     entries = {"x.py": b"def total():\n    return 42\n"}
@@ -99,9 +99,7 @@ def test_snapshot_build() -> None:
     model = Provider("code", backend=Fake())
     try:
         with (
-            patch(
-                "codeatlas.retrieval.optimized.snapshot", return_value=(repo, entries)
-            ),
+            patch("atlas.retrieval.optimized.snapshot", return_value=(repo, entries)),
             patch("transformers.AutoTokenizer.from_pretrained", return_value=tokens),
         ):
             name = build(db, model, "fixture", "ast")

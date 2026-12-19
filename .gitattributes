@@ -1,0 +1,3 @@
+benchmarks/datasets/* text eol=lf
+benchmarks/configs/* text eol=lf
+benchmarks/results/v1/* text eol=lf

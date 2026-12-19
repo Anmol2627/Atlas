@@ -1,4 +1,4 @@
-# CodeAtlas local operations
+# Atlas local operations
 
 ## Trust boundary
 
@@ -18,7 +18,7 @@ Invoke-RestMethod http://127.0.0.1:8011/ready
 Invoke-RestMethod http://127.0.0.1:9091/api/v1/targets
 ```
 
-Wait for the migration to exit successfully and services to become healthy. The first startup can take minutes. Open http://127.0.0.1:8011 and use the bootstrap key. Grafana is at http://127.0.0.1:3011 with user admin. Check CodeAtlas service and CodeAtlas pipeline. No traffic means some series have no samples. The worker exposes 9101 only within Compose. An idle worker endpoint alone cannot prove that jobs are making progress. Submit a small job and verify publication. /ready checks dependencies and grants, not model downloads.
+Wait for the migration to exit successfully and services to become healthy. The first startup can take minutes. Open http://127.0.0.1:8011 and use the bootstrap key. Grafana is at http://127.0.0.1:3011 with user admin. Check Atlas service and Atlas pipeline. No traffic means some series have no samples. The worker exposes 9101 only within Compose. An idle worker endpoint alone cannot prove that jobs are making progress. Submit a small job and verify publication. /ready checks dependencies and grants, not model downloads.
 
 If the API key is lost, replace only the dashboard digest with the SHA-256 hex digest of a new high-entropy key and recreate the API. Changing database passwords in the env file alone does not rotate initialized volumes. Coordinate database-side changes first. Rebuild existing indexes under the new secret policy before enabling readers. Purge old unmanaged snapshots separately with explicit authorization.
 

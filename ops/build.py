@@ -8,18 +8,19 @@ from pathlib import Path
 INPUTS = (
     "Dockerfile",
     "pyproject.toml",
+    "LICENSE",
     "uv.lock",
-    "src/codeatlas/*.py",
-    "src/codeatlas/*/*.py",
-    "frontend/index.html",
-    "frontend/package.json",
-    "frontend/package-lock.json",
-    "frontend/tsconfig.json",
-    "frontend/vite.config.js",
-    "frontend/public/mark.svg",
-    "frontend/src/*.ts",
-    "frontend/src/*.tsx",
-    "frontend/src/*.css",
+    "atlas/*.py",
+    "atlas/*/*.py",
+    "apps/web/index.html",
+    "apps/web/package.json",
+    "apps/web/package-lock.json",
+    "apps/web/tsconfig.json",
+    "apps/web/vite.config.js",
+    "apps/web/public/mark.svg",
+    "apps/web/src/*.ts",
+    "apps/web/src/*.tsx",
+    "apps/web/src/*.css",
     "benchmarks/results/adaptive.json",
     "benchmarks/results/incremental.json",
     "benchmarks/results/graph.json",
@@ -44,7 +45,7 @@ def main() -> None:
                 size += dest.stat().st_size
         print("Build context bytes", size, flush=True)
         subprocess.run(
-            ["docker", "build", "--progress=plain", "-t", "codeatlas:0.11.0", tmp],
+            ["docker", "build", "--progress=plain", "-t", "atlas:1.0.0", tmp],
             check=True,
         )
 

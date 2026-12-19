@@ -5,11 +5,11 @@ from typing import Any
 import pytest
 from langchain_core.embeddings import Embeddings
 
-from codeatlas.chunking.strategies import CodeChunker
-from codeatlas.embeddings.providers import Provider
-from codeatlas.ingestion.models import Repository
-from codeatlas.ingestion.snapshot import Entries
-from codeatlas.sync.plan import Manifest, prepare
+from atlas.chunking.strategies import CodeChunker
+from atlas.embeddings.providers import Provider
+from atlas.ingestion.models import Repository
+from atlas.ingestion.snapshot import Entries
+from atlas.sync.plan import Manifest, prepare
 
 
 def tokenizer(text: str, **kwargs: Any) -> dict[str, Any]:
@@ -68,9 +68,9 @@ def test_live_recovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from pgserver.postgres_server import get_server
     from qdrant_client import QdrantClient
 
-    from codeatlas.retrieval.engines import Dense, Filters, Lexical, scroll
-    from codeatlas.retrieval.optimized import open_store
-    from codeatlas.sync.index import Index, identity, published
+    from atlas.retrieval.engines import Dense, Filters, Lexical, scroll
+    from atlas.retrieval.optimized import open_store
+    from atlas.sync.index import Index, identity, published
 
     provider = Provider("mini", backend=Fake())
     splitter = CodeChunker("ast", tokenizer)
@@ -143,7 +143,7 @@ def test_live_recovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
             assert index.sync(source, provider, splitter)["status"] == "unchanged"
             import argparse
 
-            from codeatlas.retrieval import adaptive_command
+            from atlas.retrieval import adaptive_command
 
             observed = []
             monkeypatch.setenv("ATLAS_SYNC_REPOSITORY", key)

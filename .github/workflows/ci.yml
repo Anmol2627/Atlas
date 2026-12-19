@@ -1,4 +1,4 @@
-name: CodeAtlas CI
+name: Atlas CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -14,10 +14,10 @@ jobs:
         with:
           version: 0.13.6
       - run: uv sync --locked --python 3.12
-      - run: uv run --locked ruff check src tests examples benchmarks
-      - run: uv run --locked ruff format --check src tests examples
-      - run: uv run --locked mypy src tests examples
-      - run: uv run --locked coverage run --source=codeatlas -m pytest -q
+      - run: uv run --locked ruff check atlas tests examples benchmarks
+      - run: uv run --locked ruff format --check atlas tests examples
+      - run: uv run --locked mypy atlas tests examples
+      - run: uv run --locked coverage run --source=atlas -m pytest -q
       - run: uv run --locked coverage report
   container:
     runs-on: ubuntu-latest
@@ -27,4 +27,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 ops/build.py
-      - run: docker run --rm codeatlas:0.11.0 python -c "from codeatlas.api.http import create_app; assert create_app().openapi()['paths']['/health']"
+      - run: docker run --rm atlas:1.0.0 python -c "from atlas.api.http import create_app; assert create_app().openapi()['paths']['/health']"

@@ -9,7 +9,7 @@ x-env: &env
   ATLAS_LOG_JSON: "true"
   HF_HUB_DISABLE_TELEMETRY: "1"
 x-runtime: &runtime
-  image: codeatlas:0.11.0
+  image: atlas:1.0.0
   init: true
   read_only: true
   cap_drop: [ALL]
@@ -61,7 +61,7 @@ services:
   migrate:
     <<: *runtime
     environment: *env
-    command: ["python","-m","codeatlas.migrate"]
+    command: ["python","-m","atlas.migrate"]
     depends_on: {postgres: {condition: service_healthy}}
   api:
     <<: *runtime
@@ -81,7 +81,7 @@ services:
       <<: *env
       ATLAS_WORKER_METRICS_PORT: "9101"
       ATLAS_METRICS_HOST: "0.0.0.0"
-    command: ["python","-c","from codeatlas.cli import main; main()","worker"]
+    command: ["python","-c","from atlas.cli import main; main()","worker"]
     healthcheck: {test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:9101/metrics',timeout=5)"], interval: 20s, retries: 8}
   prometheus:
     image: prom/prometheus:v3.5.0

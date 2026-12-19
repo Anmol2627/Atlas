@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 
 def main() -> None:
-    if not Path("frontend/dist/index.html").is_file():
+    if not Path("apps/web/dist/index.html").is_file():
         raise SystemExit("Build the frontend first. See README.md.")
     load_dotenv(".env")
     if not os.getenv("ATLAS_DASHBOARD_ADMIN"):
@@ -25,9 +25,7 @@ def main() -> None:
         print(token, flush=True)
     else:
         print("Use the operator key matching ATLAS_DASHBOARD_ADMIN.")
-    uvicorn.run(
-        "codeatlas.api.http:create_app", factory=True, host="127.0.0.1", port=8000
-    )
+    uvicorn.run("atlas.api.http:create_app", factory=True, host="127.0.0.1", port=8000)
 
 
 if __name__ == "__main__":

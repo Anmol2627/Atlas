@@ -6,7 +6,7 @@ from langchain_core.embeddings import Embeddings
 from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient, models
 
-from codeatlas.retrieval.engines import (
+from atlas.retrieval.engines import (
     Dense,
     Filters,
     Hybrid,
@@ -119,7 +119,7 @@ def test_fusion() -> None:
 def test_metrics_with_duplicates() -> None:
     from math import log2
 
-    from codeatlas.evaluation.ranking import ranking_metrics
+    from atlas.evaluation.ranking import ranking_metrics
 
     m = ranking_metrics(["miss", "a", "a", "b"], {"a", "b"}, 3)
     assert m["precision"] == pytest.approx(1 / 3)

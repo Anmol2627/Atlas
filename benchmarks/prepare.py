@@ -5,7 +5,7 @@ import json
 import zipfile
 from pathlib import Path
 
-from codeatlas.ingestion.snapshot import MAX, fetch
+from atlas.ingestion.snapshot import MAX, fetch
 
 SETS = {
     "validation": (

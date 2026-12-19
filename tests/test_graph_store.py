@@ -9,9 +9,9 @@ from uuid import uuid4
 import pytest
 from neo4j import GraphDatabase
 
-from codeatlas.graph.build import build
-from codeatlas.graph.store import Store
-from codeatlas.ingestion.models import Repository
+from atlas.graph.build import build
+from atlas.graph.store import Store
+from atlas.ingestion.models import Repository
 
 
 def test_limits_before_io() -> None:

@@ -3,8 +3,8 @@
 from pathlib import Path
 from time import perf_counter
 
-from codeatlas.ingestion.models import LanguageName
-from codeatlas.ingestion.parser import parse
+from atlas.ingestion.models import LanguageName
+from atlas.ingestion.parser import parse
 
 languages: list[LanguageName] = ["python", "javascript", "typescript"]
 fixtures = [

@@ -20,10 +20,10 @@ import psutil
 import uvicorn
 from dotenv import load_dotenv
 
-from codeatlas.api.access import Registry
-from codeatlas.api.http import create_app
-from codeatlas.api.service import Service
-from codeatlas.sync import jobs
+from atlas.api.access import Registry
+from atlas.api.http import create_app
+from atlas.api.service import Service
+from atlas.sync import jobs
 
 
 def main() -> None:

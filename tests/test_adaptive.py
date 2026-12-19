@@ -5,11 +5,11 @@ from unittest.mock import Mock
 import pytest
 from langchain_core.documents import Document
 
-from codeatlas.generation.grounded import ABSTAIN, grounded
-from codeatlas.graph.build import digest
-from codeatlas.retrieval.adaptive import Adaptive, GraphRetriever, route
-from codeatlas.retrieval.context import assemble
-from codeatlas.retrieval.engines import Filters, Lexical
+from atlas.generation.grounded import ABSTAIN, grounded
+from atlas.graph.build import digest
+from atlas.retrieval.adaptive import Adaptive, GraphRetriever, route
+from atlas.retrieval.context import assemble
+from atlas.retrieval.engines import Filters, Lexical
 
 S = Filters(repository="repo", commit="a" * 40)
 
@@ -184,8 +184,8 @@ def test_langchain_sse(
 
     import httpx
 
-    from codeatlas.generation.grounded import LangChainChat
-    from codeatlas.retrieval.adaptive_command import output
+    from atlas.generation.grounded import LangChainChat
+    from atlas.retrieval.adaptive_command import output
 
     monkeypatch.setenv("LLM_MODEL", "test")
     monkeypatch.setenv("LLM_STREAMING", "true")

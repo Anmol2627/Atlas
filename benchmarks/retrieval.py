@@ -11,11 +11,11 @@ from typing import Any
 from qdrant_client import QdrantClient
 from run import dataset
 
-from codeatlas.chunking.strategies import CodeChunker
-from codeatlas.embeddings import Encoder
-from codeatlas.embeddings.providers import Provider
-from codeatlas.evaluation.ranking import ranking_metrics
-from codeatlas.retrieval.engines import (
+from atlas.chunking.strategies import CodeChunker
+from atlas.embeddings import Encoder
+from atlas.embeddings.providers import Provider
+from atlas.evaluation.ranking import ranking_metrics
+from atlas.retrieval.engines import (
     Dense,
     Filters,
     Hybrid,
@@ -23,7 +23,7 @@ from codeatlas.retrieval.engines import (
     Retriever,
     scroll,
 )
-from codeatlas.retrieval.optimized import open_store
+from atlas.retrieval.optimized import open_store
 
 
 def measure(

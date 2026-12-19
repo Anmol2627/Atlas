@@ -1,0 +1,23 @@
+psf/requests|src/requests/auth.py|class HTTPDigestAuth|Where is the HTTP digest challenge handled?
+psf/requests|src/requests/cookies.py|def extract_cookies_to_jar|Where does the response populate stored browser cookies?
+psf/requests|src/requests/utils.py|def guess_json_utf|Where do we detect the Unicode encoding of JSON bytes?
+encode/httpx|httpx/_decoders.py|class GZipDecoder|Where is a gzip response decompressed?
+encode/httpx|httpx/_multipart.py|class MultipartStream|Where is a multipart upload body streamed?
+pypa/packaging|src/packaging/utils.py|def parse_wheel_filename|Where are wheel archive names split into components?
+pypa/packaging|src/packaging/specifiers.py|class SpecifierSet|Where are multiple version constraints combined?
+pypa/packaging|src/packaging/requirements.py|class Requirement|Where is the dependency expression object defined?
+pallets/flask|src/flask/helpers.py|def send_from_directory|Where does the framework serve files from a directory?
+pallets/flask|src/flask/sessions.py|class SecureCookieSessionInterface|Where is signed cookie session persistence implemented?
+pallets/flask|src/flask/templating.py|def render_template_string|How can HTML be rendered from an inline template?
+pallets/click|src/click/termui.py|def confirm|Where is a yes or no terminal prompt implemented?
+pallets/click|src/click/types.py|class Choice|Where does argument parsing enforce membership in a set of choices?
+pallets/click|src/click/utils.py|def format_filename|Where are file names prepared for display?
+python-attrs/attrs|src/attr/converters.py|def optional|Where can a converter pass through None?
+python-attrs/attrs|src/attr/validators.py|def instance_of|Where is an attribute checked against an expected type?
+python-attrs/attrs|src/attr/setters.py|def frozen|Which setter prevents reassignment of frozen attributes?
+python-hyper/h11|h11/_headers.py|def normalize_and_validate|Where are HTTP headers normalized and checked?
+python-hyper/h11|h11/_readers.py|class ChunkedReader|Where is chunked transfer encoding read?
+python-hyper/h11|h11/_receivebuffer.py|class ReceiveBuffer|Where are incoming bytes buffered?
+tqdm/tqdm|tqdm/std.py|def format_interval|Where are elapsed seconds converted to a clock display?
+tqdm/tqdm|tqdm/asyncio.py|class tqdm_asyncio|Where are asynchronous iterators wrapped in progress reporting?
+tqdm/tqdm|tqdm/contrib/__init__.py|class DummyTqdmFile|Which file-like wrapper redirects writes through the progress bar?

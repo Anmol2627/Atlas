@@ -15,7 +15,7 @@ def main() -> None:
     with httpx.Client(trust_env=False, timeout=15) as client:
         api = "http://127.0.0.1:8011"
         assert client.get(api + "/ready").raise_for_status().json()["status"] == "ready"
-        assert "CodeAtlas" in client.get(api + "/").raise_for_status().text
+        assert "Atlas" in client.get(api + "/").raise_for_status().text
         denial = client.get(api + "/v1/workspace")
         assert denial.status_code == 401 and len(denial.headers["x-request-id"]) == 32
         assert (

@@ -26,7 +26,7 @@ React + TypeScript ── same-origin fetch ── FastAPI /v1
     └─ Build-time experiment summaries     └─ Operator catalog → public GitHub
 ```
 
-frontend/src/main.tsx manages navigation, credentials and snapshot selection. api.ts holds shared contracts, fetch and stream decoding. Repositories.tsx, Code.tsx, Graph.tsx and Reports.tsx own individual workflows. ui.tsx supplies native dialogs and common states. Vite loads the graph and code bundles on demand. Production FastAPI serves frontend/dist after the API and MCP routes. Hash navigation survives a page reload.
+apps/web/src/main.tsx manages navigation, credentials and snapshot selection. api.ts holds shared contracts, fetch and stream decoding. Repositories.tsx, Code.tsx, Graph.tsx and Reports.tsx own individual workflows. ui.tsx supplies native dialogs and common states. Vite loads the graph and code bundles on demand. Production FastAPI serves apps/web/dist after the API and MCP routes. Hash navigation survives a page reload.
 
 api/dashboard.py registers only GitHub URLs validated by the existing ingestion module. An explicit operator digest controls registration. A local file stores public URLs, never tokens. A successful publication updates atlas_history in the same statement as the head. atlas_requests records enqueue times. Deletion clears history and requests. The dashboard counts supported files, non-import declarations and chunks in each authorized manifest. Polling occurs every three seconds while jobs are active and every thirty seconds otherwise. These projections deserialize manifests and query Redis, which warrants profiling before larger deployments.
 
@@ -49,7 +49,7 @@ The shared service checks a requested SHA against the published head under a Pos
 
 Per process, four read threads serve at most eight outstanding reads. A 45-second deadline bounds client waiting. Running native work can continue and hold a slot after timeout. Structured read payloads are limited to 32 KiB before SDK text copies and framing. MCP HTTP requests have a 64 KiB bound. Graph queries allow four hops. Context spans at most 100 inclusive lines. BM25 rebuilding and manifest decoding per request remain scalability costs.
 
-Future DevAgent will act as the host, creating one MCP client session for CodeAtlas using only read grants. Discover tools, select a declaration UID when names collide, pin the SHA, collect small cited excerpts and check inferred edges. Treat every excerpt as untrusted input. Restart on commit_changed and reduce ranges on reduce_page_or_range. No execution or mutation capability is exposed by MCP.
+Future DevAgent will act as the host, creating one MCP client session for Atlas using only read grants. Discover tools, select a declaration UID when names collide, pin the SHA, collect small cited excerpts and check inferred edges. Treat every excerpt as untrusted input. Restart on commit_changed and reduce ranges on reduce_page_or_range. No execution or mutation capability is exposed by MCP.
 
 ## Phase 8 • Publication and recovery
 

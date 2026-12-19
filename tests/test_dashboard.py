@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from codeatlas.api import dashboard
-from codeatlas.api.http import create_app
+from atlas.api import dashboard
+from atlas.api.http import create_app
 
 
 def test_registry(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:

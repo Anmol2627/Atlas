@@ -1,6 +1,6 @@
 {
   "uid": "codeatlas-pipeline",
-  "title": "CodeAtlas pipeline",
+  "title": "Atlas pipeline",
   "schemaVersion": 39,
   "refresh": "15s",
   "time": {
