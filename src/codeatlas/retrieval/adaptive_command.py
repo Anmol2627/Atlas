@@ -29,7 +29,11 @@ def output(result: Outcome, chat: LangChainChat, generate: bool, stream: bool) -
         rerank_error=result.ranking.fallback,
         evidence=result.evidence.model_dump(),
         scores=[
-            r.model_dump(exclude={"hit": {"document"}}) for r in result.ranking.items
+            {
+                **r.model_dump(exclude={"hit": {"document"}}),
+                "graph_link": r.hit.document.metadata.get("graph_link"),
+            }
+            for r in result.ranking.items
         ],
     )
     if not result.sufficient:

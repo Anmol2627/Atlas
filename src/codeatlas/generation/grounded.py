@@ -1,5 +1,6 @@
 """Release only complete claims with evidence-backed source references."""
 
+import os
 import re
 from collections.abc import Iterator
 from typing import Protocol
@@ -27,9 +28,11 @@ class LangChainChat:
         )
         with chat_client() as chat:
             chain = prompt | chat | StrOutputParser()
-            yield from chain.stream(
-                dict(system=system, question=question, evidence=evidence)
-            )
+            values = dict(system=system, question=question, evidence=evidence)
+            if os.getenv("LLM_STREAMING", "true").lower() == "false":
+                yield chain.invoke(values)
+            else:
+                yield from chain.stream(values)
 
     def classify(self, question: str) -> str:
         return "".join(

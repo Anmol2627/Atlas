@@ -75,6 +75,8 @@ def test_expansion_and_scope() -> None:
     graph = GraphRetriever(store, docs, S)
     hits = graph.search("Who calls foo?", 3, S)
     assert [h.score for h in hits] == [0.75, 0.375]
+    assert hits[1].document.metadata["graph_link"]["depth"] == 2
+    assert "graph_link" not in docs[2].metadata
     store.query.assert_called_once_with("callers", "foo", depth=2, limit=20)
     result = Adaptive(Lexical(docs), docs, S, graph).run("Who calls foo?", Bytes(), k=3)
     assert (
@@ -83,6 +85,25 @@ def test_expansion_and_scope() -> None:
         and "bar" in result.evidence.text
     )
     assert any("graph" in x.hit.trace for x in result.ranking.items)
+    assert all(
+        "graph_link" in x.hit.document.metadata
+        for x in result.ranking.items
+        if "graph" in x.hit.trace
+    )
+    store.query.return_value = []
+    assert (
+        not Adaptive(Lexical(docs), docs, S, graph)
+        .run("Who calls nonexistent?", Bytes())
+        .sufficient
+    )
+    assert store.query.call_args.args[1] == "nonexistent"
+    store.query.return_value = [
+        dict(
+            node=dict(scope=store.key, path="two.py", offset=0, kind="Function"),
+            depth=1,
+            inferred=True,
+        )
+    ]
     with pytest.raises(PermissionError):
         graph.search("Who calls foo?", 1, Filters())
     with pytest.raises(PermissionError):
@@ -167,6 +188,7 @@ def test_langchain_sse(
     from codeatlas.retrieval.adaptive_command import output
 
     monkeypatch.setenv("LLM_MODEL", "test")
+    monkeypatch.setenv("LLM_STREAMING", "true")
     monkeypatch.setenv("LLM_URL", "http://localhost:11434/v1/chat/completions")
     monkeypatch.delenv("LLM_API_KEY", raising=False)
     docs = [doc("a.py", "foo", "def foo(): return 42")]

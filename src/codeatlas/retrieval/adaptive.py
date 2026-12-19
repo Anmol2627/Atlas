@@ -106,6 +106,13 @@ class GraphRetriever:
             for t in terms
             if t.rstrip(".") in self.names or t.rstrip(".") in self.paths
         ]
+        # Do not guess another root for an explicitly named, missing symbol.
+        requested = re.search(
+            r"(?i)\b(?:who calls|callers of|callees of|files invoke|functions call)\s+([\w$./-]+)",
+            plan.question,
+        )
+        if requested and not explicit:
+            candidates = [requested[1].rstrip(".")]
         scores: list[tuple[Document, float]] = []
         for mode in plan.modes:
             if mode not in RULES:
@@ -137,7 +144,22 @@ class GraphRetriever:
                         score = (0.75 if edge["inferred"] else 1.0) / (
                             edge["depth"] * (i + 1)
                         )
-                        scores.append((doc, score))
+                        info = dict(
+                            mode=mode,
+                            root=target,
+                            depth=edge["depth"],
+                            inferred=edge["inferred"],
+                        )
+                        scores.append(
+                            (
+                                doc.model_copy(
+                                    update={
+                                        "metadata": {**doc.metadata, "graph_link": info}
+                                    }
+                                ),
+                                score,
+                            )
+                        )
         return ranked(sorted(scores, key=lambda x: -x[1]), "graph", k, self.filters)
 
     def search(self, query: str, k: int, filters: Filters) -> list[SearchResult]:
@@ -200,9 +222,14 @@ class Adaptive:
                 re.findall(r"\x60([^\x60]+)\x60", plan.question)[:2]
             ):
                 lists[f"retry{i}"] = self.symbols.search(name, k, self.filters)
-        return (
+        combined = (
             fuse(lists, k, filters=self.filters) if len(lists) > 1 else list(seeds)
-        ), error
+        )
+        graph_docs = {h.key: h.document for h in lists.get("graph", ())}
+        for hit in combined:
+            if hit.key in graph_docs:
+                hit.document = graph_docs[hit.key]
+        return combined, error
 
     def run(
         self,
