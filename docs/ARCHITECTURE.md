@@ -1,4 +1,34 @@
-# Phase 1 architecture
+# Atlas architecture
+
+## Release layout
+
+```mermaid
+flowchart LR
+    Web[apps/web] --> API[atlas/api/http.py]
+    Agent --> MCP[atlas/api/mcp.py]
+    API --> Scope[Grants and published commit]
+    MCP --> Scope
+    Scope --> Read[atlas/api/service.py]
+    Read --> Search[Dense, BM25, fusion and routing]
+    Search --> Q[(Qdrant)]
+    Search --> G[(Neo4j)]
+    Search --> Context[Source spans and optional answers]
+    API --> Queue[Redis and RQ]
+    Queue --> Index[atlas/sync]
+    Index --> Ingest[Snapshot, Tree-sitter, chunking]
+    Ingest --> V[Versioned data]
+    V --> G
+    V --> Q
+    V --> P[(PostgreSQL head)]
+    P --> Scope
+```
+
+The package lives at the repository root under `atlas/`. REST, MCP and worker entry points remain thin Python adapters in `atlas/api` and `atlas/sync`. Parsers live with ingestion, while fusion, reranking and context assembly live with retrieval. The React app builds under `apps/web`. Operational files live under `ops`, `compose.yaml` and `compose.production.yaml`. Keeping the existing service and volume identities preserves installed data. Legacy database variables, queue names and historical paths are compatibility details.
+
+The [evaluation runner](../benchmarks/runners/release.py) calls the same splitter, LangChain embeddings and Qdrant store, lexical retriever, graph builder, router, reranker and context assembler as the application. It uses an isolated in-memory exact vector collection per strategy and repository, a benchmark-only Neo4j scope and no generation. The load stage separately exercises HTTP, permissions, storage and caching. Sampling the Python parser independently of Tree-sitter reduces coupling between labels and predictions.
+
+A commit is the key to every join. An API request selects an authorized repository, resolves its published commit and reads evidence for that version. A query that supplies a stale commit must be rejected. A code path becomes useful to an agent only when it can identify the exact bytes the agent should inspect.
+
 
 ## Phase 11 • Operational boundaries
 

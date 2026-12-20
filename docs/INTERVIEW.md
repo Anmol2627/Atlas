@@ -24,3 +24,11 @@ Use a fresh terminal and a whiteboard. For each prompt explain one trade-off, id
 ## Practice exercise
 
 Take one query with two relevant files. Write out the unique file ranking from the raw JSON, then compute Recall@5, reciprocal rank and discounted gain by hand. Compare two methods on the same row and check the first citation against the pinned commit. Find a case where a different file ranks first even though both methods achieve full recall.
+
+## Three XYZ résumé bullets
+
+- Raised file Recall@10 from 70.25% to 90.17% on 395 mostly generated questions across eight pinned Python repositories by combining hybrid retrieval, symbol lookup and bounded Neo4j traversal in Atlas.
+- Reduced mean evidence size by 31.25% from 1,823 to 1,253 tokens per query by replacing fixed-window dense retrieval with an AST-aware adaptive pipeline under the same 2,048-token budget.
+- Served 102.45 requests per second at 53.49 ms p95 with zero observed errors in a 50-user local Locust stage by caching five repeated repository searches with commit-scoped Redis keys.
+
+[Full methods and limitations](REPORT.md) · [Generated measurements](../benchmarks/results/v1/tables.md)

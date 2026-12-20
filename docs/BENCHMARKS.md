@@ -1,4 +1,9 @@
-# Phase 1 retrieval baseline
+# Atlas benchmarks
+
+## Phase 12 — frozen release evaluation
+
+Start with the [technical report](REPORT.md), [generated tables](../benchmarks/results/v1/tables.md), [raw outputs](../benchmarks/results/v1) and [reproduction guide](EVALUATION.md). The new results count distinct files from the first 20 chunks. Earlier phases report different corpora, cutoffs, retrieval units and deployment conditions. Read each in its own scope. The original 22-question synthetic fixture remains accessible with `uv run atlas benchmark`.
+
 
 ## Phase 11 • Windows reliability experiment
 
@@ -33,11 +38,11 @@ The first version used a new PostgreSQL connection, Neo4j driver and Qdrant clie
 | 25 | Warm, optimized | 1140 | 51.67 | 26.60 | 55.80 | 77.02 | 0 | 500.3 |
 | 50 | Warm, optimized | 1996 | 99.14 | 35.81 | 101.17 | 421.08 | 0 | 504.7 |
 
-All initial errors were HTTP 503. The initial 50-user p95 excludes 217 failed responses. Inspect [initial](../../benchmarks/results/load-initial.json) and [optimized](../../benchmarks/results/load.json) stage records. For the initial implementation use the original recorded results. Current code reruns the optimized workload. Memory checks stopped two attempts before traffic and both were retried serially.
+All initial errors were HTTP 503. The initial 50-user p95 excludes 217 failed responses. Inspect [initial](../benchmarks/results/load-initial.json) and [optimized](../benchmarks/results/load.json) stage records. For the initial implementation use the original recorded results. Current code reruns the optimized workload. Memory checks stopped two attempts before traffic and both were retried serially.
 
 ### Sustained optimized run
 
-[Measured 50-user run](../../benchmarks/results/load-sustained.json) with a 120-second Locust duration, including ramp, covered more than one 60-second TTL window. It recorded 11,638 completed requests in 115.017 measured seconds, 101.18 requests/s, zero recorded failures and 543.2 MiB peak API RSS. p50 was 33.31 ms, p95 was 83.90 ms and p99 was 123.61 ms. This workload meets the request count and simulated user targets. The repeating query set is intentionally cache-friendly. [Python coverage summary](../../benchmarks/results/coverage.json) records the exact denominator.
+[Measured 50-user run](../benchmarks/results/load-sustained.json) with a 120-second Locust duration, including ramp, covered more than one 60-second TTL window. It recorded 11,638 completed requests in 115.017 measured seconds, 101.18 requests/s, zero recorded failures and 543.2 MiB peak API RSS. p50 was 33.31 ms, p95 was 83.90 ms and p99 was 123.61 ms. This workload meets the request count and simulated user targets. The repeating query set is intentionally cache-friendly. [Python coverage summary](../benchmarks/results/coverage.json) records the exact denominator.
 
 ### Reproduction
 
@@ -88,7 +93,7 @@ This verifies service connectivity and job dispatch. The incremental timings bel
 
 ## Phase 8 • Controlled synchronization
 
-[Raw results](../../benchmarks/results/incremental.json) and [workload generator](../benchmarks/incremental.py). Windows, CPU MiniLM batch 16, 100 generated Python files in a separate local Git history, 300 AST chunks, temporary PostgreSQL via pgserver, persistent embedded Qdrant and an isolated local Neo4j 5.26.20 server. No generated source was executed. Each file imports another file and contains two functions. Each edit changes one numeric constant in one function. Rates refer to changed files, not changed chunks.
+[Raw results](../benchmarks/results/incremental.json) and [workload generator](../benchmarks/incremental.py). Windows, CPU MiniLM batch 16, 100 generated Python files in a separate local Git history, 300 AST chunks, temporary PostgreSQL via pgserver, persistent embedded Qdrant and an isolated local Neo4j 5.26.20 server. No generated source was executed. Each file imports another file and contains two functions. Each edit changes one numeric constant in one function. Rates refer to changed files, not changed chunks.
 
 | Changed files | Full seconds | Incremental seconds | Speedup | Parsed | Newly embedded | Reused | Equivalent |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -120,7 +125,7 @@ The naive arm mirrors fixed dense retrieval on the same files. It is a new compa
 
 **Interpretation.** On 12 structural questions, graph expansion raised mean file Recall@5 from 61.81% to 84.72%. On eight ordinary questions the router used hybrid, unchanged at 75%, while fixed dense achieved 87.5%. A query about the search command's ranking dependency recovered engines.py with expansion. The graph retrieved only two of three expected files for callers of parse. Rewriting the compound rank/assemble question lost retrieval/command.py from the top five. Depth and graph fan-out can add irrelevant context. The corrected graph-only arm had no measured Recall@5 losses against hybrid in these 20 cases.
 
-The [initial report](../../benchmarks/results/adaptive-initial.json) had graph Recall@5 of 75.83%. A plural “files invoke” question was misrouted to callees. After correcting direction, [the rerun](../../benchmarks/results/adaptive.json) recovered both caller files. This dataset influenced development and cannot serve as a held-out test. Neither overall answer quality nor final project targets were measured. The data does not justify universal graph expansion.
+The [initial report](../benchmarks/results/adaptive-initial.json) had graph Recall@5 of 75.83%. A plural “files invoke” question was misrouted to callees. After correcting direction, [the rerun](../benchmarks/results/adaptive.json) recovered both caller files. This dataset influenced development and cannot serve as a held-out test. Neither overall answer quality nor final project targets were measured. The data does not justify universal graph expansion.
 
 ### Reproduction
 
@@ -140,7 +145,7 @@ Verification on Windows passed 57 tests in 43.94 seconds with PostgreSQL and Neo
 
 ## Phase 6 • Static relationship accuracy
 
-Run `uv run python benchmarks/graph_accuracy.py` to regenerate [the report](../../benchmarks/results/graph.json). Eight short hand-written Python, JS and TS files in [the fixture](../benchmarks/graph_fixture.json) are parsed as strings. Review [the 44 directed triples](../benchmarks/graph_labels.txt) against source. Names are unique within this fixture. Each distinct source, relationship and target triple counts once, including inferred edges. No confidence calibration is measured. Unknown receiver obj.ping() has no established target. By contrast Child().execute() has a known method in the fixture, so missing it counts against recall.
+Run `uv run python benchmarks/graph_accuracy.py` to regenerate [the report](../benchmarks/results/graph.json). Eight short hand-written Python, JS and TS files in [the fixture](../benchmarks/graph_fixture.json) are parsed as strings. Review [the 44 directed triples](../benchmarks/graph_labels.txt) against source. Names are unique within this fixture. Each distinct source, relationship and target triple counts once, including inferred edges. No confidence calibration is measured. Unknown receiver obj.ping() has no established target. By contrast Child().execute() has a known method in the fixture, so missing it counts against recall.
 
 | Relationship | Correct / emitted / expected | Precision | Recall |
 |---|---:|---:|---:|
@@ -178,7 +183,7 @@ Skip the two CUDA setup lines for CPU FP32. CPU and GPU timings are not intercha
 
 **Protocol** — 60 existing Python questions over more-itertools recipes.py, 119 MiniLM AST children. Each query has one target function-name byte. Rebuild an in-memory exact Qdrant collection and BM25, fuse the first 50 from each channel with RRF constant 60, then freeze the first 50 fused hits under ignored data/. No test questions or generation. Compare identical lists with and without BGE. This differs from Phase 4 HNSW runs.
 
-Batch size 4, longest-first pair truncation at 512 tokens, descending raw logits. The first 20 scores are shared since 20 is a batch boundary. Elapsed scoring time includes tokenization, inference and copying logits to CPU. The 50-pair measurement includes the 20-pair prefix and the remaining 30. No extrapolation. Timings exclude retrieval, sorting, assembly and cold start. They are one pass per query on a shared machine, not end-to-end service latency. The [per-query report](../../benchmarks/results/reranking-validation.json) includes shared retrieval time. A rank of zero denotes absence from the candidate pool. Missing targets contribute zero at the metric cutoff.
+Batch size 4, longest-first pair truncation at 512 tokens, descending raw logits. The first 20 scores are shared since 20 is a batch boundary. Elapsed scoring time includes tokenization, inference and copying logits to CPU. The 50-pair measurement includes the 20-pair prefix and the remaining 30. No extrapolation. Timings exclude retrieval, sorting, assembly and cold start. They are one pass per query on a shared machine, not end-to-end service latency. The [per-query report](../benchmarks/results/reranking-validation.json) includes shared retrieval time. A rank of zero denotes absence from the candidate pool. Missing targets contribute zero at the metric cutoff.
 
 Each arm assembles the first five ranked children using a 1,024-token cl100k_base evidence budget. Context hit means the target byte actually appeared in a citation, including via expansion. The runner reconstructs rendered evidence from the original snapshot, verifies lines and offsets, rejects overlapping ranges and recounts tokens. An inference failure aborts the measurement to avoid labeling fallback as BGE.
 
@@ -223,7 +228,7 @@ Each method received a warm-up. Timed queries rotated execution order and exclud
 
 Qdrant reported 119/119 and 393/393 indexed vectors with m=16, ef_construct=100, ef=128 and 10 KiB scan and indexing thresholds. Mean top-ten neighbor overlap versus exact search was 100% and 99.75% respectively. Exact and approximate dense relevance metrics agreed on both splits. Exact median times were 31.66 and 26.71 ms. These small corpora do not show a consistent ANN speedup.
 
-Hybrid brought 'Transform the values in a record' from outside the dense top ten to third, with BM25 rank five. It demoted the isTruthy definition from first to eighth. See the trace walkthrough in LEARNING_LOG.md. Inspect [Python ranks](../../benchmarks/results/retrieval-validation-hnsw.json) and [TypeScript ranks](../../benchmarks/results/retrieval-test-hnsw.json) before generalizing. Final regression tests passed 35/35 in 29.45 s.
+Hybrid brought 'Transform the values in a record' from outside the dense top ten to third, with BM25 rank five. It demoted the isTruthy definition from first to eighth. See the trace walkthrough in LEARNING_LOG.md. Inspect [Python ranks](../benchmarks/results/retrieval-validation-hnsw.json) and [TypeScript ranks](../benchmarks/results/retrieval-test-hnsw.json) before generalizing. Final regression tests passed 35/35 in 29.45 s.
 
 ## Phase 3 • Declaration retrieval protocol
 
@@ -241,7 +246,7 @@ The selector returned ATLAS_STRATEGY=ast, ATLAS_MODEL=mini and ATLAS_BATCH=4 bef
 
 ### Reproduction
 
-Held-out evaluation ran once with `uv run python benchmarks/run.py ast mini --split test`. Across 49 TypeScript files, 393 children and 40 queries the selected configuration reached 9/40 first hits (22.5%), 20/40 top-five hits (50%) and 0.3300 MRR@5. Measured embedding rate was 7.15 children/s, median query time 41.5 ms, p95 51.0 ms and peak working set 505 MiB. See [the held-out records](../../benchmarks/results/test-ast-mini.json). Some system activity including test and type-check processes overlapped timing runs. Times are observations, not service-level guarantees.
+Held-out evaluation ran once with `uv run python benchmarks/run.py ast mini --split test`. Across 49 TypeScript files, 393 children and 40 queries the selected configuration reached 9/40 first hits (22.5%), 20/40 top-five hits (50%) and 0.3300 MRR@5. Measured embedding rate was 7.15 children/s, median query time 41.5 ms, p95 51.0 ms and peak working set 505 MiB. See [the held-out records](../benchmarks/results/test-ast-mini.json). Some system activity including test and type-check processes overlapped timing runs. Times are observations, not service-level guarantees.
 
 For example, arrayFirst and arrayAt were misses. Overload signatures and leading JSDoc can lie outside the implementation node. This could separate descriptive language from the target. The score also penalizes retrieving an overload instead of the implementation. These are hypotheses to study with a fresh split. No alternative was scored on this test. The selection is provisional and unsuited to an unconditional production rollout.
 

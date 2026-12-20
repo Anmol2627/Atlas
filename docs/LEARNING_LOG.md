@@ -1,5 +1,24 @@
 # Atlas learning log
 
+## Phase 12 — making a defensible claim
+
+**Experimental design.** Decide what counts as a success before ranking anything. A declaration task asks whether a particular byte is in a returned chunk. A localization task asks which file to open. Both are useful and can give different answers on the same query.
+
+**Ablation.** Keep the query, labels, repository commit and encoder fixed. Change the chunker. Next, keep the chunks fixed and change the encoder. When you compare adaptive with hybrid, remember that several routing behaviors change together. To isolate traversal alone you would need another arm with identical routing and no graph.
+
+**Validation and leakage.** Choose on validation. Evaluate once on different repositories. Reading final errors and redesigning the router for those examples turns them into development data. Model pretraining may already contain public code. A repository split cannot rule that out. Generated queries repeat templates and often expose identifiers. Report that bias and the semantic subset.
+
+**Math exercise.** Suppose two files matter and the first relevant file ranks second, the other seventh. Recall@5 is 1/2, Recall@10 is 1 and reciprocal rank is 1/2. nDCG discounts lower ranks using 1/log₂(rank + 1) and divides by the gain of an ideal list. For an illustrative change from 60% to 75%, the absolute gain is 15 percentage points. The relative gain is (75 − 60) / 60 = 25%. Relative gain is undefined at a zero baseline.
+
+**Confidence intervals.** Resample eight repositories with replacement. For each draw, include every query from each sampled repository and compute the paired mean change. Sort the 2,000 draws and take the 2.5th and 97.5th percentiles. This describes variability under this resampling design. It cannot correct biased labels, model contamination or unrepresentative languages.
+
+**Observed failure.** Adaptive search found a relevant file within ten results on 21 of 23 semantic questions. The expected declaration appeared in the assembled evidence only 16 times. All 23 local outputs failed the JSON-line contract. File retrieval, evidence selection and generation each need their own tests.
+
+**Resume writing.** State the outcome X, the measured evidence Y and the mechanism Z. Name the workload. If the result concerns a warm cache on one laptop, keep that qualifier. Avoid presenting a target as an achievement.
+
+**Lab.** Complete the [hand calculation](INTERVIEW.md), reproduce the report in a separate directory and explain why a file can be validly cited yet irrelevant. Record one failure and propose a follow-up validation experiment before changing the algorithm.
+
+
 ## Phase 11 • Production engineering
 
 A container packages a process and its dependencies. Compose gives related containers a network where service names work as hostnames. The API connects to postgres:5432. A browser uses the published loopback port 8011. Each container has its own localhost.

@@ -1,4 +1,11 @@
-# Roadmap
+# Atlas roadmap
+
+## Phase 12 — local v1 release candidate
+
+The public identity is Atlas at Anmol2627/Atlas. The [evaluation plan](EVALUATION.md) covers versioned snapshots, controlled ablations and replayable outputs. The [technical report](REPORT.md) records achieved results and remaining targets. Public release, hosted CI verification and a release tag require explicit owner approval.
+
+Open research includes independently reviewed issue localization, multilingual repository-level cases, free-form answer judgments and a larger corpus. Preserve this corpus as a regression suite after viewing results. Select a fresh holdout for future tuning claims. The 30-repository and 500,000-line goals remain scale targets.
+
 
 ## Phase 11 • Production-oriented local deployment
 

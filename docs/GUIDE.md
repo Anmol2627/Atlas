@@ -204,7 +204,7 @@ uv run python benchmarks/fetch_reranker.py
 uv run atlas search $collection "Where is reciprocal rank fusion implemented?" --rerank --candidates 20 --dense-k 50 --sparse-k 50 -k 5 --context --budget 1024
 ```
 
-BGE is opt-in. The download needs about 2.3 GB plus runtime space. Search reads local weights only. The first use of a tiktoken encoding can download its vocabulary. See [.env.example](.env.example) for defaults. CLI flags override the environment. The candidate cap must cover top-k and cannot create hits beyond those returned by the retriever. Symbol lookup always bypasses scoring.
+BGE is opt-in. The download needs about 2.3 GB plus runtime space. Search reads local weights only. The first use of a tiktoken encoding can download its vocabulary. See [.env.example](../.env.example) for defaults. CLI flags override the environment. The candidate cap must cover top-k and cannot create hits beyond those returned by the retriever. Symbol lookup always bypasses scoring.
 
 With `--context`, read `text` for exact source, `tokens` for the evidence count, and join `citations[].rank` to `scores[].final_rank`. A score row can have no citation if it overlaps or exceeds the budget. Without context, search emits individual hits. Check stderr or the context JSON's `fallback` when rerank scores are null. Only `--generate` sends the question and bounded text to the configured chat endpoint. Confirm it is appropriate for your repository before use. Match ATLAS_CONTEXT_ENCODING to the generator and reserve room for instructions, question and response separately.
 
@@ -289,4 +289,4 @@ Copy .env.example to .env in this project if needed. Environment variables overr
 
 To enable chat, configure LLM_MODEL and LLM_URL for a trusted OpenAI-compatible chat completions endpoint. Set LLM_API_KEY only if required. Add `--generate` to ask. This sends the question and retrieved code to the endpoint and could incur charges. Review the source for secrets first. Treat generated text as untrusted and check citations.
 
-See [architecture](ARCHITECTURE.md), [decisions](DECISIONS.md), [benchmark](BENCHMARKS.md), [learning notes](LEARNING_LOG.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).
+See [architecture](ARCHITECTURE.md), [decisions](DECISIONS.md), [benchmark](BENCHMARKS.md), [learning notes](LEARNING_LOG.md), [roadmap](ROADMAP.md) and [changes](../CHANGELOG.md).

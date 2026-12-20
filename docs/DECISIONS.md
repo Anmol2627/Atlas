@@ -1,4 +1,19 @@
-# Phase 1 decisions
+# Atlas decisions
+
+## Phase 12 — comparison and release contract
+
+| Choice | Alternative | Trade-off |
+|---|---|---|
+| Atlas distribution, Python imports and CLI, apps/web dashboard | Retain a second old package | One supported namespace makes installation simpler. Imports and pending jobs need migration. |
+| Keep existing PostgreSQL identities, environment variable and Compose volume names | Rename persisted storage | Existing data remains accessible. Operators see legacy identifiers. |
+| Use a source-derived Python oracle on eight new repositories | Recycle the TypeScript set | The split excludes prior tuning repositories. New labels favor explicit names and statically visible imports. |
+| Rank distinct files from 20 chunks | Let several chunks consume separate slots | Better matches file localization. It changes the denominator compared with older declaration tasks. |
+| Separate reranking and adaptive branches from hybrid | Stack all changes at once | Enables a direct comparison against hybrid. The adaptive branch still bundles routing, decomposition, exact symbol search and graph expansion. |
+| Resample whole repositories | Treat each templated question as independent | Preserves within-project dependence. Eight projects give limited precision. |
+| Extractive file answers and a local symbol pilot | Paid or external generation | Source support is directly checkable. Free-form correctness remains unmeasured. |
+
+LangChain provides document, splitting, embedding and vector-store interfaces. The release harness uses explicit code for byte-range checks, repository grouping and ranking metrics because the task needs auditable labels and paired comparisons. The license is MIT for the project source. No model weights or downloaded repository archives ship in the release.
+
 
 ## Phase 11 • Review findings and trade-offs
 

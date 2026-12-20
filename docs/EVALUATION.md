@@ -46,7 +46,7 @@ uv run python benchmarks/runners/release.py load
 uv run python benchmarks/runners/release.py report
 ```
 
-For the separate optional symbol-answer pilot, use an already downloaded llama3.2:1b model with Ollama serving only on 127.0.0.1:11434. Compare the digest returned by /api/tags with answers.json first. The stage refuses to pull models. Run `uv run python benchmarks/runners/release.py answers` after ablation and regenerate the report. The selected 23 questions are the entire semantic stratum. LangChain sends only the question, fixed instructions and assembled adaptive evidence to the loopback endpoint. No tool execution is enabled. Temperature zero does not ensure identical output across devices. Absence of answers.json leaves generation unmeasured.
+For the separate optional symbol-answer pilot, use an already downloaded llama3.2:1b model with Ollama serving only on 127.0.0.1:11434. Compare the digest returned by /api/tags with answers.json first. The stage refuses to pull models. It sends one short warmup request before timed questions. A transport error or empty model response fails the pilot instead of being scored as a model abstention. Run `uv run python benchmarks/runners/release.py answers` after ablation and regenerate the report. The selected 23 questions are the entire semantic stratum. The local adapter sends only the question, fixed instructions and assembled adaptive evidence to the loopback endpoint. No tool execution is enabled. The native [Ollama chat API](https://docs.ollama.com/api/chat) lets the pilot set [num_predict](https://docs.ollama.com/modelfile) to 128 tokens with seed 42. The exercise tests the grounding gate and model, while the production OpenAI-compatible transport is separate. Temperature zero does not ensure identical output across devices. Absence of answers.json leaves generation unmeasured.
 
 New files go under ignored `data/repeat`. Use a new `--output` directory consistently for another trial. A partial run cannot establish final performance. A failed repository can be retried by specifying its exact slug to `benchmarks/runners/evaluate.py` with ATLAS_RESULTS set to the same output directory, the same hardware and PYTHONHASHSEED=42. Never discard failures based on relevance. Preserve all logs privately and record restarts.
 
@@ -71,3 +71,15 @@ New files go under ignored `data/repeat`. Use a new `--output` directory consist
 Use a question ID to join the corresponding JSONL row to a repository JSON row. A row holds five arms. Each lists paths ordered by first occurrence, retrieval milliseconds, context tokens, graph contributions and citation arrays. Citation fields are path, first line, last line, starting byte, exclusive ending byte and validity. Lines start at one. The top-level source pin provides the commit. Check the decoded UTF-8 slice in the local cached source against GitHub at that SHA. Raw JSON contains no repository bodies or generated prose.
 
 The controlled benchmark seed fixes question sampling, cluster bootstrap and the Python hash seed. The load client seeds its random wait sequence after ramp-up. Thread scheduling, device kernels, random temporary IDs, cache warmth and service timing still vary. Keep the original measurements available and publish fresh runs separately.
+
+## Verify with the live service dependencies
+
+In a dedicated development environment with the four local services running and the MiniLM cache populated, run the commands below. The test process uses temporary repositories, an isolated queue and scoped graph records. Do not print configuration values. The coverage command measures only the main pytest process.
+
+```powershell
+uv run --locked python -c "from dotenv import dotenv_values; import os,sys,coverage; v=dotenv_values('.env'); os.environ.update(ATLAS_LIVE_API='1',ATLAS_TEST_NEO4J_URI=v['NEO4J_URI'],ATLAS_TEST_NEO4J_PASSWORD=v['NEO4J_PASSWORD'],HF_HUB_OFFLINE='1'); cov=coverage.Coverage(source=['atlas']); cov.start(); import pytest; rc=pytest.main(['-q']); cov.stop(); cov.save(); cov.report(); sys.exit(rc)"
+npm.cmd --prefix apps/web run build
+npm.cmd --prefix apps/web run verify
+```
+
+The browser check uses installed Chrome by default (or set `$env:ATLAS_TEST_BROWSER="msedge"` for Edge) and a real temporary Git repository. The CLI baseline can also be exercised with [the local demo](DEMO.md). The [coverage summary](../benchmarks/results/v1/coverage.json) excludes browser JavaScript, spawned workers and subprocess-only Python lines.
