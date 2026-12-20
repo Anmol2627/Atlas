@@ -47,11 +47,11 @@ def metrics(x, gold):
     )
 
 
-def interval(rows, arm):
+def interval(rows, arm, baseline="fixed"):
     # Paired cluster bootstrap. Keep all queries from each sampled project.
     groups = []
     for slug in CFG["test"]:
-        vals = [r[arm]["r10"] - r["fixed"]["r10"] for r in rows if r["repo"] == slug]
+        vals = [r[arm]["r10"] - r[baseline]["r10"] for r in rows if r["repo"] == slug]
         groups.append((sum(vals), len(vals)))
     rng = random.Random(CFG["seed"])
     draws = []
@@ -144,6 +144,36 @@ def main():
         lines.append(
             f"|{kind}|{len(group)}|"
             + "".join(f"{mean(r[a]['r10'] for r in group):.3f}|" for a in ARMS)
+        )
+    lines += [
+        "",
+        "## Paired changes from hybrid",
+        "",
+        "Worse and better count strict changes in file Recall@10. The final column lists the five largest drops, breaking ties by question ID.",
+        "",
+        "|Arm|Better|Tied|Worse|Change (pp)|95% paired interval (pp)|Worst IDs|",
+        "|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for arm in ("rerank", "adaptive"):
+        deltas = sorted((r[arm]["r10"] - r["hybrid"]["r10"], r["id"]) for r in rows)
+        lo, hi = interval(rows, arm, "hybrid")
+        worst = [str(i) for delta, i in deltas if delta < 0][:5]
+        lines.append(
+            f"|{arm}|{sum(x > 0 for x, _ in deltas)}|{sum(x == 0 for x, _ in deltas)}|{sum(x < 0 for x, _ in deltas)}|{100 * mean(x for x, _ in deltas):+.2f}|{lo:+.2f} to {hi:+.2f}|{', '.join(worst)}|"
+        )
+    lines += [
+        "",
+        "## Repository sensitivity",
+        "",
+        "Graph use counts questions with a graph contribution among adaptive candidates. Latency is p95 for adaptive retrieval.",
+        "",
+        "|Repository|Questions|Fixed chunks|AST chunks|Hybrid R@10|Adaptive R@10|Graph use|p95 ms|",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for run in runs:
+        group = [x for x in rows if x["repo"] == run["repo"]]
+        lines.append(
+            f"|{run['repo']}|{len(group)}|{run['chunks']['fixed']}|{run['chunks']['ast']}|{mean(x['hybrid']['r10'] for x in group):.3f}|{mean(x['adaptive']['r10'] for x in group):.3f}|{sum(x['adaptive']['graph'] > 0 for x in group)}|{percentile([x['adaptive']['ms'] for x in group], 0.95):.1f}|"
         )
     lines += [
         "",
@@ -242,6 +272,28 @@ def main():
         (50, True),
     ]:
         raise ValueError("incomplete load test")
+    if (OUT / "answers.json").is_file():
+        generated = json.loads((OUT / "answers.json").read_bytes())
+        predictions = generated["rows"]
+        semantic = [q for q in questions if q["kind"] == "semantic"]
+        if [(x["id"], x["expected"]) for x in predictions] != [
+            (q["id"], q["anchor"].split()[-1]) for q in semantic
+        ]:
+            raise ValueError("partial answer set")
+        for x in predictions:
+            if x["correct"] != (x["prediction"] == x["expected"]):
+                raise ValueError("mismatched prediction")
+        answered = sum(x["cited"] for x in predictions)
+        lines += [
+            "",
+            "## Local symbol answers",
+            "",
+            f"{generated['model']} via Ollama {generated['version']}, adaptive evidence, {len(predictions)} semantic questions.",
+            "",
+            "|Expected declaration available|Exact answers|Emitted answers|Declared in cited span|Valid spans on emitted answers|",
+            "|---:|---:|---:|---:|---:|",
+            f"|{sum(x['available'] for x in predictions)}|{sum(x['correct'] for x in predictions)}|{answered}|{sum(x['supported'] for x in predictions)}|{answered}|",
+        ]
     (OUT / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf8", newline="\n"
     )

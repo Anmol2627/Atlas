@@ -62,3 +62,29 @@ def test_independent_labels(monkeypatch: pytest.MonkeyPatch) -> None:
     assert labels["tests"] == {"tests/test_fee.py"}
     assert labels["dependencies"] == labels["symbol"] == {"src/pkg/core.py"}
     assert labels["cross_file"] == set(files)
+
+
+def test_symbol_support_is_separate_from_correctness(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "runners"))
+    runner = runpy.run_path(str(ROOT / "runners/answers.py"))
+    from atlas.retrieval.context import Citation, Evidence
+
+    code = "def amount(): return 2"
+    cite = Citation(
+        repository="fixture",
+        commit="b" * 40,
+        path="utils.py",
+        start=1,
+        end=1,
+        start_byte=0,
+        end_byte=len(code),
+        rank=1,
+    )
+    evidence = Evidence(citations=[cite], text=cite.label + "\n" + code, tokens=10)
+    score = runner["score"](evidence, "amount " + cite.label, "fee")
+    assert score["supported"] and not score["correct"]
+    score = runner["score"](evidence, "fee " + cite.label, "fee")
+    assert score["correct"] and not score["supported"]
+    assert not runner["score"](evidence, runner["ABSTAIN"], "fee")["cited"]

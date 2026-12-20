@@ -14,7 +14,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "stage",
-        choices=["prepare", "validate", "ablate", "incremental", "load", "report"],
+        choices=[
+            "prepare",
+            "validate",
+            "ablate",
+            "incremental",
+            "load",
+            "answers",
+            "report",
+        ],
     )
     parser.add_argument("--output", type=Path, default=Path("data/repeat"))
     args = parser.parse_args()
@@ -47,6 +55,8 @@ def main():
         case "load":
             env["ATLAS_LOAD_REPORT"] = "load-v1.json"
             run("run_load")
+        case "answers":
+            run("runners/answers")
         case "report":
             run("runners/report")
 
