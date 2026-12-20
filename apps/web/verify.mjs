@@ -82,7 +82,9 @@ try {
     if ((await fetch(base + "/health").catch(() => null))?.ok) break;
     await wait(1000);
   }
-  browser = await chromium.launch({ channel: "chrome", headless: true });
+  const channel = process.env.ATLAS_TEST_BROWSER || "chrome";
+  if (!["chrome", "msedge"].includes(channel)) throw Error("Unknown browser");
+  browser = await chromium.launch({ channel, headless: true });
   const page = await browser.newPage({
     viewport: { width: 1440, height: 950 },
   });
@@ -174,6 +176,9 @@ try {
   await expect(page.locator(".viewer")).toBeVisible();
   await photo("atlas-graph");
   await go("Benchmarks");
+  await expect(
+    page.getByText("Atlas v1 \u00b7 File localization"),
+  ).toBeVisible();
   await expect(page.getByText("Held-out retrieval")).toBeVisible();
   await go("MCP & API");
   await expect(page.getByText("get_call_graph")).toBeVisible();

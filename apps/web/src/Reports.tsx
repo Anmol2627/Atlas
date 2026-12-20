@@ -22,6 +22,19 @@ import { Layers } from "./Layers";
 declare const __REPORT__: {
   commit: string;
   device: string;
+  release: Record<
+    string,
+    {
+      r5: number;
+      r10: number;
+      mrr: number;
+      ndcg: number;
+      top1: number;
+      median: number;
+      p95: number;
+      tokens: number;
+    }
+  >;
   modes: Record<
     string,
     { recall5: number; mrr5: number; ndcg5: number; median_ms: number }
@@ -41,6 +54,9 @@ declare const __REPORT__: {
 const report = __REPORT__;
 const percent = (n: number) => (n * 100).toFixed(1) + "%";
 const names: Record<string, string> = {
+  fixed: "Fixed windows",
+  ast: "AST dense",
+  rerank: "Hybrid + reranker",
   naive: "Naive RAG",
   hybrid: "Hybrid",
   reranked: "Reranked",
@@ -162,8 +178,8 @@ export function Overview({
           <div>
             <h2>Connect your workspace</h2>
             <p>
-              Use your Atlas API key to explore repositories, search code
-              and trace dependencies.
+              Use your Atlas API key to explore repositories, search code and
+              trace dependencies.
             </p>
             <button className="primary" onClick={connect}>
               <KeyRound />
@@ -253,6 +269,48 @@ export function Benchmarks() {
           report.commit.slice(0, 8)
         }
       />
+      <section className="panel">
+        <h2>Atlas v1 · File localization</h2>
+        <p className="small mb-4">
+          395 questions across eight Python repositories · 23 hand-written and
+          372 generated. The first occurrence of each file counts. Latency
+          excludes context assembly.
+        </p>
+        <div className="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Pipeline</th>
+                <th>Recall@5</th>
+                <th>Recall@10</th>
+                <th>MRR@10</th>
+                <th>nDCG@10</th>
+                <th>Top 1</th>
+                <th>Median</th>
+                <th>p95</th>
+                <th>Mean tokens</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(report.release).map(([k, v]) => (
+                <tr key={k}>
+                  <td>{label(k)}</td>
+                  <td>{percent(v.r5)}</td>
+                  <td>{percent(v.r10)}</td>
+                  <td>{v.mrr.toFixed(3)}</td>
+                  <td>{v.ndcg.toFixed(3)}</td>
+                  <td>{percent(v.top1)}</td>
+                  <td>{v.median.toFixed(1)} ms</td>
+                  <td>{v.p95.toFixed(1)} ms</td>
+                  <td>{Math.round(v.tokens)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="small">Source · benchmarks/results/v1/summary.json</p>
+      </section>
+      <h2>Earlier experiments</h2>
       <Stats />
       <Chart />
       <section className="panel">
@@ -360,10 +418,7 @@ const tools = {
 export function Docs() {
   return (
     <>
-      <Heading
-        title="MCP & API"
-        sub="Integrate Atlas with tools and agents."
-      />
+      <Heading title="MCP & API" sub="Integrate Atlas with tools and agents." />
       <div className="split">
         <section className="panel">
           <h2 className="row">

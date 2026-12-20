@@ -13,6 +13,7 @@ const adaptive = load("adaptive");
 const report = {
   commit: adaptive.commit,
   device: adaptive.device,
+  release: load("v1/summary"),
   modes: adaptive.summary.all,
   indexing: load("incremental"),
   retrieval: load("retrieval-test-hnsw").summary,

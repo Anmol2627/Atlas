@@ -1,0 +1,467 @@
+{
+  "scope": "atlas, main pytest process on Windows, live API, MCP and Neo4j enabled",
+  "coverage_py": "7.13.1",
+  "test_result": "81 passed, 1 warning in 164.56s (0:02:44)",
+  "totals": {
+    "covered_lines": 2623,
+    "num_statements": 3199,
+    "percent_covered": 81.99437324163802,
+    "percent_covered_display": "82",
+    "missing_lines": 576,
+    "excluded_lines": 22,
+    "percent_statements_covered": 81.99437324163802,
+    "percent_statements_covered_display": "82"
+  },
+  "files": {
+    "atlas/__init__.py": {
+      "covered_lines": 0,
+      "num_statements": 0,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "atlas/api/__init__.py": {
+      "covered_lines": 0,
+      "num_statements": 0,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "atlas/api/access.py": {
+      "covered_lines": 41,
+      "num_statements": 48,
+      "percent_covered": 85.41666666666667,
+      "percent_covered_display": "85",
+      "missing_lines": 7,
+      "excluded_lines": 0,
+      "percent_statements_covered": 85.41666666666667,
+      "percent_statements_covered_display": "85"
+    },
+    "atlas/api/cache.py": {
+      "covered_lines": 44,
+      "num_statements": 46,
+      "percent_covered": 95.65217391304348,
+      "percent_covered_display": "96",
+      "missing_lines": 2,
+      "excluded_lines": 0,
+      "percent_statements_covered": 95.65217391304348,
+      "percent_statements_covered_display": "96"
+    },
+    "atlas/api/contracts.py": {
+      "covered_lines": 79,
+      "num_statements": 79,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "atlas/api/dashboard.py": {
+      "covered_lines": 141,
+      "num_statements": 158,
+      "percent_covered": 89.24050632911393,
+      "percent_covered_display": "89",
+      "missing_lines": 17,
+      "excluded_lines": 0,
+      "percent_statements_covered": 89.24050632911393,
+      "percent_statements_covered_display": "89"
+    },
+    "atlas/api/http.py": {
+      "covered_lines": 119,
+      "num_statements": 130,
+      "percent_covered": 91.53846153846153,
+      "percent_covered_display": "92",
+      "missing_lines": 11,
+      "excluded_lines": 0,
+      "percent_statements_covered": 91.53846153846153,
+      "percent_statements_covered_display": "92"
+    },
+    "atlas/api/mcp.py": {
+      "covered_lines": 46,
+      "num_statements": 54,
+      "percent_covered": 85.18518518518519,
+      "percent_covered_display": "85",
+      "missing_lines": 8,
+      "excluded_lines": 0,
+      "percent_statements_covered": 85.18518518518519,
+      "percent_statements_covered_display": "85"
+    },
+    "atlas/api/service.py": {
+      "covered_lines": 181,
+      "num_statements": 206,
+      "percent_covered": 87.86407766990291,
+      "percent_covered_display": "88",
+      "missing_lines": 25,
+      "excluded_lines": 0,
+      "percent_statements_covered": 87.86407766990291,
+      "percent_statements_covered_display": "88"
+    },
+    "atlas/chunking/__init__.py": {
+      "covered_lines": 36,
+      "num_statements": 37,
+      "percent_covered": 97.29729729729729,
+      "percent_covered_display": "97",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 97.29729729729729,
+      "percent_statements_covered_display": "97"
+    },
+    "atlas/chunking/strategies.py": {
+      "covered_lines": 84,
+      "num_statements": 90,
+      "percent_covered": 93.33333333333333,
+      "percent_covered_display": "93",
+      "missing_lines": 6,
+      "excluded_lines": 3,
+      "percent_statements_covered": 93.33333333333333,
+      "percent_statements_covered_display": "93"
+    },
+    "atlas/cli.py": {
+      "covered_lines": 0,
+      "num_statements": 123,
+      "percent_covered": 0.0,
+      "percent_covered_display": "0",
+      "missing_lines": 123,
+      "excluded_lines": 0,
+      "percent_statements_covered": 0.0,
+      "percent_statements_covered_display": "0"
+    },
+    "atlas/embeddings/__init__.py": {
+      "covered_lines": 13,
+      "num_statements": 13,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "atlas/embeddings/providers.py": {
+      "covered_lines": 69,
+      "num_statements": 124,
+      "percent_covered": 55.645161290322584,
+      "percent_covered_display": "56",
+      "missing_lines": 55,
+      "excluded_lines": 5,
+      "percent_statements_covered": 55.645161290322584,
+      "percent_statements_covered_display": "56"
+    },
+    "atlas/evaluation/__init__.py": {
+      "covered_lines": 14,
+      "num_statements": 29,
+      "percent_covered": 48.275862068965516,
+      "percent_covered_display": "48",
+      "missing_lines": 15,
+      "excluded_lines": 0,
+      "percent_statements_covered": 48.275862068965516,
+      "percent_statements_covered_display": "48"
+    },
+    "atlas/evaluation/ranking.py": {
+      "covered_lines": 11,
+      "num_statements": 12,
+      "percent_covered": 91.66666666666667,
+      "percent_covered_display": "92",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 91.66666666666667,
+      "percent_statements_covered_display": "92"
+    },
+    "atlas/generation/__init__.py": {
+      "covered_lines": 27,
+      "num_statements": 28,
+      "percent_covered": 96.42857142857143,
+      "percent_covered_display": "96",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 96.42857142857143,
+      "percent_statements_covered_display": "96"
+    },
+    "atlas/generation/grounded.py": {
+      "covered_lines": 74,
+      "num_statements": 80,
+      "percent_covered": 92.5,
+      "percent_covered_display": "92",
+      "missing_lines": 6,
+      "excluded_lines": 3,
+      "percent_statements_covered": 92.5,
+      "percent_statements_covered_display": "92"
+    },
+    "atlas/graph/__init__.py": {
+      "covered_lines": 0,
+      "num_statements": 0,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "atlas/graph/build.py": {
+      "covered_lines": 201,
+      "num_statements": 206,
+      "percent_covered": 97.57281553398059,
+      "percent_covered_display": "98",
+      "missing_lines": 5,
+      "excluded_lines": 0,
+      "percent_statements_covered": 97.57281553398059,
+      "percent_statements_covered_display": "98"
+    },
+    "atlas/graph/command.py": {
+      "covered_lines": 0,
+      "num_statements": 33,
+      "percent_covered": 0.0,
+      "percent_covered_display": "0",
+      "missing_lines": 33,
+      "excluded_lines": 0,
+      "percent_statements_covered": 0.0,
+      "percent_statements_covered_display": "0"
+    },
+    "atlas/graph/store.py": {
+      "covered_lines": 64,
+      "num_statements": 66,
+      "percent_covered": 96.96969696969697,
+      "percent_covered_display": "97",
+      "missing_lines": 2,
+      "excluded_lines": 0,
+      "percent_statements_covered": 96.96969696969697,
+      "percent_statements_covered_display": "97"
+    },
+    "atlas/ingestion/__init__.py": {
+      "covered_lines": 38,
+      "num_statements": 43,
+      "percent_covered": 88.37209302325581,
+      "percent_covered_display": "88",
+      "missing_lines": 5,
+      "excluded_lines": 0,
+      "percent_statements_covered": 88.37209302325581,
+      "percent_statements_covered_display": "88"
+    },
+    "atlas/ingestion/command.py": {
+      "covered_lines": 19,
+      "num_statements": 29,
+      "percent_covered": 65.51724137931035,
+      "percent_covered_display": "66",
+      "missing_lines": 10,
+      "excluded_lines": 0,
+      "percent_statements_covered": 65.51724137931035,
+      "percent_statements_covered_display": "66"
+    },
+    "atlas/ingestion/models.py": {
+      "covered_lines": 31,
+      "num_statements": 31,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "atlas/ingestion/parser.py": {
+      "covered_lines": 51,
+      "num_statements": 52,
+      "percent_covered": 98.07692307692308,
+      "percent_covered_display": "98",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 98.07692307692308,
+      "percent_statements_covered_display": "98"
+    },
+    "atlas/ingestion/pipeline.py": {
+      "covered_lines": 97,
+      "num_statements": 102,
+      "percent_covered": 95.09803921568627,
+      "percent_covered_display": "95",
+      "missing_lines": 5,
+      "excluded_lines": 0,
+      "percent_statements_covered": 95.09803921568627,
+      "percent_statements_covered_display": "95"
+    },
+    "atlas/ingestion/snapshot.py": {
+      "covered_lines": 82,
+      "num_statements": 131,
+      "percent_covered": 62.595419847328245,
+      "percent_covered_display": "63",
+      "missing_lines": 49,
+      "excluded_lines": 0,
+      "percent_statements_covered": 62.595419847328245,
+      "percent_statements_covered_display": "63"
+    },
+    "atlas/migrate.py": {
+      "covered_lines": 0,
+      "num_statements": 9,
+      "percent_covered": 0.0,
+      "percent_covered_display": "0",
+      "missing_lines": 9,
+      "excluded_lines": 0,
+      "percent_statements_covered": 0.0,
+      "percent_statements_covered_display": "0"
+    },
+    "atlas/ops.py": {
+      "covered_lines": 129,
+      "num_statements": 136,
+      "percent_covered": 94.8529411764706,
+      "percent_covered_display": "95",
+      "missing_lines": 7,
+      "excluded_lines": 0,
+      "percent_statements_covered": 94.8529411764706,
+      "percent_statements_covered_display": "95"
+    },
+    "atlas/retrieval/__init__.py": {
+      "covered_lines": 36,
+      "num_statements": 39,
+      "percent_covered": 92.3076923076923,
+      "percent_covered_display": "92",
+      "missing_lines": 3,
+      "excluded_lines": 0,
+      "percent_statements_covered": 92.3076923076923,
+      "percent_statements_covered_display": "92"
+    },
+    "atlas/retrieval/adaptive.py": {
+      "covered_lines": 138,
+      "num_statements": 155,
+      "percent_covered": 89.03225806451613,
+      "percent_covered_display": "89",
+      "missing_lines": 17,
+      "excluded_lines": 0,
+      "percent_statements_covered": 89.03225806451613,
+      "percent_statements_covered_display": "89"
+    },
+    "atlas/retrieval/adaptive_command.py": {
+      "covered_lines": 38,
+      "num_statements": 64,
+      "percent_covered": 59.375,
+      "percent_covered_display": "59",
+      "missing_lines": 26,
+      "excluded_lines": 0,
+      "percent_statements_covered": 59.375,
+      "percent_statements_covered_display": "59"
+    },
+    "atlas/retrieval/command.py": {
+      "covered_lines": 43,
+      "num_statements": 68,
+      "percent_covered": 63.23529411764706,
+      "percent_covered_display": "63",
+      "missing_lines": 25,
+      "excluded_lines": 0,
+      "percent_statements_covered": 63.23529411764706,
+      "percent_statements_covered_display": "63"
+    },
+    "atlas/retrieval/context.py": {
+      "covered_lines": 72,
+      "num_statements": 73,
+      "percent_covered": 98.63013698630137,
+      "percent_covered_display": "99",
+      "missing_lines": 1,
+      "excluded_lines": 3,
+      "percent_statements_covered": 98.63013698630137,
+      "percent_statements_covered_display": "99"
+    },
+    "atlas/retrieval/engines.py": {
+      "covered_lines": 134,
+      "num_statements": 139,
+      "percent_covered": 96.40287769784173,
+      "percent_covered_display": "96",
+      "missing_lines": 5,
+      "excluded_lines": 5,
+      "percent_statements_covered": 96.40287769784173,
+      "percent_statements_covered_display": "96"
+    },
+    "atlas/retrieval/optimized.py": {
+      "covered_lines": 50,
+      "num_statements": 68,
+      "percent_covered": 73.52941176470588,
+      "percent_covered_display": "74",
+      "missing_lines": 18,
+      "excluded_lines": 0,
+      "percent_statements_covered": 73.52941176470588,
+      "percent_statements_covered_display": "74"
+    },
+    "atlas/retrieval/rerank.py": {
+      "covered_lines": 53,
+      "num_statements": 80,
+      "percent_covered": 66.25,
+      "percent_covered_display": "66",
+      "missing_lines": 27,
+      "excluded_lines": 3,
+      "percent_statements_covered": 66.25,
+      "percent_statements_covered_display": "66"
+    },
+    "atlas/safety.py": {
+      "covered_lines": 12,
+      "num_statements": 12,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "atlas/sync/__init__.py": {
+      "covered_lines": 0,
+      "num_statements": 0,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "atlas/sync/command.py": {
+      "covered_lines": 0,
+      "num_statements": 30,
+      "percent_covered": 0.0,
+      "percent_covered_display": "0",
+      "missing_lines": 30,
+      "excluded_lines": 0,
+      "percent_statements_covered": 0.0,
+      "percent_statements_covered_display": "0"
+    },
+    "atlas/sync/index.py": {
+      "covered_lines": 110,
+      "num_statements": 115,
+      "percent_covered": 95.65217391304348,
+      "percent_covered_display": "96",
+      "missing_lines": 5,
+      "excluded_lines": 0,
+      "percent_statements_covered": 95.65217391304348,
+      "percent_statements_covered_display": "96"
+    },
+    "atlas/sync/jobs.py": {
+      "covered_lines": 91,
+      "num_statements": 97,
+      "percent_covered": 93.81443298969072,
+      "percent_covered_display": "94",
+      "missing_lines": 6,
+      "excluded_lines": 0,
+      "percent_statements_covered": 93.81443298969072,
+      "percent_statements_covered_display": "94"
+    },
+    "atlas/sync/plan.py": {
+      "covered_lines": 121,
+      "num_statements": 124,
+      "percent_covered": 97.58064516129032,
+      "percent_covered_display": "98",
+      "missing_lines": 3,
+      "excluded_lines": 0,
+      "percent_statements_covered": 97.58064516129032,
+      "percent_statements_covered_display": "98"
+    },
+    "atlas/sync/webhook.py": {
+      "covered_lines": 34,
+      "num_statements": 40,
+      "percent_covered": 85.0,
+      "percent_covered_display": "85",
+      "missing_lines": 6,
+      "excluded_lines": 0,
+      "percent_statements_covered": 85.0,
+      "percent_statements_covered_display": "85"
+    }
+  }
+}

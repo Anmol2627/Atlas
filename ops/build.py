@@ -21,6 +21,7 @@ INPUTS = (
     "apps/web/src/*.ts",
     "apps/web/src/*.tsx",
     "apps/web/src/*.css",
+    "benchmarks/results/v1/summary.json",
     "benchmarks/results/adaptive.json",
     "benchmarks/results/incremental.json",
     "benchmarks/results/graph.json",

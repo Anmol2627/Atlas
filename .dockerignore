@@ -26,6 +26,9 @@ apps/web/public/*
 benchmarks/*
 !benchmarks/results/
 benchmarks/results/*
+!benchmarks/results/v1/
+benchmarks/results/v1/*
+!benchmarks/results/v1/summary.json
 !benchmarks/results/adaptive.json
 !benchmarks/results/incremental.json
 !benchmarks/results/retrieval-test-hnsw.json

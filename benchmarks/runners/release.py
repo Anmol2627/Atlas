@@ -26,7 +26,8 @@ def main():
     )
     parser.add_argument("--output", type=Path, default=Path("data/repeat"))
     args = parser.parse_args()
-    load_dotenv()
+    if args.stage in {"incremental", "load", "ablate"}:
+        load_dotenv()
     args.output.mkdir(parents=True, exist_ok=True)
     env = dict(
         os.environ, ATLAS_RESULTS=str(args.output), PYTHONHASHSEED=str(CFG["seed"])

@@ -1,0 +1,504 @@
+{
+  "summary": {
+    "split": "validation",
+    "model": "mini",
+    "strategy": "recursive",
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+    "commit": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+    "chunks": 108,
+    "queries": 60,
+    "batch": 4,
+    "size": 192,
+    "overlap_fixed": 32,
+    "embedding_seconds": 28.173261600000842,
+    "chunks_per_second": 3.8334219705678936,
+    "median_ms": 63.0977000000712,
+    "p95_ms": 91.56070000244654,
+    "peak_mib": 498.7734375,
+    "hit1": 0.5666666666666667,
+    "hit5": 0.95,
+    "mrr5": 0.7219444444444444
+  },
+  "results": [
+    {
+      "query": "Get the first N elements as a list",
+      "path": "more_itertools/recipes.py",
+      "byte": 2306,
+      "rank": 1,
+      "latency_ms": 77.7979000013147,
+      "context_bytes": 1619
+    },
+    {
+      "query": "Apply a function to an increasing sequence of integers",
+      "path": "more_itertools/recipes.py",
+      "byte": 2622,
+      "rank": 1,
+      "latency_ms": 65.8259999981965,
+      "context_bytes": 2095
+    },
+    {
+      "query": "Retrieve the final N items of a stream",
+      "path": "more_itertools/recipes.py",
+      "byte": 3132,
+      "rank": 3,
+      "latency_ms": 60.16449999879114,
+      "context_bytes": 2432
+    },
+    {
+      "query": "Advance an iterator without saving the values",
+      "path": "more_itertools/recipes.py",
+      "byte": 3472,
+      "rank": 1,
+      "latency_ms": 62.10740000096848,
+      "context_bytes": 2540
+    },
+    {
+      "query": "Return one element by position or a default",
+      "path": "more_itertools/recipes.py",
+      "byte": 4652,
+      "rank": 2,
+      "latency_ms": 56.29849999968428,
+      "context_bytes": 1716
+    },
+    {
+      "query": "Check whether every element has the same key",
+      "path": "more_itertools/recipes.py",
+      "byte": 4886,
+      "rank": 1,
+      "latency_ms": 59.83300000298186,
+      "context_bytes": 2433
+    },
+    {
+      "query": "Count how often a predicate holds",
+      "path": "more_itertools/recipes.py",
+      "byte": 5515,
+      "rank": 2,
+      "latency_ms": 71.20469999790657,
+      "context_bytes": 3012
+    },
+    {
+      "query": "Continue a finite iterator indefinitely with null placeholders",
+      "path": "more_itertools/recipes.py",
+      "byte": 5761,
+      "rank": 0,
+      "latency_ms": 61.63119999837363,
+      "context_bytes": 2998
+    },
+    {
+      "query": "Replay the entire sequence a specified number of times",
+      "path": "more_itertools/recipes.py",
+      "byte": 6116,
+      "rank": 3,
+      "latency_ms": 56.14699999932782,
+      "context_bytes": 2314
+    },
+    {
+      "query": "Sum products of corresponding vector elements",
+      "path": "more_itertools/recipes.py",
+      "byte": 6332,
+      "rank": 1,
+      "latency_ms": 57.720899996638764,
+      "context_bytes": 2106
+    },
+    {
+      "query": "Remove one level of nesting from a list of lists",
+      "path": "more_itertools/recipes.py",
+      "byte": 6796,
+      "rank": 1,
+      "latency_ms": 59.05260000145063,
+      "context_bytes": 2107
+    },
+    {
+      "query": "Invoke a callable repeatedly with the same arguments",
+      "path": "more_itertools/recipes.py",
+      "byte": 7103,
+      "rank": 1,
+      "latency_ms": 65.87220000074012,
+      "context_bytes": 2146
+    },
+    {
+      "query": "Produce overlapping pairs of consecutive values",
+      "path": "more_itertools/recipes.py",
+      "byte": 7867,
+      "rank": 0,
+      "latency_ms": 60.08780000047409,
+      "context_bytes": 2042
+    },
+    {
+      "query": "Divide input into fixed length groups with configurable incomplete group handling",
+      "path": "more_itertools/recipes.py",
+      "byte": 8071,
+      "rank": 1,
+      "latency_ms": 97.53579999960493,
+      "context_bytes": 2599
+    },
+    {
+      "query": "Take turns yielding from multiple iterables until all are exhausted",
+      "path": "more_itertools/recipes.py",
+      "byte": 9445,
+      "rank": 1,
+      "latency_ms": 92.99710000050254,
+      "context_bytes": 2784
+    },
+    {
+      "query": "Split input into false and true streams using a predicate",
+      "path": "more_itertools/recipes.py",
+      "byte": 10041,
+      "rank": 3,
+      "latency_ms": 100.95949999958975,
+      "context_bytes": 2718
+    },
+    {
+      "query": "Generate every subset including the empty set",
+      "path": "more_itertools/recipes.py",
+      "byte": 11295,
+      "rank": 2,
+      "latency_ms": 77.38699999754317,
+      "context_bytes": 2202
+    },
+    {
+      "query": "Deduplicate globally while keeping encounter order",
+      "path": "more_itertools/recipes.py",
+      "byte": 11994,
+      "rank": 4,
+      "latency_ms": 71.50760000149603,
+      "context_bytes": 2179
+    },
+    {
+      "query": "Collapse consecutive equal elements only",
+      "path": "more_itertools/recipes.py",
+      "byte": 13157,
+      "rank": 0,
+      "latency_ms": 67.80430000071647,
+      "context_bytes": 2277
+    },
+    {
+      "query": "Sort and remove duplicates from possibly unhashable elements",
+      "path": "more_itertools/recipes.py",
+      "byte": 13575,
+      "rank": 5,
+      "latency_ms": 67.31690000015078,
+      "context_bytes": 2179
+    },
+    {
+      "query": "Keep calling a function until it throws the specified exception",
+      "path": "more_itertools/recipes.py",
+      "byte": 14173,
+      "rank": 1,
+      "latency_ms": 72.56319999942207,
+      "context_bytes": 2360
+    },
+    {
+      "query": "Find the first matching value or a fallback",
+      "path": "more_itertools/recipes.py",
+      "byte": 15219,
+      "rank": 1,
+      "latency_ms": 71.68480000109412,
+      "context_bytes": 2328
+    },
+    {
+      "query": "Sample one tuple from a Cartesian product",
+      "path": "more_itertools/recipes.py",
+      "byte": 15732,
+      "rank": 1,
+      "latency_ms": 56.02300000100513,
+      "context_bytes": 2062
+    },
+    {
+      "query": "Randomly reorder a selection without repeating positions",
+      "path": "more_itertools/recipes.py",
+      "byte": 16420,
+      "rank": 5,
+      "latency_ms": 59.365299999626586,
+      "context_bytes": 2534
+    },
+    {
+      "query": "Pick an ordered-by-position sample without replacement",
+      "path": "more_itertools/recipes.py",
+      "byte": 16931,
+      "rank": 4,
+      "latency_ms": 62.501299998984905,
+      "context_bytes": 2704
+    },
+    {
+      "query": "Draw a sorted sample allowing repeated positions",
+      "path": "more_itertools/recipes.py",
+      "byte": 17371,
+      "rank": 2,
+      "latency_ms": 63.790700001845835,
+      "context_bytes": 2679
+    },
+    {
+      "query": "Find a combination by its lexicographic index",
+      "path": "more_itertools/recipes.py",
+      "byte": 17923,
+      "rank": 1,
+      "latency_ms": 63.64519999988261,
+      "context_bytes": 2664
+    },
+    {
+      "query": "Put one new value before an existing iterable",
+      "path": "more_itertools/recipes.py",
+      "byte": 18839,
+      "rank": 1,
+      "latency_ms": 67.22599999920931,
+      "context_bytes": 2119
+    },
+    {
+      "query": "Apply a discrete convolution kernel to a signal",
+      "path": "more_itertools/recipes.py",
+      "byte": 19203,
+      "rank": 1,
+      "latency_ms": 91.56070000244654,
+      "context_bytes": 2438
+    },
+    {
+      "query": "Split at the first failure of a predicate preserving the boundary item",
+      "path": "more_itertools/recipes.py",
+      "byte": 20943,
+      "rank": 1,
+      "latency_ms": 69.61640000008629,
+      "context_bytes": 2576
+    },
+    {
+      "query": "Yield consecutive overlapping triples",
+      "path": "more_itertools/recipes.py",
+      "byte": 21560,
+      "rank": 1,
+      "latency_ms": 66.96519999968586,
+      "context_bytes": 2442
+    },
+    {
+      "query": "Generate moving windows of a requested width",
+      "path": "more_itertools/recipes.py",
+      "byte": 22473,
+      "rank": 2,
+      "latency_ms": 59.0200000006007,
+      "context_bytes": 1907
+    },
+    {
+      "query": "Enumerate contiguous nonempty slices",
+      "path": "more_itertools/recipes.py",
+      "byte": 23166,
+      "rank": 1,
+      "latency_ms": 58.40469999748166,
+      "context_bytes": 2437
+    },
+    {
+      "query": "Build polynomial coefficients from known zeros",
+      "path": "more_itertools/recipes.py",
+      "byte": 23594,
+      "rank": 2,
+      "latency_ms": 68.60919999962789,
+      "context_bytes": 2493
+    },
+    {
+      "query": "Find all indices where a target value occurs",
+      "path": "more_itertools/recipes.py",
+      "byte": 24292,
+      "rank": 2,
+      "latency_ms": 57.15019999843207,
+      "context_bytes": 2332
+    },
+    {
+      "query": "List primes below a bound",
+      "path": "more_itertools/recipes.py",
+      "byte": 25866,
+      "rank": 1,
+      "latency_ms": 64.41699999777484,
+      "context_bytes": 1548
+    },
+    {
+      "query": "Turn matrix rows into columns",
+      "path": "more_itertools/recipes.py",
+      "byte": 27523,
+      "rank": 2,
+      "latency_ms": 70.82590000209166,
+      "context_bytes": 2541
+    },
+    {
+      "query": "Change a tensor's dimensions",
+      "path": "more_itertools/recipes.py",
+      "byte": 28466,
+      "rank": 4,
+      "latency_ms": 81.60940000016126,
+      "context_bytes": 2515
+    },
+    {
+      "query": "Multiply two matrices",
+      "path": "more_itertools/recipes.py",
+      "byte": 30038,
+      "rank": 1,
+      "latency_ms": 59.16380000053323,
+      "context_bytes": 2402
+    },
+    {
+      "query": "Yield prime factors of an integer",
+      "path": "more_itertools/recipes.py",
+      "byte": 30926,
+      "rank": 1,
+      "latency_ms": 85.17320000100881,
+      "context_bytes": 1449
+    },
+    {
+      "query": "Compute the value of a polynomial at a point",
+      "path": "more_itertools/recipes.py",
+      "byte": 31703,
+      "rank": 1,
+      "latency_ms": 66.74240000211284,
+      "context_bytes": 2493
+    },
+    {
+      "query": "Add the squares of sequence elements",
+      "path": "more_itertools/recipes.py",
+      "byte": 32352,
+      "rank": 1,
+      "latency_ms": 86.66820000144071,
+      "context_bytes": 1583
+    },
+    {
+      "query": "Differentiate a polynomial represented by coefficients",
+      "path": "more_itertools/recipes.py",
+      "byte": 32606,
+      "rank": 1,
+      "latency_ms": 62.55020000025979,
+      "context_bytes": 2271
+    },
+    {
+      "query": "Count positive integers relatively prime to a number",
+      "path": "more_itertools/recipes.py",
+      "byte": 33193,
+      "rank": 1,
+      "latency_ms": 74.21670000258018,
+      "context_bytes": 1450
+    },
+    {
+      "query": "Test whether one integer is prime",
+      "path": "more_itertools/recipes.py",
+      "byte": 34891,
+      "rank": 1,
+      "latency_ms": 79.91599999877508,
+      "context_bytes": 1562
+    },
+    {
+      "query": "Run a loop a fixed number of times without an index",
+      "path": "more_itertools/recipes.py",
+      "byte": 36257,
+      "rank": 2,
+      "latency_ms": 70.26910000058706,
+      "context_bytes": 2346
+    },
+    {
+      "query": "Count arrangements with repeated categories",
+      "path": "more_itertools/recipes.py",
+      "byte": 36505,
+      "rank": 2,
+      "latency_ms": 47.56419999830541,
+      "context_bytes": 2569
+    },
+    {
+      "query": "Track the middle value as observations arrive",
+      "path": "more_itertools/recipes.py",
+      "byte": 39530,
+      "rank": 3,
+      "latency_ms": 49.07929999899352,
+      "context_bytes": 2080
+    },
+    {
+      "query": "Compute a moving arithmetic average",
+      "path": "more_itertools/recipes.py",
+      "byte": 41127,
+      "rank": 1,
+      "latency_ms": 55.56290000095032,
+      "context_bytes": 2156
+    },
+    {
+      "query": "Maintain the smallest element over a rolling interval",
+      "path": "more_itertools/recipes.py",
+      "byte": 42607,
+      "rank": 1,
+      "latency_ms": 52.27820000072825,
+      "context_bytes": 2215
+    },
+    {
+      "query": "Maintain the largest element over a rolling interval",
+      "path": "more_itertools/recipes.py",
+      "byte": 43960,
+      "rank": 1,
+      "latency_ms": 55.809099998441525,
+      "context_bytes": 2369
+    },
+    {
+      "query": "Compute streaming summary statistics",
+      "path": "more_itertools/recipes.py",
+      "byte": 44993,
+      "rank": 1,
+      "latency_ms": 59.766999998828396,
+      "context_bytes": 1800
+    },
+    {
+      "query": "Shuffle so no element stays in its original position",
+      "path": "more_itertools/recipes.py",
+      "byte": 45981,
+      "rank": 1,
+      "latency_ms": 62.52450000101817,
+      "context_bytes": 2772
+    },
+    {
+      "query": "Which internal window implementation uses slices of iterators?",
+      "path": "more_itertools/recipes.py",
+      "byte": 21990,
+      "rank": 1,
+      "latency_ms": 57.490600000164704,
+      "context_bytes": 2433
+    },
+    {
+      "query": "Which helper uses a double ended queue for windows?",
+      "path": "more_itertools/recipes.py",
+      "byte": 22230,
+      "rank": 2,
+      "latency_ms": 53.670499997679144,
+      "context_bytes": 2164
+    },
+    {
+      "query": "Which internal routine flattens tensor dimensions?",
+      "path": "more_itertools/recipes.py",
+      "byte": 28080,
+      "rank": 2,
+      "latency_ms": 54.82560000018566,
+      "context_bytes": 2370
+    },
+    {
+      "query": "Where is Pollard factorization implemented?",
+      "path": "more_itertools/recipes.py",
+      "byte": 30450,
+      "rank": 1,
+      "latency_ms": 49.172200000612065,
+      "context_bytes": 2117
+    },
+    {
+      "query": "Remove factors of two with a bit shift",
+      "path": "more_itertools/recipes.py",
+      "byte": 34241,
+      "rank": 1,
+      "latency_ms": 59.51999999888358,
+      "context_bytes": 1518
+    },
+    {
+      "query": "Which helper performs a strong probable primality test?",
+      "path": "more_itertools/recipes.py",
+      "byte": 34427,
+      "rank": 3,
+      "latency_ms": 59.93060000037076,
+      "context_bytes": 2151
+    },
+    {
+      "query": "Which internal helper handles median with a bounded window?",
+      "path": "more_itertools/recipes.py",
+      "byte": 39080,
+      "rank": 2,
+      "latency_ms": 66.52019999819458,
+      "context_bytes": 2411
+    }
+  ]
+}

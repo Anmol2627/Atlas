@@ -3,6 +3,9 @@
 import json
 import re
 import runpy
+import shutil
+import subprocess
+import sys
 import tomllib
 from pathlib import Path
 
@@ -83,8 +86,38 @@ def test_symbol_support_is_separate_from_correctness(
         rank=1,
     )
     evidence = Evidence(citations=[cite], text=cite.label + "\n" + code, tokens=10)
+    diagnose = runner["diagnose"]
+    refusal = runner["ABSTAIN"]
+    assert diagnose("No JSON", evidence, refusal) == "invalid_json_line"
+    assert diagnose("{}", evidence, refusal) == "invalid_schema"
+    assert (
+        diagnose('{"source":1,"quote":"else","claim":"amount"}', evidence, refusal)
+        == "invalid_quote"
+    )
     score = runner["score"](evidence, "amount " + cite.label, "fee")
     assert score["supported"] and not score["correct"]
     score = runner["score"](evidence, "fee " + cite.label, "fee")
     assert score["correct"] and not score["supported"]
     assert not runner["score"](evidence, runner["ABSTAIN"], "fee")["cited"]
+
+
+def test_published_tables_replay_offline(tmp_path: Path) -> None:
+    results = ROOT / "results/v1"
+    for raw in results.glob("*.json"):
+        if raw.name != "summary.json":
+            shutil.copyfile(raw, tmp_path / raw.name)
+    subprocess.run(
+        [
+            sys.executable,
+            "benchmarks/runners/release.py",
+            "report",
+            "--output",
+            str(tmp_path),
+        ],
+        check=True,
+        timeout=60,
+    )
+    for name in ("summary.json", "tables.md", "recall.svg"):
+        assert (results / name).read_text(encoding="utf8") == (
+            tmp_path / name
+        ).read_text(encoding="utf8")
