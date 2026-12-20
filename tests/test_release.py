@@ -1,0 +1,64 @@
+"""Offline contracts for the Atlas evaluation and published evidence."""
+
+import json
+import re
+import runpy
+import tomllib
+from pathlib import Path
+
+import pytest
+
+ROOT = Path("benchmarks")
+DATA = ROOT / "datasets"
+
+
+def test_release_split_and_labels() -> None:
+    cfg = tomllib.loads((ROOT / "configs/release.toml").read_text())
+    pins = json.loads((DATA / "repos.json").read_bytes())
+    cases = list(map(json.loads, (DATA / "questions.jsonl").read_bytes().splitlines()))
+    assert set(cfg["test"]) == set(pins) == {q["repo"] for q in cases}
+    assert set(pins).isdisjoint(
+        {"more-itertools/more-itertools", "sindresorhus/ts-extras"}
+    )
+    assert all(re.fullmatch("[a-f0-9]{40}", x["commit"]) for x in pins.values())
+    assert len(cases) == 395 == len({(q["repo"], q["query"]) for q in cases})
+    assert [q["id"] for q in cases] == list(range(1, len(cases) + 1))
+    assert all(q["gold"] and q["gold"] == sorted(set(q["gold"])) for q in cases)
+
+
+def test_release_scoring(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "runners"))
+    report = runpy.run_path(str(ROOT / "runners/report.py"))
+    row = dict(
+        paths=["b.py", "a.py"],
+        ms=4,
+        tokens=12,
+        graph=0,
+        citations=[["b.py", 1, 1, 0, 3, True]],
+    )
+    score = report["metrics"](row, ["a.py"])
+    assert score["correct"] == 0 and score["supported"] == 1
+    assert score["mrr"] == 0.5 and score["r5"] == 1
+    assert report["metrics"]({**row, "citations": []}, ["b.py"])["correct"] == 0
+    for patch in ({"tokens": 2049}, {"paths": ["a.py", "a.py"]}, {"ms": float("nan")}):
+        with pytest.raises(ValueError):
+            report["metrics"]({**row, **patch}, ["a.py"])
+    rows = [
+        dict(repo=r, fixed={"r10": 0.5}, ast={"r10": 0.75})
+        for r in report["CFG"]["test"]
+    ]
+    assert report["interval"](rows, "ast") == [25, 25]
+
+
+def test_independent_labels(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "runners"))
+    tasks = runpy.run_path(str(ROOT / "runners/labels.py"))["tasks"]
+    files = {
+        "src/pkg/core.py": "class Price: pass",
+        "src/pkg/ui.py": "from .core import Price",
+        "tests/test_fee.py": "from pkg.core import Price\nPrice()",
+    }
+    labels = {k: set(gold) for k, _, gold in tasks(files)}
+    assert labels["tests"] == {"tests/test_fee.py"}
+    assert labels["dependencies"] == labels["symbol"] == {"src/pkg/core.py"}
+    assert labels["cross_file"] == set(files)

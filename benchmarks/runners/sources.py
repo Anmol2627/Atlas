@@ -47,12 +47,10 @@ def sources(slug, pin):
 def fetch():
     CACHE.mkdir(exist_ok=True, parents=True)
     DATA.mkdir(exist_ok=True)
-    pins = json.loads(PINS.read_bytes()) if PINS.exists() else {}
+    pins = json.loads(PINS.read_bytes())
     for slug in CFG["test"]:
-        pin, files = sources(slug, pins.get(slug, {}))
+        pin, _ = sources(slug, pins[slug])
         print(slug, pin, flush=True)
-        pins[slug] = pin
-    PINS.write_bytes(encode(pins))
 
 
 if __name__ == "__main__":

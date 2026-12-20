@@ -3,6 +3,7 @@
 import json
 import math
 import os
+import random
 import time
 from collections import Counter
 from pathlib import Path
@@ -19,6 +20,7 @@ modes: Counter[str] = Counter()
 @events.spawning_complete.add_listener
 def ready(user_count, **kwargs):
     global start
+    random.seed(int(os.getenv("PYTHONHASHSEED", "42")))
     start = time.perf_counter()
 
 

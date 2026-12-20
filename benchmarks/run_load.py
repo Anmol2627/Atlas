@@ -105,7 +105,7 @@ def main() -> None:
         or Path(report).name != report
     ):
         raise ValueError("Use a local load*.json filename")
-    output = Path("benchmarks/results") / report
+    output = Path(os.getenv("ATLAS_RESULTS", "benchmarks/results")) / report
     sustained = os.getenv("ATLAS_SUSTAINED") == "1"
     durations = 120 if sustained else 25
     info["stage_duration_s"] = durations
