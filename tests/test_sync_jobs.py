@@ -16,7 +16,7 @@ from atlas.sync import jobs
 from atlas.sync.webhook import app
 
 
-def test_push_and_worker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_push_and_worker(pg_data: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     client = TestClient(app)
     redis = FakeRedis()
     queue = Queue("codeatlas", connection=redis, serializer=JSONSerializer)
@@ -57,7 +57,7 @@ def test_push_and_worker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     )
     assert post(body | {"ref": "refs/heads/dev"}).json() == {"status": "ignored"}
     assert len(queue) == 0
-    with get_server(tmp_path / "db") as server:
+    with get_server(pg_data) as server:
         monkeypatch.setenv("CODEATLAS_DATABASE_URL", server.get_uri())
         first = post(body)
         assert first.status_code == 202 and first.json() == post(body).json()

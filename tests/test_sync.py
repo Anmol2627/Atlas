@@ -60,7 +60,9 @@ def test_relink_and_cache() -> None:
 @pytest.mark.skipif(
     not os.getenv("ATLAS_TEST_NEO4J_URI"), reason="requires isolated Neo4j"
 )
-def test_live_recovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_live_recovery(
+    tmp_path: Path, pg_data: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     import subprocess
     from contextlib import closing
 
@@ -106,7 +108,7 @@ def test_live_recovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     source = str(root)
     key = identity(source)
     with (
-        get_server(tmp_path / "db") as server,
+        get_server(pg_data) as server,
         closing(QdrantClient(":memory:")) as db,
         GraphDatabase.driver(
             os.environ["ATLAS_TEST_NEO4J_URI"],

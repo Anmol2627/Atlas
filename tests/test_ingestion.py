@@ -134,10 +134,10 @@ def test_local(tmp_path: Path) -> None:
     assert local(tmp_path)[0].branch is None
 
 
-def test_database(tmp_path: Path) -> None:
+def test_database(pg_data: Path) -> None:
     from pgserver.postgres_server import get_server
 
-    with get_server(tmp_path / "db") as server:
+    with get_server(pg_data) as server:
         url = server.get_uri()
         report = analyze(REPO, {"a.py": b"def f(): pass"})
         save(report, url)
