@@ -1,6 +1,6 @@
 # Atlas 1.0.0 release candidate
 
-Prepared locally for [Anmol2627/Atlas](https://github.com/Anmol2627/Atlas). No remote publication, hosted deployment or Git tag is implied.
+[Atlas](https://github.com/Anmol2627/Atlas) is available as source for local use. These notes describe the release candidate. A stable release and hosted deployment remain pending.
 
 ## What ships
 
@@ -25,4 +25,4 @@ The local Llama 3.2 1B pilot produced zero accepted symbol answers on 23 prompts
 
 The deployment assumes a single trusted local operator and isolated storage. Search quality is workload-specific. The v1 study covers filtered Python snapshots and synthetic structural question templates. JavaScript and TypeScript support has fixture tests, without a v1 repository-wide quality estimate. Read the [reproduction guide](docs/EVALUATION.md) before reusing results. Review model and repository terms independently of the [source license](LICENSE).
 
-Before a public release, verify the GitHub repository settings and private reporting route, review the staged public files, run hosted CI with owner approval and decide on the release tag. Keep real keys, repository bodies, model weights, generated databases and environment files out of the release.
+Before a public release, verify the GitHub repository settings and private reporting route, review the staged public files, review hosted CI results and decide on the release tag. Keep real keys, repository bodies, model weights, generated databases and environment files out of the release.

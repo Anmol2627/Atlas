@@ -110,12 +110,12 @@ The synchronization comparison changes 1, 5 or 10 files in a 100-file synthetic 
 | Traceable measurements | Pass for this protocol | [Inputs](../benchmarks/datasets), [raw outcomes](../benchmarks/results/v1), [tables](../benchmarks/results/v1/tables.md) and diagnostic failures are retained. |
 | Installation and demo | Local pass | Locked install, CLI, Docker image smoke, live REST and MCP tests, Edge desktop and mobile-width workflows. |
 | Documentation | Prepared | [Main guide](../README.md), [demo](DEMO.md), [security](../SECURITY.md), [release notes](../RELEASE_NOTES.md) and [résumé evidence](INTERVIEW.md). |
-| Public v1 | Pending | Generation pilot failed. Owner review, hosted CI and external release approval remain open. |
+| Stable v1 release | Pending | Generation pilot failed. Review hosted CI and resolve release blockers before tagging. |
 | Independent explanation | Pending student attempt | Complete the exercise and respond to the interview questions in [practice](INTERVIEW.md). |
 
 The full Python suite passed 81 tests with one Starlette/AnyIO deprecation warning. [Coverage](../benchmarks/results/v1/coverage.json) was 2,623 of 3,199 Python statements (81.99%) in the main process. After the final diagnostics and answer data were added, the five release tests passed separately, including offline regeneration of the chart and tables. A shared Windows pytest temporary directory caused a permission error during one rerun. A fresh local base directory and disabled cache provider resolved it. The test suite does not measure browser code coverage.
 
-A locked offline sync worked after an earlier Windows lock on the retired launcher cleared. The local CLI returned celsius.py lines 1–2 first and reproduced the historical 22-question fixture scores. The built atlas:1.0.0 image served the UI, OpenAPI docs and health endpoint and denied an unauthenticated workspace request with HTTP 401. The first Chrome launch exited before testing. Edge passed all seven pages including the temporary repository lifecycle and mobile-width checks. The complete production Compose stack was not redeployed for v1. No artifact was published.
+A locked offline sync worked after an earlier Windows lock on the retired launcher cleared. The local CLI returned celsius.py lines 1–2 first and reproduced the historical 22-question fixture scores. The built atlas:1.0.0 image served the UI, OpenAPI docs and health endpoint and denied an unauthenticated workspace request with HTTP 401. The first Chrome launch exited before testing. Edge passed all seven pages including the temporary repository lifecycle and mobile-width checks. The complete production Compose stack was not redeployed for v1. These checks preceded the first public source push.
 
 ## Targets still open
 

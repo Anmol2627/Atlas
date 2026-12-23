@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.0.0 release candidate — local, unpublished
+## Unreleased
+
+- Added a tested CLI walkthrough, benchmark summary and contributor templates for the public repository.
+
+## 1.0.0 release candidate
 
 - Changed the project name, CLI, Python namespace, frontend paths, CI, image and SDK examples to Atlas. See [migration notes](RELEASE_NOTES.md).
 - Added eight pinned evaluation repositories, source-derived labels, controlled experiments, paired intervals and reproducible report generation.

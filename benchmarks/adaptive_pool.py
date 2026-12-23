@@ -21,7 +21,7 @@ from atlas.retrieval.adaptive import Adaptive, GraphRetriever, Plan, route
 from atlas.retrieval.engines import Dense, Filters, Hybrid, Lexical
 from atlas.retrieval.optimized import open_store
 
-SHA = "c76ad293a7f19933e49d21697549e15160acc1b9"
+SHA = "4cbb414dc9fbdfdce37d099b89be05b72db4cdbc"
 
 
 def read(*args: str) -> bytes:

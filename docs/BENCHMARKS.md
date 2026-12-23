@@ -1,5 +1,7 @@
 # Atlas benchmarks
 
+Historical experiment records identify snapshot `c76ad293a7f19933e49d21697549e15160acc1b9`. Its [public commit](https://github.com/Anmol2627/Atlas/commit/4cbb414dc9fbdfdce37d099b89be05b72db4cdbc) has the same Git tree. Commit IDs changed when the author email was made private before publication. The original raw measurements are preserved.
+
 ## Phase 12 — frozen release evaluation
 
 Start with the [technical report](REPORT.md), [generated tables](../benchmarks/results/v1/tables.md), [raw outputs](../benchmarks/results/v1) and [reproduction guide](EVALUATION.md). The new results count distinct files from the first 20 chunks. Earlier phases report different corpora, cutoffs, retrieval units and deployment conditions. Read each in its own scope. The original 22-question synthetic fixture remains accessible with `uv run atlas benchmark`.

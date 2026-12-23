@@ -2,7 +2,7 @@
 
 ## Inspect before running
 
-The [release configuration](../benchmarks/configs/release.toml), [repository pins](../benchmarks/datasets/repos.json) and [395 questions](../benchmarks/datasets/questions.jsonl) were frozen in commit `2b5d6a4`. Use the repository root for all commands. Start from a trusted checkout with Git, Python 3.12 and uv. The main dependencies are in uv.lock. The loader never checks out or imports evaluated projects.
+The [release configuration](../benchmarks/configs/release.toml), [repository pins](../benchmarks/datasets/repos.json) and [395 questions](../benchmarks/datasets/questions.jsonl) were frozen in commit `6f4cda8`. Use the repository root for all commands. Start from a trusted checkout with Git, Python 3.12 and uv. The main dependencies are in uv.lock. The loader never checks out or imports evaluated projects.
 
 To rebuild tables from the shipped data, use a clean directory. The report works offline and does not start a service. Compare the regenerated Markdown and SVG with the originals.
 
