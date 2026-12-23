@@ -6,6 +6,9 @@ jobs:
   python:
     runs-on: windows-latest
     timeout-minutes: 30
+    env:
+      # Allow slow first downloads of pinned MiniLM weights on fresh runners.
+      HF_HUB_DOWNLOAD_TIMEOUT: '120'
     steps:
       - uses: actions/checkout@v4
         with:
